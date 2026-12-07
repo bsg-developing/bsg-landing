@@ -26,9 +26,63 @@ export const DIRECTION_POINTS = ['p1', 'p2', 'p3'];
 export const PROCESS_STEPS = ['s1', 's2', 's3', 's4'];
 export const BUILD_GATES = ['r1', 'r2', 'r3', 'r4', 'r5'];
 
-export const STACK = [
-  'Java', 'Spring', 'Angular', 'Flutter', '.NET', '1C',
-  'Docker', 'Kubernetes', 'Redis', 'RabbitMQ', 'OpenAI', 'Gemini',
+/** Technologies grouped by purpose; the group key is the i18n key under home.stack.groups. */
+export const STACK_GROUPS: {key: string; items: string[]}[] = [
+  {key: 'backend', items: ['Java', 'Spring', '.NET', 'RabbitMQ', 'Redis']},
+  {key: 'web', items: ['Angular', 'Flutter']},
+  {key: 'infra', items: ['Docker', 'Kubernetes']},
+  {key: 'ai', items: ['OpenAI', 'Gemini']},
+  {key: 'erp', items: ['1C']},
+];
+
+/**
+ * Scenarios of the first-screen showcase. `tab` is the i18n key under home.showcase.tabs,
+ * `dir` the direction card the scenario belongs to, `dwell` how long autoplay stays on it.
+ */
+export interface Scenario {
+  tab: 'data' | 'docs' | 'content' | 'agent';
+  dir: Direction['key'];
+  dwell: number;
+}
+
+export const SCENARIOS: Scenario[] = [
+  {tab: 'data', dir: 'erp', dwell: 9000},
+  {tab: 'docs', dir: 'erp', dwell: 9500},
+  {tab: 'content', dir: 'catalog', dwell: 10000},
+  {tab: 'agent', dir: 'agents', dwell: 9500},
+];
+
+/**
+ * Product card from the public Secret Room storefront (texts as published there, RU and RO).
+ * The product photo is not used: it belongs to the manufacturer, the demo draws a stand-in.
+ */
+export const SR_CARD = {
+  article: '27017454',
+  scent: 'Rich Honey',
+  texts: [
+    {
+      lang: 'ru',
+      title: 'Скраб для тела Classic Rich Honey',
+      text: 'Сладкий аромат, напоминающий десерт, и текстура с сахарными кристаллами делают этот скраб настоящим удовольствием для кожи.',
+    },
+    {
+      lang: 'ro',
+      title: 'Scrub de corp Classic Rich Honey',
+      text: 'Aroma dulce, asemănătoare unui desert, și textura cu cristale de zahăr fac din acest scrub o adevărată plăcere pentru piele.',
+    },
+  ],
+};
+
+/** Business analysis block: what we do, what the client gets, nodes of the sample process map. */
+export const ANALYSIS_DO = ['d1', 'd2', 'd3', 'd4', 'd5'];
+export const ANALYSIS_GET = ['g1', 'g2', 'g3'];
+/** `tag` marks a manual bottleneck and names the i18n key of the fix shown next to it */
+export const ANALYSIS_MAP: {node: string; tag?: string}[] = [
+  {node: 'n1'},
+  {node: 'n2', tag: 't2'},
+  {node: 'n3'},
+  {node: 'n4', tag: 't4'},
+  {node: 'n5', tag: 't5'},
 ];
 
 /** Sample data of the illustrative "Ask your data" screen: gross margin by month, % */
@@ -59,4 +113,22 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   {name: 'Jucarenia', cls: 'lg-jucarenia', mono: true},
   {name: 'Copanca', cls: 'lg-copanca', mono: false},
   {name: 'Secret Room', cls: 'lg-sroom', mono: true},
+];
+
+/** Counters from the previous version of the site, shown as static "N+" numbers. */
+export const STATS: {value: number; key: string}[] = [
+  {value: 12, key: 'years'},
+  {value: 30, key: 'projects'},
+  {value: 10, key: 'industries'},
+  {value: 20, key: 'clients'},
+];
+
+/** Starting prices in EUR (from the previous pricing block), each linked to its service page. */
+export const PRICES: {key: string; price: string; slug: string; term?: boolean}[] = [
+  {key: 'ai', price: '2,000', slug: 'ai-solutions'},
+  {key: 'onec', price: '700', slug: '1c-automation'},
+  {key: 'landing', price: '350', slug: 'website-development', term: true},
+  {key: 'corporate', price: '800', slug: 'website-development', term: true},
+  {key: 'ecommerce', price: '1,500', slug: 'website-development', term: true},
+  {key: 'mobile', price: '2,500', slug: 'mobile-development'},
 ];

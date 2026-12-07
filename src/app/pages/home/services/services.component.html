@@ -10,7 +10,11 @@
         <article class="b-dir" [id]="'dir-' + d.key">
           <p class="kicker">{{ 'home.services.' + d.key + '.kicker' | transloco }}</p>
           <h3>{{ 'home.services.' + d.key + '.title' | transloco }}</h3>
-          <p class="d">{{ 'home.services.' + d.key + '.desc' | transloco }}</p>
+          <dl class="flow">
+            <div class="pain"><dt>{{ 'home.services.pain' | transloco }}</dt><dd>{{ 'home.services.' + d.key + '.pain' | transloco }}</dd></div>
+            <div class="do"><dt>{{ 'home.services.do' | transloco }}</dt><dd>{{ 'home.services.' + d.key + '.do' | transloco }}</dd></div>
+            <div class="get"><dt>{{ 'home.services.get' | transloco }}</dt><dd>{{ 'home.services.' + d.key + '.get' | transloco }}</dd></div>
+          </dl>
           <ul>
             @for (p of points; track p) {
               <li>{{ 'home.services.' + d.key + '.' + p | transloco }}</li>

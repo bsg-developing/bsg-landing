@@ -1,32 +1,87 @@
 :host { display: block; }
 
 .vb-logos {
-  position: relative;
-  padding-block: 72px 56px;
-
-  p { font-size: 14.5px; color: var(--muted); margin-bottom: 22px; }
-  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
-  li { min-height: 76px; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; color: var(--logo); padding: 8px; }
-}
-@media (min-width: 1100px) {
-  .vb-logos ul { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  border-block: 1px solid var(--line);
+  background: var(--surface);
+  padding-block: 40px;
 }
 
-.lg { display: block; flex: none; max-width: 100%; }
+.head { display: grid; gap: 20px; margin-bottom: 28px; }
+h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
+  dd {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -.03em;
+    color: var(--link);
+  }
+  dt { font-size: 14px; line-height: 1.35; color: var(--muted); }
+}
+
+/* even grid of equal cells; each logo sized by its shape so they carry similar weight */
+.grid {
+  --s: .8;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 92px;
+  padding: 14px 10px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--logo);
+}
+@media (min-width: 700px) {
+  .grid { --s: 1; }
+  li { min-height: 112px; }
+}
+/* desktop: title and counters on the left, the 3 × 3 logo grid on the right */
+@media (min-width: 1000px) {
+  .in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+  .head { margin-bottom: 0; gap: 28px; }
+}
+
+.lg {
+  display: block;
+  max-width: 100%;
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+}
 .lg--mono {
   background: currentColor;
   -webkit-mask: var(--src) center / contain no-repeat;
   mask: var(--src) center / contain no-repeat;
 }
-.lg--full { background: var(--src) center / contain no-repeat; filter: var(--logo-filter); }
+/* raster logos: monochrome by filter, tuned per theme (dark is the default theme) */
+.lg--full { background: var(--src) center / contain no-repeat; filter: grayscale(1) invert(1) contrast(1.6); }
+.lg-copanca { filter: grayscale(1) brightness(1.35) contrast(1.1); }
+:host-context([data-theme="light"]) .lg--full { filter: grayscale(1) contrast(2.2); }
+:host-context([data-theme="light"]) .lg-copanca { filter: grayscale(1) contrast(1.35) brightness(.85); }
 
 $p: '/assets/images/partners/';
-.lg-vitra { --src: url('#{$p}vitra.svg'); width: 108px; height: 19px; }
-.lg-crafti { --src: url('#{$p}crafti.svg'); width: 92px; height: 27px; }
-.lg-gsg { --src: url('#{$p}gsg.png'); width: 108px; height: 64px; }
-.lg-puma { --src: url('#{$p}puma.svg'); width: 62px; height: 48px; }
-.lg-sport { --src: url('#{$p}sport-spirit.svg'); width: 124px; height: 27px; }
-.lg-jlc { --src: url('#{$p}jlc.png'); width: 68px; height: 42px; }
-.lg-jucarenia { --src: url('#{$p}jucarenia.svg'); width: 112px; height: 30px; }
-.lg-copanca { --src: url('#{$p}copanca.png'); width: 58px; height: 52px; }
-.lg-sroom { --src: url('/assets/images/s-room.svg'); width: 88px; height: 42px; }
+.lg-vitra { --src: url('#{$p}vitra.svg'); --w: 140px; --h: 25px; }
+.lg-crafti { --src: url('#{$p}crafti.svg'); --w: 112px; --h: 33px; }
+.lg-gsg { --src: url('#{$p}gsg.png'); --w: 136px; --h: 83px; }
+.lg-puma { --src: url('#{$p}puma.svg'); --w: 200px; --h: 56px; }
+.lg-sport { --src: url('#{$p}sport-spirit.svg'); --w: 136px; --h: 29px; }
+.lg-jlc { --src: url('#{$p}jlc.png'); --w: 82px; --h: 51px; }
+.lg-jucarenia { --src: url('#{$p}jucarenia.svg'); --w: 124px; --h: 33px; }
+.lg-copanca { --src: url('#{$p}copanca.png'); --w: 68px; --h: 60px; }
+.lg-sroom { --src: url('#{$p}secret-room.svg'); --w: 100px; --h: 47px; }

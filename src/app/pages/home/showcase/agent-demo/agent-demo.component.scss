@@ -1,0 +1,51 @@
+:host { display: block; height: 100%; }
+
+.mail {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 4px 16px 16px 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 14.5px;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  b { color: var(--text); font-weight: 500; }
+}
+
+.steps { display: grid; gap: 8px; }
+.st {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 10px;
+  align-items: start;
+  font-size: 14.5px;
+  .sc-tag { grid-column: 2; justify-self: start; }
+}
+.n {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+/* while playing, a step's number lights up when the step is reached */
+.run .st .n { transform: scale(.6); transition: transform .4s var(--ease) .1s; }
+.run .st.on .n { transform: none; }
+
+@media (min-width: 560px) {
+  .st { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+  .st .sc-tag { grid-column: auto; }
+}

@@ -1,0 +1,79 @@
+import {ChangeDetectionStrategy, Component, ElementRef, inject, viewChild} from '@angular/core';
+import {TranslocoPipe} from '@jsverse/transloco';
+import {LangRouteService} from '../../../../core/services/lang-route.service';
+import {plainText, splitInto} from '../../../../core/utils/split-text';
+import {DEMO_CHART} from '../../home.data';
+import {ShowcaseDemo, Timeline} from '../showcase-demo';
+
+const START_MS = 500;
+const CHAR_MS = 42;
+
+/**
+ * Scenario "Data & reports": illustrative "Ask your data" screen with sample numbers.
+ * When its tab opens, the question types itself, then the answer appears and the chart draws.
+ */
+@Component({
+  selector: 'app-ask-demo',
+  imports: [TranslocoPipe],
+  templateUrl: './ask-demo.component.html',
+  styleUrl: './ask-demo.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class AskDemoComponent extends ShowcaseDemo {
+  readonly chart = DEMO_CHART;
+  private readonly lr = inject(LangRouteService);
+  private readonly demo = viewChild.required<ElementRef<HTMLElement>>('demo');
+  private readonly q = viewChild.required<ElementRef<HTMLElement>>('q');
+  private readonly qsrc = viewChild.required<ElementRef<HTMLElement>>('qsrc');
+  private readonly answer = viewChild.required<ElementRef<HTMLElement>>('answer');
+  private fx: HTMLElement | null = null;
+  private mo: MutationObserver | null = null;
+
+  /** Sample values use the decimal separator of the page language. */
+  num(v: number): string {
+    const s = v.toFixed(1);
+    return this.lr.lang() === 'en' ? s : s.replace('.', ',');
+  }
+
+  protected override setup(): void {
+    const fx = this.document.createElement('span');
+    fx.className = 'q-fx';
+    fx.setAttribute('aria-hidden', 'true');
+    this.fx = fx;
+    this.build();
+    // The question text is owned by Angular and changes with the language: rebuild the copy.
+    this.mo = new MutationObserver(() => this.build());
+    this.mo.observe(this.qsrc().nativeElement, {subtree: true, childList: true, characterData: true});
+  }
+
+  protected override teardown(): void {
+    this.mo?.disconnect();
+  }
+
+  protected play(tl: Timeline): void {
+    const fig = this.demo().nativeElement;
+    const ans = this.answer().nativeElement;
+    const chars = Array.from(this.fx?.querySelectorAll('.ch') ?? []);
+    fig.classList.add('run');
+    ans.classList.remove('on');
+    chars.forEach(c => c.classList.remove('on'));
+    chars.forEach((c, i) => tl.at(START_MS + i * CHAR_MS, () => c.classList.add('on')));
+    tl.at(START_MS + chars.length * CHAR_MS + 400, () => ans.classList.add('on'));
+  }
+
+  protected rest(): void {
+    this.demo().nativeElement.classList.remove('run');
+  }
+
+  private build(): void {
+    const q = this.q().nativeElement;
+    const src = this.qsrc().nativeElement;
+    if (!this.fx) return;
+    splitInto(src, this.fx, 'chars');
+    // the copy is complete after a rebuild: show it whole until the next play
+    this.fx.querySelectorAll('.ch').forEach(c => c.classList.add('on'));
+    q.setAttribute('aria-label', plainText(src));
+    if (!this.fx.isConnected) q.appendChild(this.fx);
+    q.classList.add('is-split');
+  }
+}

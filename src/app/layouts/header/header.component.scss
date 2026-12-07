@@ -95,6 +95,10 @@
   &:hover { border-color: var(--link); }
 }
 .theme-btn--row .ico { display: inline-grid; place-items: center; }
+/* accessible name of the theme buttons follows the current theme */
+.t-name--light { display: none; }
+:host-context([data-theme="light"]) .t-name--light { display: inline; }
+:host-context([data-theme="light"]) .t-name--dark { display: none; }
 
 /* dropdowns built on <details> */
 details { position: relative; }
@@ -237,10 +241,11 @@ summary {
     }
   }
   .vb-header__in { transition: transform .5s var(--ease); }
-  .brand { transition: transform .5s var(--ease); }
+  /* The mark shrinks, the link box keeps its 44px tap target. */
+  .brand > * { transition: transform .5s var(--ease); }
   .vb-header.is-scrolled {
     &::before { opacity: 1; transform: scaleY(.84); }
     .vb-header__in { transform: translateY(-5px); }
-    .brand { transform: scale(.94); }
+    .brand > * { transform: scale(.94); }
   }
 }

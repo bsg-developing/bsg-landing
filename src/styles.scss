@@ -15,6 +15,7 @@
   --demo-shadow: 0 30px 60px -28px rgba(46, 34, 120, .28), 0 2px 6px rgba(21, 23, 27, .05);
   --menu-shadow: 0 20px 48px rgba(21, 23, 27, .16); --card-shadow: 0 1px 2px rgba(21, 23, 27, .04);
   --ok-bg: #E2F2EA; --ok-fg: #0B6B45; --danger: #B3261E; --danger-bg: #FBE9E7;
+  --warn-bg: #FFF1CC; --warn-fg: #6B4400; --scan: rgba(91, 69, 224, .12);
   color-scheme: light;
 }
 
@@ -29,6 +30,7 @@
   --hz-line: rgba(179, 168, 255, .55); --hz-glow: .38; --hz-rim: .35; --breath: .3; --spot: .16;
   --demo-shadow: 0 40px 80px -20px rgba(0, 0, 0, .7); --menu-shadow: 0 24px 60px rgba(0, 0, 0, .6); --card-shadow: none;
   --ok-bg: #14261D; --ok-fg: #8FE0B4; --danger: #FF9A92; --danger-bg: #2A1414;
+  --warn-bg: #2C2410; --warn-fg: #F2C66D; --scan: rgba(139, 124, 255, .16);
 
   --font-display: "Bricolage Grotesque", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -162,6 +164,33 @@ button, input, textarea, select { font: inherit; }
 .btn--sm { min-height: 44px; padding: 0 20px; font-size: 15px; }
 .btn .arr { display: inline-block; transition: transform .3s var(--ease); }
 .btn:hover .arr { transform: translateX(4px); }
+
+/* =====================================================================
+   Showcase screens (first screen demos): shared frame, header, tags, caption
+   ===================================================================== */
+.sc-fig {
+  background: var(--surface); border: 1px solid var(--line-2); border-radius: 20px;
+  padding: 18px; display: grid; gap: 12px; align-content: start; height: 100%;
+  box-shadow: var(--demo-shadow); font-size: 15px;
+}
+.sc-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px;
+  font-family: var(--font-mono); font-size: 12.5px; color: var(--muted);
+}
+.sc-tag {
+  display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+  padding: 3px 8px; border-radius: 6px; background: var(--ok-bg); color: var(--ok-fg); white-space: nowrap;
+}
+.sc-tag--warn { background: var(--warn-bg); color: var(--warn-fg); }
+.sc-status {
+  display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12.5px;
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text);
+}
+.sc-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.sc-cap { font-size: 12.5px; color: var(--muted); }
+/* a step that appears: hidden only while its screen is playing (.run) and not reached yet (.on) */
+.run .sc-step { opacity: 0; transform: translateY(8px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.run .sc-step.on { opacity: 1; transform: none; }
 
 /* =====================================================================
    Motion. Hidden states exist only under html.js-anim, which the app sets

@@ -44,9 +44,11 @@
     "ctaShort": "Contact",
     "menu": "Meniu",
     "theme": "Temă",
-    "themeToggle": "Schimbă tema",
     "language": "Limba",
-    "main": "Meniu principal"
+    "main": "Meniu principal",
+    "themeToLight": "Activează tema luminoasă",
+    "themeToDark": "Activează tema întunecată",
+    "pricing": "Prețuri"
   },
   "footer": {
     "nav": "Navigare",
@@ -59,8 +61,8 @@
     "hero": {
       "kicker": "Studio de dezvoltare AI / lucrăm la distanță, în fusul orar al UE",
       "titleA": "Inginerie AI pentru business.",
-      "titleB": "Livrată în câteva săptămâni.",
-      "sub": "AI în ERP-ul și sistemul vostru de contabilitate, agenți care automatizează back-office-ul, conținut pentru catalogul magazinului online și MVP-uri construite cu agenți AI. O singură echipă, iar pentru început — un pilot la preț fix.",
+      "titleB": "Luăm rutina de pe umerii echipei.",
+      "sub": "Echipa voastră reintroduce facturile de mână, caută cifre prin mai multe sisteme, completează fișele de produs una câte una și răspunde toată ziua la aceleași e-mailuri cu comenzi. Punem AI în această rutină și în sistemele în care lucrați deja, începând cu un pilot la preț fix.",
       "cta": "Discutăm proiectul",
       "ctaSecondary": "Cum lucrăm",
       "dirsLabel": "Ce facem",
@@ -99,44 +101,55 @@
         "devops": "DevOps și infrastructură"
       },
       "erp": {
-        "kicker": "ERP · 1C · contabilitate",
+        "kicker": "Documente · date și rapoarte",
         "title": "AI în ERP, 1C și sisteme de contabilitate",
-        "desc": "Ne conectăm la sistemul în care lucrați deja și adăugăm AI peste el. Contabilitatea rămâne unde este.",
         "p1": "Introducerea documentelor: facturile și fotografiile devin documente în ciornă",
         "p2": "Întrebări către date: întrebați în cuvinte simple, primiți cifre reale",
-        "p3": "Sincronizare în timp real între depozit, site, contabilitate și CRM"
+        "p3": "Sincronizare în timp real între depozit, site, contabilitate și CRM",
+        "pain": "Facturile se introduc de mână, iar orice întrebare despre cifre așteaptă un raport.",
+        "do": "AI citește documentele și pregătește ciorne, răspunde la întrebări din datele voastre, direct în sistemul în care lucrați.",
+        "get": "Verificare în loc de introducere manuală și răspunsuri din datele voastre în 5 secunde."
       },
       "agents": {
-        "kicker": "Back-office",
+        "kicker": "Agenți de back-office",
         "title": "Agenți AI și automatizarea back-office-ului",
-        "desc": "Agenții preiau rutina care consumă ziua echipei, iar ce contează aprobă un om.",
         "p1": "Procesarea comenzilor și fluxul de documente",
         "p2": "Reconcilierea datelor între sisteme separate",
-        "p3": "Dashboard-uri: P&L, KPI, analiza costurilor, gradul de încărcare"
+        "p3": "Dashboard-uri: P&L, KPI, analiza costurilor, gradul de încărcare",
+        "pain": "Comenzile vin pe e-mail și în chat, iar cineva le copiază pe fiecare în trei sisteme.",
+        "do": "Agentul verifică stocul, creează comanda și pregătește răspunsul; ce contează aprobă un om.",
+        "get": "Echipa se ocupă de excepții, nu de copy-paste. După automatizare, afacerile economisesc de obicei 20–40% din costurile operaționale."
       },
       "catalog": {
-        "kicker": "E-commerce",
+        "kicker": "Conținut de catalog",
         "title": "Conținut AI pentru cataloagele magazinelor online",
-        "desc": "Fișele de produs se completează pe flux, cu un control separat al calității, cu miile.",
         "p1": "Fotografii găsite și asociate fiecărui produs",
         "p2": "Descrieri și specificații scrise din datele voastre",
-        "p3": "Traduceri în toate limbile în care vindeți"
+        "p3": "Traduceri în toate limbile în care vindeți",
+        "pain": "Produsele noi nu ajung pe site, pentru că nu are cine să scrie fișele.",
+        "do": "Fluxul scrie descrieri și specificații din datele voastre, găsește fotografii și traduce, cu un control separat al calității.",
+        "get": "Fișe complete în toate limbile în care vindeți, gata de publicare după verificare."
       },
       "mvp": {
         "kicker": "MVP · software la comandă",
         "title": "MVP rapid și dezvoltare la comandă cu agenți AI",
-        "desc": "Codul îl scriu agenții AI, iar inginerii seniori îl verifică și răspund pentru fiecare release. De aceea durează săptămâni, nu luni.",
         "p1": "Pilot la preț fix în 2–4 săptămâni",
         "p2": "Web, mobil, sisteme interne, integrări",
-        "p3": "O versiune funcțională pe mediul de test la fiecare pas"
-      }
+        "p3": "O versiune funcțională pe mediul de test la fiecare pas",
+        "pain": "Ideea e clară, dar cu o dezvoltare clasică poți încerca ceva abia după luni de zile.",
+        "do": "Codul îl scriu agenții AI, iar inginerii seniori îl verifică și răspund pentru fiecare release.",
+        "get": "Un produs pe care îl puteți încerca devreme și evalua în practică."
+      },
+      "pain": "Problema",
+      "do": "Ce facem",
+      "get": "Ce obțineți"
     },
     "process": {
       "kicker": "Proces",
-      "title": "Un pilot funcțional în câteva săptămâni.",
+      "title": "De la analiză la un pilot funcțional.",
       "s1": {
         "title": "Analiză",
-        "text": "Analizăm procesul, blocajele și datele pe care le aveți deja. Întâi diagnosticul, apoi tratamentul.",
+        "text": "Analiza de business de mai sus: harta procesului, blocajele și alegerea a ceea ce automatizăm primul.",
         "when": "săptămâna 1"
       },
       "s2": {
@@ -157,7 +170,7 @@
       "build": {
         "kicker": "Cum construim",
         "title": "Agenții scriu codul. Inginerii răspund pentru el.",
-        "text": "De aceea un pilot durează săptămâni. Fiecare modificare trece prin aceleași verificări înainte să ajungă în sistemul vostru.",
+        "text": "Fiecare modificare trece prin aceleași verificări înainte să ajungă în sistemul vostru.",
         "r1": {
           "a": "agentul scrie",
           "b": "cod + teste"
@@ -181,7 +194,174 @@
       }
     },
     "stack": {
-      "title": "Stack tehnologic"
+      "title": "Tehnologii cu care lucrăm",
+      "kicker": "Stack tehnologic",
+      "groups": {
+        "backend": "Backend și integrări",
+        "web": "Web și mobil",
+        "infra": "Infrastructură",
+        "ai": "Modele AI",
+        "erp": "Sisteme de contabilitate"
+      }
+    },
+    "showcase": {
+      "label": "AI la lucru: patru exemple",
+      "tabs": {
+        "data": "Date și rapoarte",
+        "docs": "Documente",
+        "content": "Conținut de catalog",
+        "agent": "Agenți de back-office"
+      },
+      "more": "Cum facem asta"
+    },
+    "docDemo": {
+      "label": "Exemplu: factura unui furnizor devine o recepție de marfă în ciornă",
+      "file": "factura_4471.pdf",
+      "target": "→ recepție de marfă · ciornă",
+      "srcHead": "FACTURA nr. 4471 · 02.12.2026",
+      "l1": "Gresie ceramică 60×60, gri · 48 m² × 14,20",
+      "l2": "Adeziv pentru gresie C2, 25 kg · 30 buc × 6,90",
+      "l3": "Chit de rosturi 2 kg, antracit · 12 buc × 4,10",
+      "r1": {
+        "dt": "Furnizor",
+        "dd": "Găsit în nomenclatorul de furnizori",
+        "tag": "✓ găsit"
+      },
+      "r2": {
+        "dt": "Rânduri",
+        "dd": "2 din 3 legate de articole existente",
+        "tag": "✓ completat"
+      },
+      "r3": {
+        "dt": "Rândul 3",
+        "dd": "Chit 2 kg: culoare nouă, încă fără fișă de articol",
+        "tag": "de verificat"
+      },
+      "r4": {
+        "dt": "TVA 20%",
+        "dd": "187,56, corespunde documentului",
+        "tag": "✓ verificat"
+      },
+      "total": "Total 1.125,36 EUR",
+      "status": "Gata de verificare"
+    },
+    "catDemo": {
+      "label": "Exemplu: o fișă de produs brută din catalogul Secret Room devine o fișă finalizată",
+      "head": "produs 27017454 · date brute",
+      "target": "→ fișă · RU · RO",
+      "article": "Articol",
+      "type": "Tip",
+      "typeVal": "Scrub",
+      "scent": "Aromă",
+      "check": "✓ specificațiile corespund datelor sursă",
+      "status": "Gata de verificare",
+      "caption": "Fișă de produs din proiectul nostru pentru Secret Room; fotografia produsului este înlocuită cu un desen."
+    },
+    "agentDemo": {
+      "label": "Exemplu: un agent AI preia o comandă venită pe e-mail",
+      "head": "inbox · comenzi",
+      "target": "→ agent · comandă în ciornă",
+      "from": "De la: client retail",
+      "subject": "Comandă pentru vineri",
+      "body": "Bună ziua! Vă rog să trimiteți 40 de topuri de hârtie A4 și 10 cartușe de toner până vineri.",
+      "s1": {
+        "t": "A citit e-mailul: 2 articole, livrare până vineri",
+        "tag": "✓"
+      },
+      "s2": {
+        "t": "A verificat stocul: hârtie există, toner 6 din 10",
+        "tag": "lipsesc 4"
+      },
+      "s3": {
+        "t": "A creat comanda SO-1182 în ciornă",
+        "tag": "✓"
+      },
+      "s4": {
+        "t": "A pregătit răspunsul: hârtia vineri, 4 cartușe săptămâna viitoare",
+        "tag": "✓"
+      },
+      "status": "Așteaptă aprobarea voastră"
+    },
+    "analysis": {
+      "kicker": "Analiză de business",
+      "title": "Nu știți unde vă va ajuta AI? Începem prin a vă analiza procesele.",
+      "lead": "Înainte de orice linie de cod, vedem cum se face de fapt munca și arătăm unde AI și automatizarea vor conta și unde nu.",
+      "doTitle": "Ce facem",
+      "d1": "Interviuri și parcurgerea fiecărui proces așa cum merge azi",
+      "d2": "O hartă a procesului cu fiecare predare între oameni și sisteme",
+      "d3": "Blocajele și operațiunile manuale, găsite și numite",
+      "d4": "Unde se potrivește AI: documente, date, conținut, agenți",
+      "d5": "Priorități și o estimare a efortului pentru fiecare punct",
+      "getTitle": "Ce obțineți",
+      "g1": "O hartă a proceselor voastre",
+      "g2": "Punctele de automatizare, ordonate după prioritate",
+      "g3": "Un plan de pilot pentru primul dintre ele",
+      "cta": "Discutăm procesele voastre",
+      "map": {
+        "label": "Exemplu de hartă a procesului: de la comandă la factură",
+        "n1": "Comanda vine pe e-mail",
+        "n2": "Reintrodusă manual în ERP",
+        "n3": "Stocul verificat la telefon",
+        "n4": "Factura furnizorului introdusă de mână",
+        "n5": "Raportul lunar de vânzări făcut în tabel",
+        "t2": "agent AI",
+        "t4": "recunoașterea documentelor",
+        "t5": "întrebări către date",
+        "hot": "pas manual",
+        "caption": "Hartă de exemplu, pași ilustrativi."
+      },
+      "term": "Un audit standard durează 1–2 săptămâni, în funcție de complexitate.",
+      "more": "Despre serviciul de analiză și audit"
+    },
+    "stats": {
+      "label": "Solterprise în cifre",
+      "years": "Ani de experiență în industria IT",
+      "projects": "Proiecte finalizate cu succes",
+      "industries": "Industrii cu care am colaborat",
+      "clients": "Clienți satisfăcuți"
+    },
+    "pricing": {
+      "kicker": "Prețuri",
+      "title": "Cât costă?",
+      "lead": "Prețuri de pornire pentru proiecte tipice. Costul exact îl calculăm după ce discutăm sarcina.",
+      "from": "de la",
+      "more": "Detalii despre serviciu",
+      "note": "* Prețurile sunt orientative și depind de complexitatea proiectului. Costul exact îl calculăm după discutarea cerințelor.",
+      "items": {
+        "ai": {
+          "dir": "Agenți AI · documente · date · conținut de catalog",
+          "name": "Soluție AI",
+          "desc": "Integrare GPT, computer vision, analitică AI pentru business"
+        },
+        "onec": {
+          "dir": "ERP · 1C · contabilitate",
+          "name": "Integrare 1C",
+          "desc": "Implementare, configurare schimb de date, sincronizare cu CRM și site"
+        },
+        "landing": {
+          "dir": "MVP · software la comandă",
+          "name": "Landing Page",
+          "desc": "Site de o pagină cu design unic și layout responsiv",
+          "term": "2–3 săptămâni"
+        },
+        "corporate": {
+          "dir": "MVP · software la comandă",
+          "name": "Site corporativ",
+          "desc": "Site multi-pagină cu catalog, blog și integrare CRM",
+          "term": "4–6 săptămâni"
+        },
+        "ecommerce": {
+          "dir": "MVP · software la comandă",
+          "name": "Magazin online",
+          "desc": "E-commerce cu coș, plăți, stoc și cont personal",
+          "term": "6–10 săptămâni"
+        },
+        "mobile": {
+          "dir": "MVP · software la comandă",
+          "name": "Aplicație mobilă",
+          "desc": "Aplicație cross-platform pentru Android și iOS"
+        }
+      }
     }
   }
 }

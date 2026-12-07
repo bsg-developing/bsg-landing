@@ -1,0 +1,54 @@
+<section class="vb-sec vb-an" id="analysis" aria-labelledby="analysis-title">
+  <div class="wrap">
+    <div class="vb-sec__head">
+      <p class="kicker">{{ 'home.analysis.kicker' | transloco }}</p>
+      <h2 id="analysis-title">{{ 'home.analysis.title' | transloco }}</h2>
+      <p>{{ 'home.analysis.lead' | transloco }}</p>
+    </div>
+
+    <div class="b-an">
+      <div class="txt">
+        <h3>{{ 'home.analysis.doTitle' | transloco }}</h3>
+        <ul class="list">
+          @for (k of doItems; track k) {
+            <li>{{ 'home.analysis.' + k | transloco }}</li>
+          }
+        </ul>
+
+        <h3>{{ 'home.analysis.getTitle' | transloco }}</h3>
+        <ul class="list list--get">
+          @for (k of getItems; track k) {
+            <li>{{ 'home.analysis.' + k | transloco }}</li>
+          }
+        </ul>
+
+        <p class="term">
+          {{ 'home.analysis.term' | transloco }}
+          <a class="ulink" [routerLink]="lr.home() + '/services/analytics-and-audit'">{{ 'home.analysis.more' | transloco }}</a>
+        </p>
+        <a class="btn btn--primary" [routerLink]="lr.home()" [fragment]="contactFragment">
+          {{ 'home.analysis.cta' | transloco }} <span class="arr" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <figure class="map" #map [attr.aria-label]="'home.analysis.map.label' | transloco">
+        <p class="map__title" aria-hidden="true">{{ 'home.analysis.map.label' | transloco }}</p>
+        <ol>
+          @for (n of mapNodes; track n.node) {
+            <li class="node" [class.hot]="!!n.tag">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="t">{{ 'home.analysis.map.' + n.node | transloco }}</span>
+              @if (n.tag) {
+                <span class="marks">
+                  <span class="mark">{{ 'home.analysis.map.hot' | transloco }}</span>
+                  <span class="fix">→ {{ 'home.analysis.map.' + n.tag | transloco }}</span>
+                </span>
+              }
+            </li>
+          }
+        </ol>
+        <figcaption class="sc-cap">{{ 'home.analysis.map.caption' | transloco }}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

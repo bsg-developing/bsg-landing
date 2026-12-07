@@ -9,6 +9,7 @@ export interface MenuItem {
 export const MENU_ITEMS: MenuItem[] = [
   {fragment: 'services', labelKey: 'nav.services'},
   {fragment: 'process', labelKey: 'nav.process'},
+  {fragment: 'pricing', labelKey: 'nav.pricing'},
 ];
 
 /** id of the contact section (rendered by ContactFormComponent) */

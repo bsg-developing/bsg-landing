@@ -18,6 +18,8 @@ export class FooterComponent {
   readonly menuItems = MENU_ITEMS;
   readonly contactFragment = CONTACT_FRAGMENT;
   readonly footerServices = SERVICES;
+  /** End of the copyright range; the prerendered pages are rebuilt on every release. */
+  readonly year = new Date().getFullYear();
 
   serviceTitle(service: Service): string {
     const lang = this.lr.lang();

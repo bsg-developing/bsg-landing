@@ -3,7 +3,7 @@
 .vb-hero {
   position: relative;
   overflow: hidden;
-  padding-block: 64px 0;
+  padding-block: 64px 96px;
 
   /* horizon: a huge circle whose rim glows */
   &::before {
@@ -11,7 +11,7 @@
     position: absolute;
     z-index: 0;
     left: 50%;
-    top: calc(100% - 340px);
+    top: calc(100% - 64px);
     width: max(1500px, 150vw);
     aspect-ratio: 1;
     transform: translateX(-50%) translateY(var(--py, 0px));
@@ -28,7 +28,7 @@
     position: absolute;
     z-index: 0;
     left: 50%;
-    top: calc(100% - 560px);
+    top: calc(100% - 300px);
     width: min(1100px, 120vw);
     height: 420px;
     margin-left: calc(min(1100px, 120vw) / -2);
@@ -37,7 +37,7 @@
     pointer-events: none;
   }
 
-  > .wrap, > app-client-logos { position: relative; z-index: 1; display: block; }
+  > .wrap { position: relative; z-index: 1; display: block; }
 }
 @keyframes breathe {
   from { opacity: .35; transform: scale(1); }
@@ -48,7 +48,7 @@
 .hero-h1 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2.75rem, 1rem + 7.2vw, 6.75rem);
+  font-size: clamp(2.75rem, 1rem + 6.4vw, 6rem);
   line-height: .96;
   letter-spacing: -.045em;
   margin-top: 22px;
@@ -87,7 +87,7 @@
   margin-top: 36px;
   > * { min-width: 0; }
 }
-app-ask-demo { display: block; }
+app-showcase { display: block; }
 
 .sub {
   font-size: clamp(1.125rem, 1.05rem + .4vw, 1.3125rem);
@@ -126,6 +126,6 @@ app-ask-demo { display: block; }
 }
 
 @media (min-width: 1000px) {
-  .vb-hero { padding-block: 96px 0; }
+  .vb-hero { padding-block: 96px 120px; }
   .vb-hero__row { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 72px; align-items: start; margin-top: 48px; }
 }

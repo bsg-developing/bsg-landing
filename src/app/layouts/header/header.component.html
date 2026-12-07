@@ -12,13 +12,14 @@
     </nav>
 
     <div class="cta-wrap">
-      <button class="theme-btn theme-btn--bar" type="button" (click)="toggleTheme()"
-              [attr.aria-label]="'nav.themeToggle' | transloco">
+      <button class="theme-btn theme-btn--bar" type="button" (click)="toggleTheme()">
+        <ng-container *ngTemplateOutlet="themeName"/>
         <ng-container *ngTemplateOutlet="themeIcons"/>
       </button>
 
       <details class="lang" #langMenu>
-        <summary [attr.aria-label]="'nav.language' | transloco">
+        <summary>
+          <span class="sr-only">{{ 'nav.language' | transloco }}: </span>
           <svg class="lang__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
@@ -63,7 +64,7 @@
           </div>
 
           <button class="theme-btn theme-btn--row" type="button" (click)="toggleTheme()">
-            <span>{{ 'nav.theme' | transloco }}</span>
+            <span>{{ 'nav.theme' | transloco }}<span class="sr-only">, </span><ng-container *ngTemplateOutlet="themeName"/></span>
             <span class="ico"><ng-container *ngTemplateOutlet="themeIcons"/></span>
           </button>
         </div>
@@ -72,6 +73,13 @@
   </div>
   <span class="prog" aria-hidden="true" #prog></span>
 </header>
+
+<!-- The name says what the button will do; CSS shows the variant for the current theme,
+     so the markup is the same on the server and in the browser. -->
+<ng-template #themeName>
+  <span class="sr-only t-name t-name--dark">{{ 'nav.themeToLight' | transloco }}</span>
+  <span class="sr-only t-name t-name--light">{{ 'nav.themeToDark' | transloco }}</span>
+</ng-template>
 
 <ng-template #themeIcons>
   <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">

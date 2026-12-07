@@ -1,25 +1,8 @@
-:host { display: block; }
+:host { display: block; height: 100%; }
 
-.b-demo {
-  background: var(--surface);
-  border: 1px solid var(--line-2);
-  border-radius: 20px;
-  padding: 20px;
-  display: grid;
-  gap: 14px;
-  box-shadow: var(--demo-shadow);
-  font-size: 15px;
-}
+/* The answer card takes the room the tallest scenario reserves: the chart grows, no blank gap. */
+.b-demo { grid-template-rows: auto auto 1fr auto; align-content: stretch; }
 
-.b-demo__top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 12px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--muted);
-}
 
 .b-q {
   justify-self: end;
@@ -42,6 +25,7 @@
   border-radius: 4px 18px 18px 18px;
   padding: 18px;
   display: grid;
+  grid-template-rows: auto 1fr auto;
   gap: 14px;
 }
 .lead {
@@ -60,7 +44,7 @@
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
   align-items: end;
-  height: 124px;
+  min-height: 124px;
   padding-top: 4px;
 
   li {
@@ -94,7 +78,6 @@
   gap: 4px 14px;
 }
 
-figcaption { font-size: 12.5px; color: var(--muted); }
 
 /* motion: only after the browser armed it (.run is set by the component) */
 .run {

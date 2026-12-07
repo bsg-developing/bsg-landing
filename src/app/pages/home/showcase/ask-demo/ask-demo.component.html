@@ -1,5 +1,5 @@
-<figure class="b-demo" #demo [attr.aria-label]="'home.demo.label' | transloco">
-  <div class="b-demo__top"><span>{{ 'home.demo.title' | transloco }}</span><span>{{ 'home.demo.connected' | transloco }}</span></div>
+<figure class="sc-fig b-demo" #demo [attr.aria-label]="'home.demo.label' | transloco">
+  <div class="sc-head"><span>{{ 'home.demo.title' | transloco }}</span><span>{{ 'home.demo.connected' | transloco }}</span></div>
   <p class="b-q" #q><span class="q-src" #qsrc>{{ 'home.demo.question' | transloco }}</span></p>
   <div class="b-a" #answer>
     <p class="lead">{{ 'home.demo.answerA' | transloco }} <b>{{ 'home.demo.answerValue' | transloco }}</b>{{ 'home.demo.answerB' | transloco }}</p>
@@ -14,5 +14,5 @@
       <span>{{ 'home.demo.source' | transloco }}</span><span>{{ 'home.demo.period' | transloco }}</span><span>{{ 'home.demo.speed' | transloco }}</span>
     </p>
   </div>
-  <figcaption>{{ 'home.demo.caption' | transloco }}</figcaption>
+  <figcaption class="sc-cap">{{ 'home.demo.caption' | transloco }}</figcaption>
 </figure>

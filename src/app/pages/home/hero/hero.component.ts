@@ -7,8 +7,7 @@ import {CONTACT_FRAGMENT} from '../../../core/constants/menu-items';
 import {finePointer, motionAllowed, onScrollFrame} from '../../../core/utils/motion';
 import {plainText, splitInto} from '../../../core/utils/split-text';
 import {DIRECTIONS} from '../home.data';
-import {AskDemoComponent} from '../ask-demo/ask-demo.component';
-import {ClientLogosComponent} from '../client-logos/client-logos.component';
+import {ShowcaseComponent} from '../showcase/showcase.component';
 
 /**
  * First screen. Server HTML has the headline as plain text; in the browser, when motion
@@ -16,7 +15,7 @@ import {ClientLogosComponent} from '../client-logos/client-logos.component';
  */
 @Component({
   selector: 'app-hero',
-  imports: [RouterLink, TranslocoPipe, AskDemoComponent, ClientLogosComponent],
+  imports: [RouterLink, TranslocoPipe, ShowcaseComponent],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

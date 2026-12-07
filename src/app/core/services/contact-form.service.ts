@@ -6,10 +6,12 @@ import {CustomerRequest} from '../interfaces/customer';
 
 export type ContactFormStatus = 'idle' | 'sending' | 'sent' | 'error';
 
-/** Short contact form: name, work e-mail, message. No phone. */
-@Injectable({
-  providedIn: 'root'
-})
+/**
+ * Short contact form: name, work e-mail, message. No phone.
+ * Not a root service: ContactFormComponent provides its own instance, so the form state
+ * (values, "sent", errors) belongs to one form on one page.
+ */
+@Injectable()
 export class ContactFormService {
   private readonly fb = inject(FormBuilder);
   private readonly http = inject(HttpClient);
@@ -57,6 +59,14 @@ export class ContactFormService {
 
   /** Back to the form after a successful send. */
   startOver(): void {
+    this.status.set('idle');
+  }
+
+  /** Clean form, as on first open (another page reuses the same component). */
+  reset(): void {
+    if (this.status() === 'sending') return;
+    this.contactForm.reset();
+    this.submitted.set(false);
     this.status.set('idle');
   }
 

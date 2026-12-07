@@ -29,7 +29,6 @@ export class LangRouteService {
   });
 
   readonly home = computed(() => '/' + this.lang());
-  readonly isHome = computed(() => this.rest() === '');
   readonly isServicePage = computed(() => this.rest().startsWith('/services/'));
 
   constructor() {

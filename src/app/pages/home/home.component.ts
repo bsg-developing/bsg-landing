@@ -6,11 +6,14 @@ import {HeroComponent} from './hero/hero.component';
 import {ServicesComponent} from './services/services.component';
 import {ProcessComponent} from './process/process.component';
 import {StackComponent} from './stack/stack.component';
+import {ClientLogosComponent} from './client-logos/client-logos.component';
+import {AnalysisComponent} from './analysis/analysis.component';
+import {PricingComponent} from './pricing/pricing.component';
 
 /** Blocks that appear on scroll; siblings get a growing delay. */
 const REVEAL_GROUPS = [
-  'app-client-logos li', '.vb-sec__head', '.b-dir', '.b-also', '.b-steps li', '.b-build',
-  '.vb-stack__in', '.b-contact > *',
+  'app-client-logos li', '.vb-sec__head', '.b-dir', '.b-also', '.b-an > *', '.b-steps li', '.b-build',
+  '.b-price', '.b-group', '.b-contact > *',
 ];
 
 /**
@@ -20,7 +23,10 @@ const REVEAL_GROUPS = [
  */
 @Component({
   selector: 'app-home',
-  imports: [HeroComponent, ServicesComponent, ProcessComponent, StackComponent, ContactFormComponent],
+  imports: [
+    HeroComponent, ClientLogosComponent, ServicesComponent, AnalysisComponent, ProcessComponent,
+    PricingComponent, StackComponent, ContactFormComponent,
+  ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
