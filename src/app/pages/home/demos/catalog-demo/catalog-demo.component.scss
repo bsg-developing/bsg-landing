@@ -55,7 +55,7 @@
   border: 1px solid var(--line);
   font-size: 14px;
   line-height: 1.5;
-  b { font-weight: 600; }
+  b { display: block; font-weight: 600; }
 }
 .lng {
   font-family: var(--font-mono);

@@ -1,8 +1,8 @@
 {
   "contact": {
     "kicker": "Contact",
-    "title": "Ce proces consumă timpul echipei dvs.?",
-    "intro": "Descrieți-l în câteva rânduri și vă spunem unde poate AI să preia munca manuală. Răspundem în 24 de ore cu întrebări sau cu o oră propusă pentru un apel.",
+    "title": "Ce se mai face de mână la dvs.?",
+    "intro": "Scrieți câteva rânduri așa cum vă vin, fără caiet de sarcini și fără formulări frumoase. Răspundem în 24 de ore cu întrebări sau cu o oră pentru un apel și vă spunem unde poate AI să preia munca manuală și unde nu merită început.",
     "hours": "Chișinău · Lun–Vin"
   },
   "contactForm": {
@@ -11,19 +11,19 @@
     "email": "E-mail de serviciu",
     "emailPlaceholder": "you@company.com",
     "message": "Ce doriți să construiți sau să automatizați?",
-    "messagePlaceholder": "Sistemul pe care îl folosiți, munca manuală din jurul lui, ce ați vrea să schimbați",
+    "messagePlaceholder": "De ex.: introducem facturile furnizorilor în 1C de mână; am vrea să rămână contabilului doar verificarea",
     "send": "Trimiteți mesajul",
     "sending": "Se trimite…",
-    "noPhone": "Nu e nevoie de număr de telefon. Începem cu un pilot la preț fix.",
-    "sentTitle": "Mesaj trimis. Mulțumim!",
-    "sentText": "Răspundem în 24 de ore cu întrebări sau cu o oră propusă pentru un apel.",
+    "noPhone": "Nu vă cerem numărul de telefon: răspundem pe e-mail. Puteți începe cu un pilot la preț fix.",
+    "sentTitle": "Am primit, mulțumim!",
+    "sentText": "Citim și răspundem în 24 de ore cu întrebări sau cu o oră pentru un apel.",
     "sendAnother": "Trimiteți alt mesaj",
     "errors": {
-      "nameRequired": "Introduceți numele.",
-      "emailRequired": "Introduceți adresa de e-mail de serviciu.",
+      "nameRequired": "Cum să vă spunem?",
+      "emailRequired": "Unde vă răspundem? Avem nevoie de un e-mail.",
       "emailInvalid": "Adresa nu pare corectă. Exemplu: name@company.com.",
-      "messageRequired": "Spuneți-ne în câteva cuvinte ce doriți să construiți sau să automatizați.",
-      "server": "Mesajul nu a fost trimis din cauza unei erori la noi. Încercați din nou sau scrieți-ne pe WhatsApp, Telegram ori sunați la +373 79 294 106."
+      "messageRequired": "Scrieți măcar câteva cuvinte despre ce aveți nevoie.",
+      "server": "Mesajul nu a plecat, iar greșeala e la noi. Încercați din nou sau scrieți-ne pe WhatsApp, Telegram ori sunați la +373 79 294 106."
     }
   },
   "notFound": {
@@ -61,12 +61,12 @@
       "kicker": "Studio de dezvoltare AI / lucrăm la distanță, în fusul orar al UE",
       "titleA": "Dezvoltare AI pentru afaceri.",
       "titleB": "Construiește un sistem care funcționează fără tine",
-      "sub": "Pentru contabilitate, documente, cataloage de produse și back-office: acolo unde facturile se reintroduc de mână, cifrele sunt împrăștiate prin sisteme, iar comenzile așteaptă singurul om care cunoaște procesul.",
+      "sub": "Facturile se introduc de mână. Marja pe luna trecută o aflați a doua zi, din tabelul altcuiva. Iar comenzile stau până se întoarce din concediu omul care știe să le introducă. Vă sună cunoscut? De asta ne ocupăm: contabilitate, documente, catalog, back-office.",
       "cta": "Arătați-ne procesul",
-      "ctaSecondary": "Vedeți exemple",
+      "ctaSecondary": "Vedeți cum arată",
       "dirsLabel": "Ce automatizăm",
       "clients": "Clienții noștri",
-      "note": "Răspundem în 24 de ore. Nu e nevoie de număr de telefon.",
+      "note": "Răspundem pe e-mail în 24 de ore. Nu vă cerem numărul de telefon.",
       "dirs": {
         "docs": {
           "t": "Documente și contabilitate",
@@ -118,7 +118,7 @@
     },
     "services": {
       "learnMore": "Aflați mai multe",
-      "also": "De asemenea:",
+      "also": "Mai facem:",
       "alsoLinks": {
         "oneC": "automatizare 1C",
         "integrations": "integrări de sisteme",
@@ -126,108 +126,106 @@
       },
       "agents": {
         "kicker": "Agenți de back-office",
-        "title": "Comenzile așteaptă un singur om",
-        "pain": "Comenzile vin pe e-mail și în chat, iar un singur om le copiază pe fiecare în trei sisteme. Când el e în concediu, comenzile așteaptă.",
-        "do": "Agentul verifică stocul, creează o comandă în ciornă și pregătește răspunsul; ce contează aprobă un om.",
-        "get": "Echipa se ocupă de excepții, nu de copy-paste. După automatizare, afacerile economisesc de obicei 20–40% din costurile operaționale.",
-        "p1": "Procesarea comenzilor și fluxul de documente",
-        "p2": "Reconcilierea datelor între sisteme separate",
-        "p3": "Răspunsuri către clienți pregătite pentru aprobare",
-        "next": "Descrieți drumul unei comenzi în companie și vă arătăm unde intră agentul.",
-        "cta": "Discutăm proiectul"
+        "title": "Comanda a venit pe chat. Restul, de mână.",
+        "pain": "Un manager citește mesajul, verifică stocul, creează comanda și scrie răspunsul, copiind aceleași date în trei sisteme. Cât e la birou, merge. Când pleacă în concediu, comenzile stau.",
+        "do": "Agentul face aceeași rutină: citește comanda, verifică stocul, creează o ciornă și pregătește răspunsul pentru client. Dacă se trimite sau se corectează, hotărăște un om.",
+        "get": "Echipei îi rămân cazurile la care trebuie gândit: lipsește marfă, clientul cere ceva neobișnuit. După automatizare, afacerile economisesc de obicei 20–40% din costurile operaționale.",
+        "p1": "Duce comenzile și documentele lor până la ciornă",
+        "p2": "Reconciliază datele între sisteme care nu știu unul de altul",
+        "p3": "Pregătește răspunsul către client, dar nu îl trimite fără dvs.",
+        "next": "Descrieți drumul unei singure comenzi: de unde vine, cine o copiază și unde. Vă arătăm la ce pas intră agentul.",
+        "cta": "Descrieți o comandă"
       },
       "catalog": {
         "kicker": "Conținut de catalog",
-        "title": "În depozit, dar nu pe site",
-        "pain": "Nu are cine să scrie fișele, să caute fotografii și să le traducă. Fiecare zi fără publicare e o zi în care produsul nu poate fi cumpărat.",
-        "do": "Fluxul scrie descrieri și specificații din datele dvs., găsește fotografii și traduce, cu un control separat al calității. Un om aprobă.",
-        "get": "Fișe complete în toate limbile în care vindeți, gata de publicare după verificare.",
-        "p1": "Fotografii găsite și asociate fiecărui produs",
-        "p2": "Descrieri și specificații scrise din datele dvs.",
-        "p3": "Traduceri în toate limbile în care vindeți",
-        "next": "Arătați-ne cum se completează azi o fișă și vă spunem ce pași preia fluxul.",
-        "cta": "Descrieți proiectul"
+        "title": "Marfa e în depozit. Pe site nu e.",
+        "pain": "Pentru că fișa trebuie scrisă, fotografiile găsite, totul tradus, iar de asta nu are cine să se ocupe. Cutiile stau pe raft și clientul nu le vede. În fiecare astfel de zi produsul pur și simplu nu poate fi cumpărat.",
+        "do": "Fluxul ia datele dvs. despre produs, scrie descrierea și specificațiile, găsește fotografii, traduce și își verifică separat propria muncă. Ultimul cuvânt îl are omul dvs.",
+        "get": "Fișe în toate limbile în care vindeți, dintr-o dată. Colegul dvs. le parcurge și apasă pe „publică”. Exemplul alăturat e din catalogul Secret Room.",
+        "p1": "Găsește fotografii și le leagă de produsul potrivit",
+        "p2": "Scrie descrieri și specificații din datele dvs., nu din imaginație",
+        "p3": "Traduce în toate limbile în care vindeți",
+        "next": "Trimiteți-ne linkul unei fișe de produs și două vorbe despre cine o completează. Vă spunem ce pași poate prelua fluxul.",
+        "cta": "Trimiteți o fișă"
       },
       "mvp": {
         "kicker": "MVP și software la comandă",
-        "title": "Încercați ideea în 2–4 săptămâni",
-        "p1": "Pilot la preț fix, cu volumul de lucru stabilit dinainte",
+        "title": "Ideea, de încercat în 2–4 săptămâni",
+        "p1": "Pilot la preț fix: ce intră în el stabilim înainte de start",
         "p2": "Web, mobil, sisteme interne, integrări",
-        "p3": "O versiune funcțională pe mediul de test la fiecare pas",
-        "pain": "Ideea e clară, dar cu o dezvoltare clasică puteți încerca ceva abia după luni de zile.",
-        "do": "Codul îl scriu agenții AI, iar inginerii seniori îl verifică și răspund pentru fiecare release.",
-        "get": "Un produs pe care îl puteți încerca devreme și evalua în practică.",
-        "next": "Descrieți ideea. Primul pas: un pilot la preț fix.",
-        "cta": "Descrieți proiectul",
+        "p3": "La fiecare pas, o versiune pe mediul de test, pe care o puteți încerca",
+        "pain": "De obicei e așa: luni întregi de specificații și cod, apoi prima demonstrație, și se dovedește că era nevoie de altceva. Noi vă arătăm mai devreme.",
+        "do": "Codul îl scriu agenții AI, de aceea merge repede. Înainte de fiecare lansare îl verifică ingineri cu experiență, iar de rezultat răspund tot ei.",
+        "get": "Aveți în mână un lucru care funcționează, în care puteți intra ca să vedeți dacă e ce vă trebuie, cât încă e ieftin de schimbat.",
+        "next": "Descrieți ideea așa cum ați povesti-o unui prieten. Primul pas e un pilot cu un preț pe care îl știți dinainte.",
+        "cta": "Povestiți-ne ideea",
         "steps": {
           "label": "Cum decurge lucrul",
           "s1": {
             "t": "Analiză",
-            "d": "Analizăm procesul și stabilim volumul de lucru."
+            "d": "Parcurgem procesul și stabilim ce intră în pilot."
           },
           "s2": {
             "t": "Pilot",
-            "d": "Livrări mici, pe care le puteți încerca pe parcurs."
+            "d": "Livrăm pe bucăți. Pe fiecare o puteți deschide și încerca."
           },
           "s3": {
             "t": "Lansare",
-            "d": "Se lansează cu aprobarea dvs., apoi îl extindem."
+            "d": "Lansăm când spuneți „da”. Apoi îl dezvoltăm mai departe."
           }
         }
       },
-      "do": "Ce facem",
-      "get": "Ce obțineți",
       "docs": {
         "kicker": "Documente și contabilitate",
-        "title": "Facturile încă se reintroduc de mână",
-        "pain": "O cifră greșită, și stocul nu mai corespunde cu banii, iar căutarea greșelii ia o seară întreagă. Când singurul om care cunoaște procesul e în concediu, documentele se adună.",
-        "do": "AI citește factura și pregătește o recepție în ciornă în ERP-ul sau în 1C-ul dvs. Contabilul doar o verifică.",
-        "get": "Verificare în loc de introducere manuală. Sistemul contabil rămâne pe loc: ne conectăm la el.",
-        "p1": "Introducerea documentelor: facturile și fotografiile devin ciorne în sistem",
-        "p2": "Furnizorii și articolele, potrivite cu nomenclatoarele dvs.",
-        "p3": "Tot ce e neclar e marcat pentru verificare de către un om",
-        "next": "Arătați-ne cum ajunge o factură în sistem și vă spunem ce ar acoperi un pilot.",
-        "cta": "Descrieți proiectul"
+        "title": "Luni dimineață. Un teanc de facturi.",
+        "pain": "Cineva le introduce în sistemul contabil rând cu rând. O cifră greșită și stocul nu mai bate cu banii, iar greșeala se caută o seară întreagă. Dacă omul care le introduce e bolnav, teancul doar crește.",
+        "do": "AI citește factura, fie ea PDF, scan sau poză făcută cu telefonul, și pregătește o recepție în ciornă în ERP-ul sau în 1C-ul dvs. Contabilul o deschide, o verifică și o validează.",
+        "get": "Oamenii nu mai tastează cifre, ci le verifică. Sistemul contabil rămâne același: ne conectăm la cel pe care îl aveți deja.",
+        "p1": "Ciorne gata de verificat în locul teancului de hârtii",
+        "p2": "Furnizorii și articolele, găsite în nomenclatoarele dvs.",
+        "p3": "Când nu e sigur, nu ghicește: marchează rândul pentru un om",
+        "next": "Scrieți-ne ce documente primiți și în ce sistem le introduceți. Vă spunem de unde merită început pilotul și pentru ce e prea devreme.",
+        "cta": "Descrieți documentele"
       },
       "data": {
         "kicker": "Date și rapoarte",
-        "title": "Orice întrebare despre cifre așteaptă un raport",
-        "pain": "Ca să aflați marja de luna trecută, cineva exportă datele, face un tabel și îl trimite a doua zi. Deciziile așteaptă acel om și acel fișier.",
-        "do": "AI răspunde la întrebări în cuvinte simple din datele de contabilitate și vânzări și desenează graficul, direct în sistemul în care lucrați.",
-        "get": "Răspunsuri din datele dvs. în 5 secunde, fără să așteptați un raport.",
-        "p1": "Întrebări către date: întrebați în cuvinte simple, primiți cifre reale",
-        "p2": "Dashboard-uri: P&L, KPI, analiza costurilor, gradul de încărcare",
-        "p3": "Sincronizare în timp real între depozit, site, contabilitate și CRM",
-        "next": "Trimiteți-ne întrebările despre cifre pe care le puneți cel mai des și vă arătăm cum le-ar răspunde sistemul.",
-        "cta": "Discutăm proiectul"
+        "title": "„Ce marjă am avut în noiembrie?” „Mâine.”",
+        "pain": "Ca să vă răspundă, cineva exportă datele, face un tabel și trimite fișierul a doua zi. Între timp aveți deja altă întrebare. Decizia așteaptă până când un singur om își găsește o oră liberă.",
+        "do": "Scrieți întrebarea în cuvinte obișnuite, direct în sistemul în care lucrați. AI scoate cifrele din contabilitate și vânzări și desenează graficul.",
+        "get": "Răspuns din datele dvs. în 5 secunde. Fără să așteptați pe cineva și fără să rugați pe cineva.",
+        "p1": "Întrebați ca pe un coleg, primiți cifra din evidență și un grafic",
+        "p2": "Dashboard-uri P&L, KPI, costuri și încărcare, fără asamblare manuală",
+        "p3": "Depozit, site, contabilitate și CRM sincronizate în timp real",
+        "next": "Trimiteți-ne trei întrebări pe care i le puneți cel mai des contabilului sau analistului. Vă arătăm cum le-ar răspunde sistemul.",
+        "cta": "Trimiteți întrebările"
       }
     },
     "process": {
       "kicker": "Proces",
-      "title": "De la analiză la un pilot funcțional.",
+      "title": "Cum ajungem la un pilot funcțional",
       "s1": {
         "title": "Analiză",
-        "text": "Analiza de business de mai sus: harta procesului, blocajele și alegerea a ceea ce automatizăm primul.",
+        "text": "Analiza descrisă mai sus: harta procesului, blocajele și decizia despre ce automatizăm primul.",
         "when": "1–2 săptămâni"
       },
       "s2": {
         "title": "Proiectare",
-        "text": "Împreună cu echipa dvs. stabilim ce intră în pilot, arhitectura și cifra care va arăta că pilotul a reușit."
+        "text": "Ne așezăm cu echipa dvs. și notăm trei lucruri: ce intră în pilot, cum e construit și cifra care ne va arăta că a reușit."
       },
       "s3": {
         "title": "Construim pilotul",
-        "text": "Sarcinile mari sunt împărțite în livrări mici. La fiecare pas vedeți o versiune funcțională pe mediul de test.",
+        "text": "Împărțim lucrul în bucăți mici și le predăm pe rând. Pe fiecare o puteți deschide pe mediul de test și încerca.",
         "when": "2–4 săptămâni"
       },
       "s4": {
         "title": "Lansare și extindere",
-        "text": "Lansăm, măsurăm rezultatul față de cifra convenită și planificăm împreună următorul proces.",
+        "text": "Lansăm, comparăm rezultatul cu acea cifră și hotărâm împreună ce proces urmează.",
         "when": "în continuare"
       },
       "build": {
         "kicker": "Cum construim",
         "title": "Agenții scriu codul. Inginerii răspund pentru el.",
-        "text": "Vă temeți că o modificare vă strică evidența? Fiecare modificare trece prin aceleași verificări înainte să ajungă în sistemul dvs.",
+        "text": "Aveți dreptate să vă temeți că o modificare vă poate strica evidența. Se întâmplă. De aceea orice modificare, chiar și de un rând, parcurge același drum înainte să ajungă la dvs.",
         "r1": {
           "a": "agentul scrie",
           "b": "cod + teste"
@@ -249,11 +247,11 @@
           "b": "cu aprobarea dvs."
         }
       },
-      "next": "Nimic nu se lansează fără aprobarea dvs.",
+      "next": "Până nu spuneți „da”, nimic nu se lansează.",
       "nextCta": "Arătați-ne procesul"
     },
     "stack": {
-      "title": "Tehnologii cu care lucrăm",
+      "title": "Cu ce construim și la ce ne conectăm",
       "kicker": "Stack tehnologic",
       "groups": {
         "backend": "Backend și integrări",
@@ -334,17 +332,17 @@
     "analysis": {
       "kicker": "Analiză de business",
       "title": "Întâi ordinea. Apoi automatizarea",
-      "lead": "Procesele există doar în capul oamenilor, comenzile se pierd între departamente și nimeni nu știe unde se duc orele. Dacă automatizați pasul greșit, plătiți degeaba. De aceea, înainte de orice linie de cod, vedem cum se face de fapt munca și arătăm unde AI și automatizarea vor aduce rezultat și unde nu.",
-      "doTitle": "Ce facem",
-      "d1": "Interviuri și parcurgerea fiecărui proces așa cum merge azi",
-      "d2": "O hartă a procesului cu fiecare predare între oameni și sisteme",
-      "d3": "Lista blocajelor și a operațiunilor manuale",
-      "d4": "Unde se potrivește AI: documente, date, conținut, agenți",
-      "d5": "Priorități și o estimare a efortului pentru fiecare punct",
-      "getTitle": "Ce obțineți",
-      "g1": "O hartă a proceselor dvs.",
-      "g2": "Punctele de automatizare, ordonate după prioritate",
-      "g3": "Un plan de pilot pentru primul dintre ele",
+      "lead": "Întrebați trei angajați cum se procesează la dvs. o comandă și veți primi trei răspunsuri. Procesul există doar în capul oamenilor, comenzile se pierd între departamente și nimeni nu știe unde se duc orele. Dacă automatizați așa cum e, obțineți aceeași încurcătură, doar mai repede. De aceea întâi vedem cum se face de fapt munca și vă spunem unde ajută AI și unde nu.",
+      "doTitle": "Cum decurge analiza",
+      "d1": "Vorbim cu oamenii și vedem cum merge procesul azi, nu cum scrie în regulament",
+      "d2": "Desenăm harta: cine ce predă și cui, oameni și sisteme",
+      "d3": "Marcăm unde stă munca pe loc și unde se face de mână",
+      "d4": "Notăm ce poate prelua AI: documente, date, conținut, agenți",
+      "d5": "Pentru fiecare punct spunem cât e de lucru și ce urmează primul",
+      "getTitle": "Cu ce rămâneți",
+      "g1": "Harta proceselor dvs., așa cum merg ele de fapt",
+      "g2": "Lista a ceea ce merită automatizat, în ordinea priorității",
+      "g3": "Planul de pilot pentru primul punct din listă",
       "cta": "Arătați-ne procesul",
       "map": {
         "label": "Exemplu de hartă a procesului: de la comandă la factură",
@@ -359,9 +357,9 @@
         "hot": "pas manual",
         "caption": "Hartă de exemplu, pași ilustrativi."
       },
-      "term": "Un audit standard durează 1–2 săptămâni, în funcție de complexitate.",
+      "term": "De obicei durează 1–2 săptămâni, în funcție de complexitate.",
       "more": "Despre serviciul de analiză și audit",
-      "next": "Începeți cu procesul care vă doare cel mai tare."
+      "next": "Nu trebuie să veniți cu totul. Alegeți un singur proces, cel de care v-ați săturat cel mai tare."
     },
     "stats": {
       "label": "Solterprise în cifre",
@@ -373,7 +371,7 @@
     "pricing": {
       "kicker": "Prețuri",
       "title": "Cât costă?",
-      "lead": "Prețuri de pornire pentru proiecte tipice. Descrieți proiectul și calculăm costul exact. Puteți începe cu un pilot la preț fix.",
+      "lead": "Mai jos sunt prețurile de la care pornesc proiectele tipice, ca să vă faceți o idee. Cifra exactă v-o spunem după ce aflăm ce vă trebuie. Dacă nu vreți să riscați toată suma, începeți cu un pilot la preț fix.",
       "from": "de la",
       "more": "Detalii despre serviciu",
       "note": "* Prețurile sunt orientative și depind de complexitatea proiectului.",
@@ -391,7 +389,7 @@
         "landing": {
           "dir": "MVP · software la comandă",
           "name": "Landing Page",
-          "desc": "Site de o pagină cu design la comandă și layout responsiv",
+          "desc": "Site de o pagină: design făcut pentru dvs., layout responsiv",
           "term": "2–3 săptămâni"
         },
         "corporate": {
@@ -412,32 +410,32 @@
           "desc": "Aplicație cross-platform pentru Android și iOS"
         }
       },
-      "cta": "Aflați costul"
+      "cta": "Cât costă proiectul meu"
     },
     "objections": {
       "kicker": "Înainte de start",
-      "title": "Ce îi oprește de obicei pe antreprenori",
+      "title": "Ce ne întreabă lumea înainte de start",
       "price": {
         "q": "Nu e scump?",
-        "a": "Începem cu un pilot la preț fix, convenit dinainte. Prețurile de pornire sunt mai sus, iar costul exact îl calculăm după ce aflăm ce vă trebuie."
+        "a": "Depinde cu ce comparați, de aceea nu vă cerem să plătiți totul dintr-o dată. Începeți cu un pilot la preț fix, convenit înainte de start. Ordinul de mărime e mai sus, iar cifra exactă v-o spunem după ce înțelegem ce vă trebuie."
       },
       "time": {
-        "q": "Când vedem un rezultat?",
-        "a": "Un pilot MVP durează 2–4 săptămâni, iar auditul, dacă începem cu el, 1–2 săptămâni. La fiecare pas vedeți o versiune funcțională pe mediul de test."
+        "q": "Când văd ceva concret?",
+        "a": "Un pilot durează 2–4 săptămâni. Dacă începem cu un audit, adăugați încă 1–2. Nu trebuie să așteptați finalul: la fiecare pas există o versiune funcțională pe mediul de test, intrați și vă uitați."
       },
       "specific": {
-        "q": "Procesele noastre sunt specifice. Se potrivește?",
-        "a": "Tocmai de aceea începem prin a vă analiza procesul. Pilotul se construiește după felul în care lucrează echipa acum, iar unde AI nu ajută, vă spunem direct."
+        "q": "La noi totul e altfel. Vă descurcați?",
+        "a": "Așa e la toată lumea și e în regulă. De aceea primul lucru pe care îl facem e să vedem cum merg de fapt lucrurile la dvs., iar pilotul îl construim pornind de acolo. Dacă undeva AI nu ajută, vă spunem înainte să plătiți."
       },
       "tried": {
-        "q": "Am mai încercat automatizarea și n-a mers.",
-        "a": "Înainte de pilot convenim cifra care va arăta că a reușit. După lansare măsurăm rezultatul față de această cifră, așa că judecați după fapte."
+        "q": "Am mai încercat să automatizăm. N-a mers.",
+        "a": "Nu știm ce n-a mers atunci, povestiți-ne. Regula noastră: înainte de pilot alegem împreună o singură cifră care va arăta dacă a reușit. După lansare comparăm, iar dvs. judecați singuri."
       },
       "accounting": {
         "q": "Nu ne stricați evidența contabilă?",
-        "a": "1C-ul sau ERP-ul rămâne pe loc: ne conectăm la el. Fiecare modificare trece prin QA, verificarea tech lead-ului și mediul de test și se lansează doar cu aprobarea dvs."
+        "a": "N-ar trebui, și iată de ce. Nu vă înlocuim și nu vă rescriem 1C-ul sau ERP-ul, ci ne conectăm la el. Orice modificare trece prin QA, verificarea tech lead-ului și mediul de test și se lansează doar după ce spuneți „da”."
       },
-      "next": "Aveți altă întrebare? Răspundem în 24 de ore.",
+      "next": "Nu ați găsit întrebarea dvs.? Puneți-o, răspundem în 24 de ore.",
       "cta": "Puneți o întrebare"
     },
     "demos": {

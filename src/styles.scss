@@ -132,16 +132,10 @@ button, input, textarea, select { font: inherit; }
   padding: 3px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
 }
 
-/* Offer blocks: "what we do → what you get" and a list of points (directions, MVP) */
-.vb-flow { display: grid; gap: 14px; }
-.vb-flow > div { padding-left: 18px; border-left: 2px solid var(--line-2); }
-.vb-flow dt {
-  font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 4px;
-}
-.vb-flow .get { border-left-color: var(--accent); }
-.vb-flow .get dt { color: var(--link); }
-.vb-flow .get dd { font-weight: 600; }
+/* Offer blocks: how it works, then what changes for the client (emphasized), and a list of points (directions, MVP) */
+.vb-flow { display: grid; gap: 12px; max-width: 34em; }
+.vb-flow > p { padding-left: 18px; border-left: 2px solid var(--line-2); }
+.vb-flow .get { border-left-color: var(--accent); font-weight: 600; }
 .vb-pts { display: grid; gap: 8px; font-size: .9375rem; color: var(--muted); }
 .vb-pts li { position: relative; padding-left: 22px; }
 .vb-pts li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 10px; height: 1px; background: var(--link); }

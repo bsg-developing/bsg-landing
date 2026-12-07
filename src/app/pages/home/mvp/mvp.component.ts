@@ -35,10 +35,10 @@ import {ALSO_LINKS, DIRECTION_POINTS, DIRECTIONS, MVP, MVP_STEPS} from '../home.
             </div>
           </div>
           <div class="body">
-            <dl class="vb-flow">
-              <div><dt>{{ 'home.services.do' | transloco }}</dt><dd>{{ 'home.services.mvp.do' | transloco }}</dd></div>
-              <div class="get"><dt>{{ 'home.services.get' | transloco }}</dt><dd>{{ 'home.services.mvp.get' | transloco }}</dd></div>
-            </dl>
+            <div class="vb-flow">
+              <p>{{ 'home.services.mvp.do' | transloco }}</p>
+              <p class="get">{{ 'home.services.mvp.get' | transloco }}</p>
+            </div>
             <ul class="vb-pts">
               @for (p of points; track p) {
                 <li>{{ 'home.services.mvp.' + p | transloco }}</li>

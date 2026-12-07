@@ -55,7 +55,7 @@ import {OBJECTIONS} from '../home.data';
     }
     details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
     summary:hover { color: var(--link); }
-    details p { padding: 0 48px 20px 0; color: var(--muted); max-width: 44em; }
+    details p { padding: 0 48px 20px 0; color: var(--muted); max-width: 30em; }
     .next { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
     .arr { margin-left: 6px; }
   `,

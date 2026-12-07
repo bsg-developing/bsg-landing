@@ -1,5 +1,8 @@
 :host { display: block; }
 
+/* the lead is long: keep the line near 65 characters */
+.vb-sec__head p { max-width: 32em; }
+
 .b-an { display: grid; gap: 40px; }
 @media (min-width: 1000px) {
   .b-an { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 72px; align-items: start; }

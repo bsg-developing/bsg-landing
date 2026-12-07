@@ -7,10 +7,10 @@
           <p class="kicker">0{{ i + 1 }} · {{ k + '.kicker' | transloco }}</p>
           <h2 [id]="'dir-' + d.key + '-title'">{{ k + '.title' | transloco }}</h2>
           <p class="pain">{{ k + '.pain' | transloco }}</p>
-          <dl class="vb-flow">
-            <div><dt>{{ 'home.services.do' | transloco }}</dt><dd>{{ k + '.do' | transloco }}</dd></div>
-            <div class="get"><dt>{{ 'home.services.get' | transloco }}</dt><dd [innerHTML]="k + '.get' | transloco | nowrapRanges"></dd></div>
-          </dl>
+          <div class="vb-flow">
+            <p>{{ k + '.do' | transloco }}</p>
+            <p class="get" [innerHTML]="k + '.get' | transloco | nowrapRanges"></p>
+          </div>
           <ul class="vb-pts">
             @for (p of points; track p) {
               <li>{{ k + '.' + p | transloco }}</li>
