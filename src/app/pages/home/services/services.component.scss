@@ -1,0 +1,72 @@
+:host { display: block; }
+
+.b-dirs { display: grid; gap: 16px; }
+@media (min-width: 800px) { .b-dirs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.b-dir {
+  position: relative;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  transition: border-color .2s;
+
+  &:hover { border-color: var(--lead-line); }
+
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.375rem);
+    line-height: 1.06;
+    letter-spacing: -.035em;
+    overflow-wrap: break-word;
+  }
+  .d { color: var(--muted); max-width: 30em; }
+  ul { display: grid; gap: 10px; margin-top: 6px; font-size: 1rem; }
+  li { padding-left: 22px; position: relative; }
+  li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: .7em;
+    width: 10px;
+    height: 1px;
+    background: var(--link);
+  }
+  > a { margin-top: auto; align-self: flex-start; }
+}
+@media (min-width: 1000px) { .b-dir { padding: 40px; } }
+
+/* cursor spotlight and lift, only with a real pointer */
+@media (hover: hover) and (pointer: fine) {
+  .b-dir {
+    overflow: hidden;
+    transition: transform .45s var(--ease), border-color .3s;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--accent-rgb), var(--spot)), transparent 62%);
+      opacity: 0;
+      transition: opacity .45s var(--ease);
+      pointer-events: none;
+    }
+    &:hover { transform: translateY(-3px); }
+    &:hover::after { opacity: 1; }
+  }
+}
+
+.b-also {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 1rem;
+
+  b { color: var(--text); font-weight: 500; margin-right: 4px; }
+  .ulink { font-weight: 500; }
+}

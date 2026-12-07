@@ -1,49 +1,50 @@
-<div class="footer-wrapper">
-  <div class="footer-glow"></div>
-
-  <section class="footer-section">
-    <div class="footer-container">
-      <div class="footer-grid three-columns">
-        <div class="footer-block">
-          <div class="footer-title">{{'activity'| transloco}}</div>
-          @for (service of footerServices; track service.slug) {
-            <a class="footer-link" [routerLink]="['/' + currentLang(), 'services', service.slug]">
-              {{ getServiceTitle(service) }}
-            </a>
+<footer class="vb-footer">
+  <div class="wrap">
+    <div class="vb-footer__grid">
+      <div class="f-col f-col--brand">
+        <a class="brand" [routerLink]="lr.home()">
+          <img class="brand__mark" src="/assets/images/brandmark.svg" width="34" height="26" alt="">
+          <span>Solterprise</span>
+        </a>
+        <nav class="f-nav" [attr.aria-label]="'footer.nav' | transloco">
+          @for (item of menuItems; track item.fragment) {
+            <a class="f-link" [routerLink]="lr.home()" [fragment]="item.fragment">{{ item.labelKey | transloco }}</a>
           }
-        </div>
-
-        <div class="footer-block">
-          <div class="footer-title">{{'socials'| transloco}}</div>
-          <a class="footer-link" href="https://www.linkedin.com/company/solterprise" target="_blank" rel="noopener noreferrer nofollow">
-            <i class="ri-linkedin-box-line"></i> LinkedIn
-          </a>
-          <a class="footer-link" href="https://t.me/SolterpriseSupportBot" target="_blank" rel="noopener noreferrer nofollow">
-            <i class="ri-telegram-line"></i> Telegram
-          </a>
-          <a class="footer-link" href="https://wa.me/message/3BWFY3BN2PMLO1" target="_blank" rel="noopener noreferrer nofollow">
-            <i class="ri-whatsapp-line"></i> WhatsApp
-          </a>
-        </div>
-
-        <div class="footer-block">
-          <div class="footer-title">{{'contacts'| transloco}}</div>
-          <a class="footer-link tel" href="tel:+37379294106">+(373) 79 294 106</a>
-          <a class="footer-link tel" href="tel:+37360035014">+(373) 60 0350 14</a>
-          <span class="footer-link">
-            Business Software Group SRL<br>
-            MD 2001, mun. Chisinau,<br>
-            bd. D. Cantemir, 6
-          </span>
-        </div>
+          <a class="f-link" [routerLink]="lr.home()" [fragment]="contactFragment">{{ 'nav.contact' | transloco }}</a>
+        </nav>
       </div>
 
-      <div class="footer-bottom">
-        <div class="footer-logo">
-          <img src="assets/images/logo.png" alt="Solterprise logo" width="140" height="40">
-        </div>
-        <p class="footer-copyright">&copy; 2024&ndash;2026 Business Software Group SRL</p>
+      <nav class="f-col f-col--services" aria-labelledby="f-services-title">
+        <p class="f-title" id="f-services-title">{{ 'footer.services' | transloco }}</p>
+        <ul class="f-list f-list--services">
+          @for (service of footerServices; track service.slug) {
+            <li>
+              <a class="f-link" [routerLink]="['/' + lr.lang(), 'services', service.slug]">{{ serviceTitle(service) }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="f-col">
+        <p class="f-title">{{ 'footer.contacts' | transloco }}</p>
+        <ul class="f-list">
+          <li><a class="f-link f-tel" href="tel:+37379294106">+373 79 294 106</a></li>
+          <li><a class="f-link f-tel" href="tel:+37360035014">+373 60 035 014</a></li>
+        </ul>
+        <p class="f-title f-title--gap">{{ 'footer.socials' | transloco }}</p>
+        <ul class="f-list f-list--row">
+          <li><a class="f-link" href="https://www.linkedin.com/company/solterprise" target="_blank" rel="noopener noreferrer nofollow">LinkedIn</a></li>
+          <li><a class="f-link" href="https://t.me/SolterpriseSupportBot" target="_blank" rel="noopener noreferrer nofollow">Telegram</a></li>
+          <li><a class="f-link" href="https://wa.me/message/3BWFY3BN2PMLO1" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a></li>
+        </ul>
+        <address class="f-address">
+          Business Software Group SRL<br>
+          MD 2001, mun. Chisinau,<br>
+          bd. D. Cantemir, 6
+        </address>
       </div>
     </div>
-  </section>
-</div>
+
+    <p class="vb-footer__legal">&copy; 2024&ndash;2026 Business Software Group SRL &middot; {{ 'footer.location' | transloco }}</p>
+  </div>
+</footer>

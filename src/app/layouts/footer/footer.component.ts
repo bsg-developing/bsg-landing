@@ -1,28 +1,26 @@
 import {Component, inject} from '@angular/core';
-import {TranslocoPipe, TranslocoService} from '@jsverse/transloco';
 import {RouterLink} from '@angular/router';
-import {toSignal} from '@angular/core/rxjs-interop';
+import {TranslocoPipe} from '@jsverse/transloco';
 import {SERVICES} from '../../core/constants/services';
+import {CONTACT_FRAGMENT, MENU_ITEMS} from '../../core/constants/menu-items';
+import {LangRouteService} from '../../core/services/lang-route.service';
+
+type Service = (typeof SERVICES)[number];
 
 @Component({
   selector: 'app-footer',
-  imports: [
-    TranslocoPipe,
-    RouterLink,
-  ],
+  imports: [TranslocoPipe, RouterLink],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss'
 })
 export class FooterComponent {
-  private transloco = inject(TranslocoService);
-  readonly currentLang = toSignal(this.transloco.langChanges$, {
-    initialValue: this.transloco.getActiveLang()
-  });
+  readonly lr = inject(LangRouteService);
+  readonly menuItems = MENU_ITEMS;
+  readonly contactFragment = CONTACT_FRAGMENT;
+  readonly footerServices = SERVICES;
 
-  footerServices = SERVICES;
-
-  getServiceTitle(service: any): string {
-    const lang = this.currentLang();
+  serviceTitle(service: Service): string {
+    const lang = this.lr.lang();
     if (lang === 'ro') return service.titleRo ?? service.title;
     if (lang === 'ru') return service.title ?? '';
     return service.titleEng ?? service.title;

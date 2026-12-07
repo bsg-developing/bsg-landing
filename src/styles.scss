@@ -1,122 +1,187 @@
+/* =====================================================================
+   Design tokens. Dark is the default; light comes from [data-theme="light"]
+   on <html> (set by the inline script in index.html before first paint) or,
+   without JS, from the system preference.
+   ===================================================================== */
+@mixin theme-light {
+  --bg: #F5F4F0; --surface: #FFFFFF; --surface-2: #F1EFE9; --line: #DFDCD3; --line-2: #CFCBC0;
+  --text: #15171B; --muted: #54575E; --faint: #6A6D75;
+  --accent: #5B45E0; --accent-ink: #FFFFFF; --accent-hover: #4833C8; --accent-rgb: 91, 69, 224;
+  --link: #4F3AD1; --focus: #4F3AD1;
+  --btn-line: #A29E93; --btn-hover: #EBE8E1; --field-line: #8C887D;
+  --hdr-bg: rgba(245, 244, 240, .86); --chip-bg: rgba(255, 255, 255, .82);
+  --lead-top: #ECE8FF; --lead-line: #A698F0; --bar-idle: #D8D4CA; --logo: #2A2C32; --logo-filter: grayscale(1);
+  --hz-line: rgba(91, 69, 224, .38); --hz-glow: .26; --hz-rim: .22; --breath: .16; --spot: .09;
+  --demo-shadow: 0 30px 60px -28px rgba(46, 34, 120, .28), 0 2px 6px rgba(21, 23, 27, .05);
+  --menu-shadow: 0 20px 48px rgba(21, 23, 27, .16); --card-shadow: 0 1px 2px rgba(21, 23, 27, .04);
+  --ok-bg: #E2F2EA; --ok-fg: #0B6B45; --danger: #B3261E; --danger-bg: #FBE9E7;
+  color-scheme: light;
+}
+
 :root {
-  --primary-color: #000000;
-  --secondary-color: #1E1F20;
-  --secondary-hover-color: #333537;
+  --bg: #09090B; --surface: #131316; --surface-2: #1A1A1F; --line: #28282E; --line-2: #34343C;
+  --text: #EDEDEF; --muted: #A6A6B0; --faint: #8E8E99;
+  --accent: #8B7CFF; --accent-ink: #0B0A14; --accent-hover: #A195FF; --accent-rgb: 139, 124, 255;
+  --link: #B3A8FF; --focus: #C9C1FF;
+  --btn-line: #4A4A55; --btn-hover: #1D1D23; --field-line: #55555F;
+  --hdr-bg: rgba(9, 9, 11, .84); --chip-bg: rgba(19, 19, 22, .8);
+  --lead-top: #1B1930; --lead-line: #5A4FB8; --bar-idle: #3A3A45; --logo: #D5D5DC; --logo-filter: grayscale(1) brightness(1.15);
+  --hz-line: rgba(179, 168, 255, .55); --hz-glow: .38; --hz-rim: .35; --breath: .3; --spot: .16;
+  --demo-shadow: 0 40px 80px -20px rgba(0, 0, 0, .7); --menu-shadow: 0 24px 60px rgba(0, 0, 0, .6); --card-shadow: none;
+  --ok-bg: #14261D; --ok-fg: #8FE0B4; --danger: #FF9A92; --danger-bg: #2A1414;
 
-  --focus-color: #282A2C;
-  --focus-hover-color: #37393B;
+  --font-display: "Bricolage Grotesque", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --header-h: 72px;
 
-  --button-hover-color: #2f3030;
-
-  --text-color: #fff;
-  --text-secondary-color: #D8D8D8;
-  --heading-secondary-color: #444746;
-  --placeholder-color: #ABAFB3;
-
-  --bg-color: #000000;
-  --second-bg-color: #131313;
-  --main-color: #00ffee;
-  --color-white: #ffffff;
-  --color-light-gray: #dbdbdb;
-  --color-dark-gray: #191919;
-  --color-almost-black: #0a0a0a;
-  --color-black: #000000;
-  --color-error: #e06363;
-  --color-highlight: #056370;
-
-  --font-base: "e-Ukraine", sans-serif;
-  --font-bold: 500;
-  --font-regular: 200;
-  --font-title: "Clash Display", sans-serif;
+  color-scheme: dark;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  outline: none;
-  box-sizing: border-box;
-  font-family: "Open Sans", sans-serif;
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) { @include theme-light; }
 }
+:root[data-theme="light"] { @include theme-light; }
 
-html, body {
+/* =====================================================================
+   Base
+   ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
   scroll-behavior: smooth;
-  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--primary-color);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17.5px;
+  line-height: 1.6;
 }
 
+app-root { display: flex; flex-direction: column; flex: 1 0 auto; }
+app-root > main, .app-main { flex: 1 0 auto; }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+button, input, textarea, select { font: inherit; }
+
+:is(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 
-::-webkit-scrollbar-thumb {
-  background-color: #888;
-  border-radius: 5px;
-  transition: background-color 0.3s ease;
+[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background-color: #555;
+/* =====================================================================
+   Layout: container and sections
+   ===================================================================== */
+.wrap {
+  max-width: 1232px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-
-::-webkit-scrollbar-track {
-  background-color: #f1f1f1;
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-track:hover {
-  background-color: #e0e0e0;
-}
-
-::-webkit-scrollbar-corner {
-  background-color: #f1f1f1;
-}
-
-@media (max-width: 768px) {
-  ::-webkit-scrollbar {
-    display: none;
+@media (min-width: 700px) {
+  .wrap {
+    padding-left: max(32px, env(safe-area-inset-left, 0px));
+    padding-right: max(32px, env(safe-area-inset-right, 0px));
   }
 }
 
+.vb-sec { padding-block: 72px; }
+@media (min-width: 1000px) { .vb-sec { padding-block: 120px; } }
+.vb-sec__head { display: grid; gap: 16px; margin-bottom: 44px; }
+.vb-sec__head h2 {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(2.125rem, 1.2rem + 3.6vw, 4.25rem);
+  line-height: 1; letter-spacing: -.04em; max-width: 15em;
+}
+.vb-sec__head p { color: var(--muted); max-width: 38em; font-size: 1.125rem; }
 
-a {
-  text-decoration: none;
+/* =====================================================================
+   Typography helpers
+   ===================================================================== */
+.kicker { font-family: var(--font-mono); font-size: 13px; color: var(--link); letter-spacing: .02em; }
+.display { font-family: var(--font-display); font-weight: 500; letter-spacing: -.035em; }
+.muted { color: var(--muted); }
+.pill {
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .04em;
+  padding: 3px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
 }
 
-.token-keyword {
-  color: #569CD6;
+/* Inline link with an underline that slides in from the left */
+.ulink {
+  position: relative;
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--link); font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+.ulink::after {
+  content: ""; position: absolute; left: 0; right: 0; top: calc(50% + .78em); height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: left;
+  transition: transform .45s var(--ease); pointer-events: none;
+}
+.ulink:hover::after { transform: scaleX(1); }
+
+/* =====================================================================
+   Buttons
+   ===================================================================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 26px; border-radius: 999px;
+  font-family: inherit; font-weight: 600; font-size: 16.5px; line-height: 1.2;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  border: 1px solid var(--btn-line); background: transparent; color: var(--text);
+  transform: translate(var(--bx, 0px), var(--by, 0px));
+  transition: background .15s, border-color .15s, color .15s, transform .3s var(--ease);
+}
+.btn:hover { border-color: var(--text); background: var(--btn-hover); }
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn--sm { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.btn .arr { display: inline-block; transition: transform .3s var(--ease); }
+.btn:hover .arr { transform: translateX(4px); }
+
+/* =====================================================================
+   Motion. Hidden states exist only under html.js-anim, which the app sets
+   in the browser when prefers-reduced-motion is not "reduce".
+   ===================================================================== */
+/* Scroll reveal: add .rv to arm, .in to play */
+.js-anim .rv { opacity: 0; transform: translateY(18px); }
+.js-anim .rv.in {
+  opacity: 1; transform: none;
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
 }
 
-.token-method {
-  color: #4EC9B0;
+/* Smooth colour change while the theme switches (class set for ~500 ms) */
+html.theming, html.theming *, html.theming *::before, html.theming *::after {
+  transition: background-color .45s var(--ease), color .45s var(--ease), border-color .45s var(--ease),
+    box-shadow .45s var(--ease), opacity .45s var(--ease) !important;
 }
 
-.token-string {
-  color: #CE9178;
-}
-
-.token-function {
-  color: #DCDCAA;
-}
-
-.scrolltop-button {
-  bottom: 75px !important;
-}
-
-.vercel-subtitle {
-  letter-spacing: 0.5px;
-  text-align: left;
-  font-size: 18px;
-  color: #aaa;
-  line-height: 1.8;
-  margin-bottom: 60px;
-
-  strong {
-    background: linear-gradient(to right, #4a90e2, #a355b9, #ff6b6b);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
 }

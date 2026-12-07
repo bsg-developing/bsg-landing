@@ -1,0 +1,32 @@
+:host { display: block; }
+
+.vb-logos {
+  position: relative;
+  padding-block: 72px 56px;
+
+  p { font-size: 14.5px; color: var(--muted); margin-bottom: 22px; }
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+  li { min-height: 76px; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; color: var(--logo); padding: 8px; }
+}
+@media (min-width: 1100px) {
+  .vb-logos ul { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+}
+
+.lg { display: block; flex: none; max-width: 100%; }
+.lg--mono {
+  background: currentColor;
+  -webkit-mask: var(--src) center / contain no-repeat;
+  mask: var(--src) center / contain no-repeat;
+}
+.lg--full { background: var(--src) center / contain no-repeat; filter: var(--logo-filter); }
+
+$p: '/assets/images/partners/';
+.lg-vitra { --src: url('#{$p}vitra.svg'); width: 108px; height: 19px; }
+.lg-crafti { --src: url('#{$p}crafti.svg'); width: 92px; height: 27px; }
+.lg-gsg { --src: url('#{$p}gsg.png'); width: 108px; height: 64px; }
+.lg-puma { --src: url('#{$p}puma.svg'); width: 62px; height: 48px; }
+.lg-sport { --src: url('#{$p}sport-spirit.svg'); width: 124px; height: 27px; }
+.lg-jlc { --src: url('#{$p}jlc.png'); width: 68px; height: 42px; }
+.lg-jucarenia { --src: url('#{$p}jucarenia.svg'); width: 112px; height: 30px; }
+.lg-copanca { --src: url('#{$p}copanca.png'); width: 58px; height: 52px; }
+.lg-sroom { --src: url('/assets/images/s-room.svg'); width: 88px; height: 42px; }

@@ -1,117 +1,76 @@
-<main class="contact-section">
-  <div class="container">
-    <div class="contact-content">
-      <form class="contact-form" [formGroup]="form">
-        <h3>{{ 'contactForm.title' | transloco }}</h3>
-        <div formGroupName="customer">
-        <div class="input-group">
-          <p class="input-label required">{{ 'contactForm.firstname' | transloco }}<span>*</span></p>
-          <input type="text" name="name" [placeholder]="'contactForm.placeholderName' | transloco" formControlName="firstName"/>
-          @if (form.get('customer.firstName')?.touched && form.get('customer.firstName')?.invalid){
-            <div class="error">
-              @if (form.get('customer.firstName')?.errors?.['required']){
-                <small>  {{ 'errors.required' | transloco }}</small>
-              }
-            </div>
-          }
+<section class="vb-sec vb-contact" [id]="contactId" aria-labelledby="contact-title">
+  <div class="wrap b-contact">
+    <div class="b-contact__intro">
+      <p class="kicker">{{ 'contact.kicker' | transloco }}</p>
+      <h2 id="contact-title">{{ 'contact.title' | transloco }}</h2>
+      <p class="intro">{{ 'contact.intro' | transloco }}</p>
+      <div class="b-direct">
+        <a class="b-phone" href="tel:+37379294106">+373 79 294 106</a>
+        <small>{{ 'contact.hours' | transloco }}</small>
+        <div class="b-msgr">
+          <a href="https://wa.me/message/3BWFY3BN2PMLO1" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://t.me/SolterpriseSupportBot" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://www.linkedin.com/company/solterprise" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
-          <div class="input-group">
-            <p class="input-label required">{{ 'contactForm.lastName' | transloco }}<span>*</span></p>
-            <input type="text" name="lastName"   [placeholder]="'contactForm.placeholderLastName' | transloco" formControlName="lastName"/>
-            @if (form.get('customer.lastName')?.touched && form.get('customer.lastName')?.invalid){
-              <div class="error">
-                @if (form.get('customer.lastName')?.errors?.['required']){
-                  <small> {{ 'errors.required' | transloco }}</small>
-                }
-              </div>
+      </div>
+    </div>
+
+    <div class="b-form">
+      @if (status() === 'sent') {
+        <div class="b-done" role="status" tabindex="-1" #done>
+          <p class="b-done__title">{{ 'contactForm.sentTitle' | transloco }}</p>
+          <p>{{ 'contactForm.sentText' | transloco }}</p>
+          <button class="btn" type="button" (click)="startOver()">{{ 'contactForm.sendAnother' | transloco }}</button>
+        </div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+          <div class="field">
+            <label for="cf-name">{{ 'contactForm.name' | transloco }}</label>
+            <input id="cf-name" type="text" formControlName="name" autocomplete="name" maxlength="100"
+                   [placeholder]="'contactForm.namePlaceholder' | transloco"
+                   [attr.aria-invalid]="showError('name') ? 'true' : null"
+                   [attr.aria-describedby]="showError('name') ? 'cf-name-err' : null">
+            @if (showError('name')) {
+              <p class="field__err" id="cf-name-err">{{ 'contactForm.errors.nameRequired' | transloco }}</p>
             }
           </div>
 
-
-          <div class="input-group">
-          <p class="input-label required">{{ 'contactForm.email' | transloco }}<span>*</span></p>
-          <input type="email" name="email" [placeholder]="'contactForm.placeholderEmail' | transloco"  formControlName="email" />
-            @if (form.get('customer.email')?.touched && form.get('customer.email')?.invalid) {
-              <div class="error">
-                @if (form.get('customer.email')?.errors?.['required']){
-                  <small>{{ 'errors.required' | transloco }}</small>
-                } @else if (form.get('customer.email')?.errors?.['email']){
-                  <small>{{ 'errors.invalidEmail' | transloco }}</small>
-                }
-              </div>
+          <div class="field">
+            <label for="cf-email">{{ 'contactForm.email' | transloco }}</label>
+            <input id="cf-email" type="email" formControlName="email" autocomplete="email" inputmode="email" maxlength="254"
+                   [placeholder]="'contactForm.emailPlaceholder' | transloco"
+                   [attr.aria-invalid]="showError('email') ? 'true' : null"
+                   [attr.aria-describedby]="showError('email') ? 'cf-email-err' : null">
+            @if (showError('email')) {
+              <p class="field__err" id="cf-email-err">
+                {{ (form.controls.email.hasError('required') ? 'contactForm.errors.emailRequired' : 'contactForm.errors.emailInvalid') | transloco }}
+              </p>
             }
-        </div>
+          </div>
 
-        <div class="input-group">
-          <p class="input-label required">{{ 'contactForm.phone' | transloco }}<span>*</span></p>
-          <input type="tel"   name="phone" [placeholder]="'contactForm.placeholderPhone' | transloco"  formControlName="phone"/>
-          @if (form.get('customer.phone')?.touched && form.get('customer.phone')?.invalid) {
-            <div class="error">
-              @if (form.get('customer.phone')?.errors?.['required']){
-                <small>{{ 'errors.invalidPhone' | transloco }}</small>
-              }
-            </div>
+          <div class="field">
+            <label for="cf-message">{{ 'contactForm.message' | transloco }}</label>
+            <textarea id="cf-message" formControlName="message" maxlength="5000"
+                      [placeholder]="'contactForm.messagePlaceholder' | transloco"
+                      [attr.aria-invalid]="showError('message') ? 'true' : null"
+                      [attr.aria-describedby]="showError('message') ? 'cf-message-err' : null"></textarea>
+            @if (showError('message')) {
+              <p class="field__err" id="cf-message-err">{{ 'contactForm.errors.messageRequired' | transloco }}</p>
+            }
+          </div>
+
+          @if (status() === 'error') {
+            <p class="b-alert" role="alert">{{ 'contactForm.errors.server' | transloco }}</p>
           }
-        </div>
 
-        <div class="input-group">
-          <p class="input-label">{{ 'contactForm.company' | transloco }}</p>
-          <input type="url" name="companyWebsite" [placeholder]="'contactForm.placeholderCompany' | transloco" formControlName="companyName" />
-        </div>
-        </div>
-
-        <div class="textarea-group">
-          <p class="input-label">{{ 'contactForm.message' | transloco }}</p>
-          <textarea name="message" [placeholder]="'contactForm.placeholderMessage' | transloco" formControlName="message"></textarea>
-          @if (form.get('message')?.touched && form.get('message')?.invalid) {
-            <div class="error">
-              @if (form.get('message')?.errors?.['required']){
-                <small> {{ 'errors.invalidMessage' | transloco }}</small>
-              }
-            </div>
-          }
-        </div>
-
-        <button type="submit" class="submit-button" (click)="save()">
-          <span>{{ 'contactForm.sendButton' | transloco }}</span>
-
-          <div class="mail-animation" *ngIf="submissionSuccess()">
-            <i class="fas fa-envelope"></i>
+          <div class="b-form__foot">
+            <button class="btn btn--primary" type="submit" [disabled]="status() === 'sending'">
+              {{ (status() === 'sending' ? 'contactForm.sending' : 'contactForm.send') | transloco }}
+            </button>
+            <span>{{ 'contactForm.noPhone' | transloco }}</span>
           </div>
-        </button>
-      </form>
-
-      <aside class="contact-info">
-        <div class="info-item email-item">
-          <div class="info-icon">
-          </div>
-          <div class="info-text">
-            <h4>{{'contactForm.contact-us'| transloco}}</h4>
-          </div>
-        </div>
-
-        <div class="social-buttons">
-          <a href="https://wa.me/message/3BWFY3BN2PMLO1" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-            <i class="fab fa-whatsapp"></i>
-          </a>
-          <a href="https://www.linkedin.com/company/solterprise" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <i class="fab fa-linkedin"></i>
-          </a>
-          <a href="https://t.me/SolterpriseSupportBot" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-            <i class="fab fa-telegram"></i>
-          </a>
-        </div>
-
-
-        <div class="info-item response-item">
-            <i class="fas fa-clock rotate-icon"></i>
-          <div class="info-text">
-            <h4>{{'contactForm.response'| transloco}}</h4>
-            <p [innerHTML]="'contactForm.period'| transloco"></p>
-          </div>
-        </div>
-      </aside>
+        </form>
+      }
     </div>
   </div>
-</main>
-
+</section>

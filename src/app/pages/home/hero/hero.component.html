@@ -1,0 +1,26 @@
+<section class="vb-hero" #hero aria-labelledby="hero-title">
+  <div class="wrap">
+    <p class="kicker hs" style="--i:0">{{ 'home.hero.kicker' | transloco }}</p>
+    <h1 class="hero-h1" id="hero-title" #h1><span class="h1-src" #h1src>{{ 'home.hero.titleA' | transloco }} <span class="hl">{{ 'home.hero.titleB' | transloco }}</span></span></h1>
+
+    <div class="vb-hero__row">
+      <div>
+        <p class="sub hs" style="--i:1">{{ 'home.hero.sub' | transloco }}</p>
+        <div class="cta hs" style="--i:2">
+          <a class="btn btn--primary" [routerLink]="lr.home()" [fragment]="contactFragment">
+            {{ 'home.hero.cta' | transloco }} <span class="arr" aria-hidden="true">→</span>
+          </a>
+          <a class="btn" [routerLink]="lr.home()" fragment="process">{{ 'home.hero.ctaSecondary' | transloco }}</a>
+        </div>
+        <ul class="assure hs" style="--i:3" [attr.aria-label]="'home.hero.dirsLabel' | transloco">
+          @for (d of directions; track d.key) {
+            <li><a [routerLink]="lr.home()" [fragment]="'dir-' + d.key">{{ 'home.services.' + d.key + '.title' | transloco }}</a></li>
+          }
+        </ul>
+      </div>
+      <app-ask-demo class="hs" style="--i:4"/>
+    </div>
+  </div>
+
+  <app-client-logos/>
+</section>

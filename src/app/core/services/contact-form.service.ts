@@ -4,77 +4,63 @@ import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {CustomerRequest} from '../interfaces/customer';
 
+export type ContactFormStatus = 'idle' | 'sending' | 'sent' | 'error';
+
+/** Short contact form: name, work e-mail, message. No phone. */
 @Injectable({
   providedIn: 'root'
 })
 export class ContactFormService {
-  loading = signal(false);
-  error = signal<string | null>(null);
   private readonly fb = inject(FormBuilder);
   private readonly http = inject(HttpClient);
-  private apiUrl = 'https://api.solterprise.com/api/customer-requests';
-  formInvalid = signal(false);
-  submissionSuccess = signal(false);
+  private readonly apiUrl = 'https://api.solterprise.com/api/customer-requests';
 
-  contactForm = this.fb.group({
-    customer: this.fb.group({
-      firstName: ['', Validators.required],
-      lastName: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      phone: [
-        '',
-        [
-          Validators.required,
-          Validators.pattern(/^\+?[0-9\s\-().]{7,20}$/)
-        ]
-      ],
-      companyName: ['']
-    }),
-    message: ['', Validators.required]
+  readonly status = signal<ContactFormStatus>('idle');
+  /** true after the first submit attempt: errors are shown for every invalid field */
+  readonly submitted = signal(false);
+
+  readonly contactForm = this.fb.nonNullable.group({
+    name: ['', [Validators.required, Validators.maxLength(100)]],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
+    message: ['', [Validators.required, Validators.maxLength(5000)]]
   });
 
-  save() {
+  save(): void {
+    if (this.status() === 'sending') return;
+    this.submitted.set(true);
     this.contactForm.markAllAsTouched();
+    if (this.contactForm.invalid) return;
 
-    if (this.contactForm.invalid) {
-      this.formInvalid.set(true);
-      return;
-    }
-
-    this.formInvalid.set(false);
-    this.error.set(null);
-    this.loading.set(true);
-
-    const rawValue = this.contactForm.getRawValue() as CustomerRequest;
-
-    const cleanedPhone = rawValue.customer.phone.replace(/[^\d+]/g, '');
-
-    const cleanedData: CustomerRequest = {
-      ...rawValue,
+    const {name, email, message} = this.contactForm.getRawValue();
+    // The API keeps its current contract: lastName, phone and companyName are sent empty.
+    const request: CustomerRequest = {
       customer: {
-        ...rawValue.customer,
-        phone: cleanedPhone
-      }
+        firstName: name.trim(),
+        lastName: '',
+        email: email.trim(),
+        phone: '',
+        companyName: ''
+      },
+      message: message.trim()
     };
 
-    this.createRequest(cleanedData).subscribe({
+    this.status.set('sending');
+    this.createRequest(request).subscribe({
       next: () => {
         this.contactForm.reset();
-        this.submissionSuccess.set(true);
-        this.loading.set(false);
-        setTimeout(() => this.submissionSuccess.set(false), 1000);
+        this.submitted.set(false);
+        this.status.set('sent');
       },
-      error: (error) => {
-        this.loading.set(false);
-        this.error.set(error.error?.message || error.error?.errors?.GENERAL?.[0] || 'Ошибка при отправке заявки');
-      }
+      error: () => this.status.set('error')
     });
   }
 
+  /** Back to the form after a successful send. */
+  startOver(): void {
+    this.status.set('idle');
+  }
 
-
-  createRequest(data: CustomerRequest): Observable<any> {
+  createRequest(data: CustomerRequest): Observable<unknown> {
     return this.http.post(this.apiUrl, data);
   }
 }
-

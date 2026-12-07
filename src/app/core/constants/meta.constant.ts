@@ -1,23 +1,28 @@
+/** Home page meta per language: title ≤ 60 characters, description ≤ 155. */
 export interface MetaEntry {
   title: string;
   description: string;
+  /**
+   * @deprecated Not used for SEO any more; kept empty only because SeoService still passes it
+   * to a string parameter. Delete once SeoService stops reading it.
+   */
   keywords: string;
 }
 
 export const META_INFO: Record<string, MetaEntry> = {
   ru: {
-    title: 'Solterprise | AI, разработка сайтов, 1С и автоматизация в Молдове',
-    description: 'IT-компания в Кишинёве. AI-решения, разработка сайтов и приложений, автоматизация 1С, интеграции, UX-дизайн, SEO, DevOps. Интеграция GPT, компьютерное зрение, умная аналитика. ☎ +373 79 294 106.',
-    keywords: 'AI решения Молдова, искусственный интеллект Молдова, разработка сайтов Молдова, создание сайтов Кишинёв, 1С автоматизация Молдова, 1С интеграция, автоматизация бизнеса Молдова, IT компания Молдова, IT компания Кишинёв, разработка ПО Молдова, веб-разработка Кишинёв, мобильная разработка Молдова, UX дизайн Молдова, SEO продвижение Молдова, SMM Молдова, DevOps Молдова, интеграция GPT, AI аналитика, компьютерное зрение, CRM интеграция, ERP, Telegram Mini App, Solterprise'
+    title: 'Solterprise | AI-разработка для бизнеса: запуск за недели',
+    description: 'AI в ERP, 1С и учёте, AI-агенты для бэк-офиса, AI-контент для каталогов интернет-магазинов и быстрый MVP. Пилот по фиксированной цене за 2–4 недели.',
+    keywords: ''
   },
   en: {
-    title: 'Solterprise | AI, Web Development, 1C & Automation in Moldova',
-    description: 'IT company in Chisinau. AI solutions, website & app development, 1C automation, integrations, UX design, SEO, DevOps. GPT integration, computer vision, smart analytics. ☎ +373 79 294 106.',
-    keywords: 'AI solutions Moldova, artificial intelligence Moldova, web development Moldova, website development Chisinau, 1C automation Moldova, 1C integration, business automation Moldova, IT company Moldova, IT company Chisinau, software development Moldova, mobile development Moldova, UX design Moldova, SEO Moldova, SMM Moldova, DevOps Moldova, GPT integration, AI analytics, computer vision, CRM integration, ERP, Telegram Mini App, Solterprise'
+    title: 'Solterprise | AI engineering for business, shipped in weeks',
+    description: 'AI inside ERP, 1C and accounting, AI agents for back-office automation, AI content for store catalogs and fast MVPs. Fixed-price pilot in 2–4 weeks.',
+    keywords: ''
   },
   ro: {
-    title: 'Solterprise | AI, dezvoltare web, 1C și automatizare în Moldova',
-    description: 'Companie IT în Chișinău. Soluții AI, dezvoltare site-uri și aplicații, automatizare 1C, integrări, design UX, SEO, DevOps. Integrare GPT, computer vision, analitică inteligentă. ☎ +373 79 294 106.',
-    keywords: 'soluții AI Moldova, inteligență artificială Moldova, dezvoltare site-uri Moldova, creare site-uri Chișinău, automatizare 1C Moldova, integrare 1C, automatizare business Moldova, companie IT Moldova, companie IT Chișinău, dezvoltare software Moldova, dezvoltare mobilă Moldova, design UX Moldova, SEO Moldova, SMM Moldova, DevOps Moldova, integrare GPT, analitică AI, computer vision, integrare CRM, ERP, Telegram Mini App, Solterprise'
+    title: 'Solterprise | Dezvoltare AI pentru business, în săptămâni',
+    description: 'AI în ERP, 1C și contabilitate, agenți AI pentru back-office, conținut AI pentru magazine online și MVP rapid. Pilot la preț fix în 2–4 săptămâni.',
+    keywords: ''
   }
 };

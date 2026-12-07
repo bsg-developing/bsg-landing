@@ -1,0 +1,31 @@
+<section class="vb-sec" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="vb-sec__head">
+      <p class="kicker">{{ 'home.process.kicker' | transloco }}</p>
+      <h2 id="process-title">{{ 'home.process.title' | transloco }}</h2>
+    </div>
+
+    <div class="b-proc">
+      <ol class="b-steps" #stepList>
+        @for (s of steps; track s) {
+          <li>
+            <h3>{{ 'home.process.' + s + '.title' | transloco }}</h3>
+            <p>{{ 'home.process.' + s + '.text' | transloco }}</p>
+            <span class="when">{{ 'home.process.' + s + '.when' | transloco }}</span>
+          </li>
+        }
+      </ol>
+
+      <aside class="b-build" aria-labelledby="build-title">
+        <p class="kicker">{{ 'home.process.build.kicker' | transloco }}</p>
+        <h3 id="build-title">{{ 'home.process.build.title' | transloco }}</h3>
+        <p>{{ 'home.process.build.text' | transloco }}</p>
+        <ol>
+          @for (g of gates; track g) {
+            <li><span>{{ 'home.process.build.' + g + '.a' | transloco }}</span><span>{{ 'home.process.build.' + g + '.b' | transloco }}</span></li>
+          }
+        </ol>
+      </aside>
+    </div>
+  </div>
+</section>
