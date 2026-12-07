@@ -1,10 +1,12 @@
 import {inject, Injectable } from '@angular/core';
-import {ActivatedRoute, NavigationEnd, Router} from '@angular/router';
+import {ActivatedRoute, ActivatedRouteSnapshot, NavigationEnd, Router} from '@angular/router';
 import {TranslocoService} from '@jsverse/transloco';
 import {Meta, Title} from '@angular/platform-browser';
 import {distinctUntilChanged, filter, map} from 'rxjs';
 import {DOCUMENT} from '@angular/common';
 import {META_INFO} from '../constants/meta.constant';
+
+const SUPPORTED_LANGS = ['en', 'ru', 'ro'];
 
 @Injectable({
   providedIn: 'root'
@@ -24,24 +26,51 @@ export class SeoService {
       )
       .subscribe((event: NavigationEnd) => {
         const lang = this.route.firstChild?.snapshot.paramMap.get('lang');
-        const currentLang = (lang && ['ru', 'en', 'ro'].includes(lang)) ? lang : 'en';
-        this.translateService.setActiveLang(currentLang);
+        const isSupportedLang = !!lang && SUPPORTED_LANGS.includes(lang);
+
+        // 404 (NotfoundComponent sets noindex + status): no canonical/hreflang, no home meta.
+        // Unknown language never matches `:lang` (canMatch guard), so the top-level 404 is shown in English.
+        if (this.isNotFound()) {
+          const notFoundLang = isSupportedLang ? lang! : 'en';
+          this.translateService.setActiveLang(notFoundLang);
+          this.removeIndexingLinks();
+          if (this.document?.documentElement) {
+            this.document.documentElement.lang = notFoundLang;
+          }
+          return;
+        }
+
+        if (!isSupportedLang) return;
+        this.translateService.setActiveLang(lang!);
 
         // Service pages set their own meta via ServiceDetailComponent
         if (event.urlAfterRedirects.includes('/services/')) return;
 
-        const meta = META_INFO[currentLang];
+        const meta = META_INFO[lang!];
         if (meta) {
-          this.updateMetaTags(currentLang, meta.title, meta.description, meta.keywords);
+          this.updateMetaTags(lang!, meta.title, meta.description);
         }
       });
   }
 
-  private updateMetaTags(lang: string, title: string, description: string, keywords: string) {
+  private isNotFound(): boolean {
+    let snapshot: ActivatedRouteSnapshot | null = this.router.routerState.snapshot.root;
+    while (snapshot?.firstChild) {
+      snapshot = snapshot.firstChild;
+    }
+    return !!snapshot?.data?.['notFound'];
+  }
+
+  private removeIndexingLinks(): void {
+    if (!this.document) return;
+    this.document.querySelectorAll('link[rel="canonical"], link[hreflang]').forEach((el: Element) => el.remove());
+  }
+
+  private updateMetaTags(lang: string, title: string, description: string) {
     this.titleService.setTitle(title);
 
     this.metaService.updateTag({ name: 'description', content: description });
-    this.metaService.updateTag({ name: 'keywords', content: keywords });
+    this.metaService.updateTag({ name: 'robots', content: 'index, follow' });
 
     const canonicalUrl = `https://solterprise.com/${lang}`;
 
@@ -72,11 +101,11 @@ export class SeoService {
       link.href = `https://solterprise.com/${l}`;
       this.document.head.appendChild(link);
     }
-    // x-default points to Romanian version (primary market)
+    // x-default points to the English version
     const xDefault = this.document.createElement('link');
     xDefault.rel = 'alternate';
     xDefault.hreflang = 'x-default';
-    xDefault.href = 'https://solterprise.com/ro';
+    xDefault.href = 'https://solterprise.com/en';
     this.document.head.appendChild(xDefault);
   }
 
@@ -97,12 +126,10 @@ export class SeoService {
 
     let pageTitle: string;
     let description: string;
-    let keywords: string;
 
     if (customMeta) {
       pageTitle = customMeta.title;
       description = customMeta.description;
-      keywords = customMeta.keywords;
     } else {
       const title = currentLang === 'ro'
         ? (service.titleRo ?? service.title)
@@ -116,23 +143,19 @@ export class SeoService {
           ? service.description
           : (service.descriptionEng ?? service.description);
 
+      // EN titles go without geo; RU/RO keep it
       const locationSuffix: Record<string, string> = {
-        ru: 'в Молдове', en: 'in Moldova', ro: 'în Moldova'
+        ru: ' в Молдове', en: '', ro: ' în Moldova'
       };
-      pageTitle = `${title} ${locationSuffix[currentLang]} | Solterprise`;
+      pageTitle = `${title}${locationSuffix[currentLang]} | Solterprise`;
       description = desc;
-
-      const locationKeywords: Record<string, string> = {
-        ru: 'Молдова, Кишинёв', en: 'Moldova, Chisinau', ro: 'Moldova, Chișinău'
-      };
-      keywords = `${title}, Solterprise, ${locationKeywords[currentLang]}`;
     }
 
     const canonicalUrl = `https://solterprise.com/${currentLang}/services/${service.slug}`;
 
     this.titleService.setTitle(pageTitle);
     this.metaService.updateTag({ name: 'description', content: description });
-    this.metaService.updateTag({ name: 'keywords', content: keywords });
+    this.metaService.updateTag({ name: 'robots', content: 'index, follow' });
 
     this.metaService.updateTag({ property: 'og:title', content: pageTitle });
     this.metaService.updateTag({ property: 'og:description', content: description });
@@ -161,11 +184,11 @@ export class SeoService {
       link.href = `https://solterprise.com/${l}/services/${slug}`;
       this.document.head.appendChild(link);
     }
-    // x-default points to Romanian version (primary market)
+    // x-default points to the English version
     const xDefault = this.document.createElement('link');
     xDefault.rel = 'alternate';
     xDefault.hreflang = 'x-default';
-    xDefault.href = `https://solterprise.com/ro/services/${slug}`;
+    xDefault.href = `https://solterprise.com/en/services/${slug}`;
     this.document.head.appendChild(xDefault);
   }
 
