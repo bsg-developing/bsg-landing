@@ -27,5 +27,12 @@
         </ol>
       </aside>
     </div>
+
+    <p class="b-next">
+      {{ 'home.process.next' | transloco }}
+      <a class="ulink" [routerLink]="lr.home()" [fragment]="contactFragment">
+        {{ 'home.process.nextCta' | transloco }} <span class="arr" aria-hidden="true">→</span>
+      </a>
+    </p>
   </div>
 </section>

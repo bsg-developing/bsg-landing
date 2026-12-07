@@ -1,11 +1,11 @@
 import {ChangeDetectionStrategy, Component, ElementRef, viewChild} from '@angular/core';
 import {TranslocoPipe} from '@jsverse/transloco';
-import {ShowcaseDemo, Timeline} from '../showcase-demo';
+import {PlayOnView, Timeline} from '../play-on-view';
 
 const ROWS = ['r1', 'r2', 'r3', 'r4'];
 
 /**
- * Scenario "Documents": a supplier invoice is scanned, the recognised fields fill in one by one
+ * Example for "Documents and accounting": a supplier invoice is scanned, the recognised fields fill in one by one
  * and the draft goods receipt ends "ready for review". Sample data, signed as an illustration.
  */
 @Component({
@@ -39,12 +39,12 @@ const ROWS = ['r1', 'r2', 'r3', 'r4'];
   styleUrl: './doc-demo.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DocDemoComponent extends ShowcaseDemo {
+export class DocDemoComponent extends PlayOnView {
   readonly rows = ROWS;
   private readonly fig = viewChild.required<ElementRef<HTMLElement>>('fig');
   private readonly src = viewChild.required<ElementRef<HTMLElement>>('src');
 
-  protected play(tl: Timeline): void {
+  protected play(tl: Timeline): number {
     const fig = this.fig().nativeElement;
     const src = this.src().nativeElement;
     const steps = Array.from(fig.querySelectorAll('.sc-step'));
@@ -53,6 +53,7 @@ export class DocDemoComponent extends ShowcaseDemo {
     steps.forEach(s => s.classList.remove('on'));
     tl.at(400, () => src.classList.add('scan'));
     steps.forEach((s, i) => tl.at(1500 + i * 650, () => s.classList.add('on')));
+    return 1500 + steps.length * 650;
   }
 
   protected rest(): void {

@@ -7,15 +7,16 @@ import {CONTACT_FRAGMENT} from '../../../core/constants/menu-items';
 import {finePointer, motionAllowed, onScrollFrame} from '../../../core/utils/motion';
 import {plainText, splitInto} from '../../../core/utils/split-text';
 import {DIRECTIONS} from '../home.data';
-import {ShowcaseComponent} from '../showcase/showcase.component';
 
 /**
- * First screen. Server HTML has the headline as plain text; in the browser, when motion
- * is allowed, an aria-hidden word-by-word copy is built next to it and the hero plays in.
+ * First screen: headline, offer, main call to action and an overview of the directions that links
+ * to their sections (the illustrations live there, next to each offer). Server HTML has the headline
+ * as plain text; in the browser, when motion is allowed, an aria-hidden word-by-word copy is built
+ * next to it and the hero plays in.
  */
 @Component({
   selector: 'app-hero',
-  imports: [RouterLink, TranslocoPipe, ShowcaseComponent],
+  imports: [RouterLink, TranslocoPipe],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

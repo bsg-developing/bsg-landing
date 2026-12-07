@@ -48,11 +48,11 @@
 .hero-h1 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2.75rem, 1rem + 6.4vw, 6rem);
+  font-size: clamp(2.375rem, .9rem + 5.6vw, 5.25rem);
   line-height: .96;
   letter-spacing: -.045em;
   margin-top: 22px;
-  max-width: 13em;
+  max-width: 15em;
   overflow-wrap: break-word;
 }
 .hl, .hero-h1 ::ng-deep .hl { color: var(--link); }
@@ -87,7 +87,6 @@
   margin-top: 36px;
   > * { min-width: 0; }
 }
-app-showcase { display: block; }
 
 .sub {
   font-size: clamp(1.125rem, 1.05rem + .4vw, 1.3125rem);
@@ -98,27 +97,57 @@ app-showcase { display: block; }
 
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
-.assure {
-  margin-top: 26px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 10px;
+.note { margin-top: 14px; font-size: 14.5px; color: var(--muted); }
 
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 6px 16px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--chip-bg);
-    color: var(--text);
-    text-decoration: none;
-    font-size: 14.5px;
-    line-height: 1.3;
-    transition: border-color .2s;
-    &:hover { border-color: var(--link); }
-  }
+/* overview of the directions: each row is a link to its section */
+.ov {
+  padding: 6px 10px 8px;
+  border: 1px solid var(--line-2);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--demo-shadow);
+}
+.ov__title { padding: 10px 10px 6px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.ov li + li { border-top: 1px solid var(--line); }
+.ov a {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color .2s;
+  &:hover, &:focus-visible { background: var(--surface-2); }
+  &:hover .t, &:focus-visible .t { color: var(--link); }
+  &:hover .go, &:focus-visible .go { opacity: 1; transform: translateX(3px); color: var(--link); }
+  &:hover .ico, &:focus-visible .ico { background: rgba(var(--accent-rgb), .16); }
+}
+.ico {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  color: var(--link);
+  background: rgba(var(--accent-rgb), .09);
+  transition: background-color .2s;
+  svg { width: 20px; height: 20px; }
+}
+.t { font-weight: 600; font-size: 15.5px; line-height: 1.3; transition: color .2s; }
+.d { grid-column: 2; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
+.go {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  color: var(--muted);
+  opacity: .55;
+  transition: opacity .2s, transform .2s var(--ease), color .2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ov a:hover .go, .ov a:focus-visible .go { transform: none; }
 }
 
 @media (max-width: 479px) {
@@ -126,6 +155,13 @@ app-showcase { display: block; }
 }
 
 @media (min-width: 1000px) {
-  .vb-hero { padding-block: 96px 120px; }
-  .vb-hero__row { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 72px; align-items: start; margin-top: 48px; }
+  .vb-hero { padding-block: 64px 120px; }
+  .vb-hero__row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; align-items: center; margin-top: 36px; }
+}
+/* short laptop screens: pull the first screen together so the overview stays above the fold */
+@media (min-width: 1000px) and (max-height: 820px) {
+  .vb-hero { padding-top: 28px; }
+  .hero-h1 { margin-top: 14px; }
+  .vb-hero__row { margin-top: 20px; }
+  .ov a { padding-block: 6px; }
 }

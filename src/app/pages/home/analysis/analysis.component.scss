@@ -29,7 +29,7 @@
 .list--get li { font-weight: 600; }
 .list--get li::before { content: "✓"; width: auto; height: auto; top: 0; background: none; color: var(--link); }
 .term { color: var(--muted); font-size: 1rem; .ulink { margin-left: 4px; } }
-.btn { margin-top: 8px; }
+.next { font-weight: 600; margin-top: 8px; }
 
 /* sample process map */
 .map {

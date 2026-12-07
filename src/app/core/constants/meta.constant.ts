@@ -11,18 +11,18 @@ export interface MetaEntry {
 
 export const META_INFO: Record<string, MetaEntry> = {
   ru: {
-    title: 'Solterprise | AI-разработка и автоматизация для бизнеса',
-    description: 'Анализ процессов, AI в ERP, 1С и учёте, AI-агенты для бэк-офиса, контент для каталогов и MVP. Начинаем с рутины, которая мешает вашей команде.',
+    title: 'AI-разработка и автоматизация для бизнеса | Solterprise',
+    description: 'AI-разработка для учёта, документов, каталога и бэк-офиса компаний. Сначала разбираем процессы, потом автоматизируем. Старт с пилота по фиксированной цене.',
     keywords: ''
   },
   en: {
-    title: 'Solterprise | AI engineering for business automation',
-    description: 'Process analysis, AI inside ERP, 1C and accounting, back-office AI agents, store catalog content and MVPs. We start from the routine your team wants gone.',
+    title: 'AI Development for Business Automation | Solterprise',
+    description: 'AI development for business: accounting, documents, product catalogs, back office. We map processes first, then automate. Start with a fixed-price pilot.',
     keywords: ''
   },
   ro: {
-    title: 'Solterprise | Dezvoltare AI și automatizare pentru business',
-    description: 'Analiza proceselor, AI în ERP, 1C și contabilitate, agenți AI pentru back-office, conținut de catalog și MVP. Pornim de la rutina echipei voastre.',
+    title: 'Dezvoltare AI și automatizare pentru business | Solterprise',
+    description: 'Dezvoltare AI pentru contabilitate, documente, cataloage și back-office. Analizăm întâi procesele, apoi automatizăm, pornind de la un pilot la preț fix.',
     keywords: ''
   }
 };

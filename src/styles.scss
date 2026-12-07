@@ -9,9 +9,9 @@
   --accent: #5B45E0; --accent-ink: #FFFFFF; --accent-hover: #4833C8; --accent-rgb: 91, 69, 224;
   --link: #4F3AD1; --focus: #4F3AD1;
   --btn-line: #A29E93; --btn-hover: #EBE8E1; --field-line: #8C887D;
-  --hdr-bg: rgba(245, 244, 240, .86); --chip-bg: rgba(255, 255, 255, .82);
+  --hdr-bg: rgba(245, 244, 240, .86);
   --lead-top: #ECE8FF; --lead-line: #A698F0; --bar-idle: #D8D4CA; --logo: #2A2C32; --logo-filter: grayscale(1);
-  --hz-line: rgba(91, 69, 224, .38); --hz-glow: .26; --hz-rim: .22; --breath: .16; --spot: .09;
+  --hz-line: rgba(91, 69, 224, .38); --hz-glow: .26; --hz-rim: .22; --breath: .16;
   --demo-shadow: 0 30px 60px -28px rgba(46, 34, 120, .28), 0 2px 6px rgba(21, 23, 27, .05);
   --menu-shadow: 0 20px 48px rgba(21, 23, 27, .16); --card-shadow: 0 1px 2px rgba(21, 23, 27, .04);
   --ok-bg: #E2F2EA; --ok-fg: #0B6B45; --danger: #B3261E; --danger-bg: #FBE9E7;
@@ -25,9 +25,9 @@
   --accent: #8B7CFF; --accent-ink: #0B0A14; --accent-hover: #A195FF; --accent-rgb: 139, 124, 255;
   --link: #B3A8FF; --focus: #C9C1FF;
   --btn-line: #4A4A55; --btn-hover: #1D1D23; --field-line: #55555F;
-  --hdr-bg: rgba(9, 9, 11, .84); --chip-bg: rgba(19, 19, 22, .8);
+  --hdr-bg: rgba(9, 9, 11, .84);
   --lead-top: #1B1930; --lead-line: #5A4FB8; --bar-idle: #3A3A45; --logo: #D5D5DC; --logo-filter: grayscale(1) brightness(1.15);
-  --hz-line: rgba(179, 168, 255, .55); --hz-glow: .38; --hz-rim: .35; --breath: .3; --spot: .16;
+  --hz-line: rgba(179, 168, 255, .55); --hz-glow: .38; --hz-rim: .35; --breath: .3;
   --demo-shadow: 0 40px 80px -20px rgba(0, 0, 0, .7); --menu-shadow: 0 24px 60px rgba(0, 0, 0, .6); --card-shadow: none;
   --ok-bg: #14261D; --ok-fg: #8FE0B4; --danger: #FF9A92; --danger-bg: #2A1414;
   --warn-bg: #2C2410; --warn-fg: #F2C66D; --scan: rgba(139, 124, 255, .16);
@@ -129,6 +129,20 @@ button, input, textarea, select { font: inherit; }
   padding: 3px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
 }
 
+/* Offer blocks: "what we do → what you get" and a list of points (directions, MVP) */
+.vb-flow { display: grid; gap: 14px; }
+.vb-flow > div { padding-left: 18px; border-left: 2px solid var(--line-2); }
+.vb-flow dt {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 4px;
+}
+.vb-flow .get { border-left-color: var(--accent); }
+.vb-flow .get dt { color: var(--link); }
+.vb-flow .get dd { font-weight: 600; }
+.vb-pts { display: grid; gap: 8px; font-size: .9375rem; color: var(--muted); }
+.vb-pts li { position: relative; padding-left: 22px; }
+.vb-pts li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 10px; height: 1px; background: var(--link); }
+
 /* Inline link with an underline that slides in from the left */
 .ulink {
   position: relative;
@@ -166,7 +180,7 @@ button, input, textarea, select { font: inherit; }
 .btn:hover .arr { transform: translateX(4px); }
 
 /* =====================================================================
-   Showcase screens (first screen demos): shared frame, header, tags, caption
+   Illustration screens next to the offers: shared frame, header, tags, caption
    ===================================================================== */
 .sc-fig {
   background: var(--surface); border: 1px solid var(--line-2); border-radius: 20px;

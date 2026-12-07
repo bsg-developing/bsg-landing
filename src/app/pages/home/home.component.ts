@@ -3,7 +3,9 @@ import {DOCUMENT} from '@angular/common';
 import {ContactFormComponent} from '../../layouts/contact-form/contact-form.component';
 import {finePointer, motionAllowed} from '../../core/utils/motion';
 import {HeroComponent} from './hero/hero.component';
-import {ServicesComponent} from './services/services.component';
+import {DirectionsComponent} from './directions/directions.component';
+import {MvpComponent} from './mvp/mvp.component';
+import {ObjectionsComponent} from './objections/objections.component';
 import {ProcessComponent} from './process/process.component';
 import {StackComponent} from './stack/stack.component';
 import {ClientLogosComponent} from './client-logos/client-logos.component';
@@ -12,8 +14,8 @@ import {PricingComponent} from './pricing/pricing.component';
 
 /** Blocks that appear on scroll; siblings get a growing delay. */
 const REVEAL_GROUPS = [
-  'app-client-logos li', '.vb-sec__head', '.b-dir', '.b-also', '.b-an > *', '.b-steps li', '.b-build',
-  '.b-price', '.b-group', '.b-contact > *',
+  'app-client-logos li', '.vb-sec__head', '.dir__txt', '.dir__demo', '.b-mvp', '.b-also', '.b-an > *',
+  '.b-steps li', '.b-build', '.b-price', '.b-group', '.b-faq li', '.b-contact > *',
 ];
 
 /**
@@ -24,8 +26,8 @@ const REVEAL_GROUPS = [
 @Component({
   selector: 'app-home',
   imports: [
-    HeroComponent, ClientLogosComponent, ServicesComponent, AnalysisComponent, ProcessComponent,
-    PricingComponent, StackComponent, ContactFormComponent,
+    HeroComponent, ClientLogosComponent, DirectionsComponent, AnalysisComponent, MvpComponent, ProcessComponent,
+    StackComponent, PricingComponent, ObjectionsComponent, ContactFormComponent,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
@@ -95,7 +97,7 @@ export class HomeComponent {
     });
   }
 
-  /** Buttons lean towards the cursor; direction cards get a spotlight under it. */
+  /** Buttons lean towards the cursor. */
   private bindPointer(): void {
     let lastBtn: HTMLElement | null = null;
     const onMove = (e: PointerEvent) => {
@@ -111,12 +113,6 @@ export class HomeComponent {
         btn.style.setProperty('--bx', (((e.clientX - r.left) / r.width - .5) * 6).toFixed(1) + 'px');
         btn.style.setProperty('--by', (((e.clientY - r.top) / r.height - .5) * 4).toFixed(1) + 'px');
         lastBtn = btn;
-      }
-      const card = t?.closest<HTMLElement>('.b-dir');
-      if (card) {
-        const c = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - c.left).toFixed(0) + 'px');
-        card.style.setProperty('--my', (e.clientY - c.top).toFixed(0) + 'px');
       }
     };
     this.document.addEventListener('pointermove', onMove, {passive: true});

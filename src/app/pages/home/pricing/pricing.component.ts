@@ -2,9 +2,10 @@ import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {TranslocoPipe} from '@jsverse/transloco';
 import {LangRouteService} from '../../../core/services/lang-route.service';
+import {CONTACT_FRAGMENT} from '../../../core/constants/menu-items';
 import {PRICES} from '../home.data';
 
-/** Starting prices ("from"), each tied to its direction and linked to the service page. */
+/** Starting prices ("from"), each tied to its direction and linked to the service page, then the call to ask for a quote. */
 @Component({
   selector: 'app-home-pricing',
   imports: [RouterLink, TranslocoPipe],
@@ -35,6 +36,9 @@ import {PRICES} from '../home.data';
           }
         </ul>
         <p class="note">{{ 'home.pricing.note' | transloco }}</p>
+        <a class="btn btn--primary" [routerLink]="lr.home()" [fragment]="contactFragment">
+          {{ 'home.pricing.cta' | transloco }} <span class="arr" aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
   `,
@@ -59,11 +63,12 @@ import {PRICES} from '../home.data';
     }
     .from, .term { font-family: var(--font-body); font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
     .ulink { align-self: flex-start; }
-    .note { margin-top: 24px; color: var(--muted); font-size: .9375rem; max-width: 52em; }
+    .note { margin: 24px 0 20px; color: var(--muted); font-size: .9375rem; max-width: 52em; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PricingComponent {
   readonly lr = inject(LangRouteService);
   readonly prices = PRICES;
+  readonly contactFragment = CONTACT_FRAGMENT;
 }

@@ -1,10 +1,10 @@
 import {ChangeDetectionStrategy, Component, ElementRef, viewChild} from '@angular/core';
 import {TranslocoPipe} from '@jsverse/transloco';
 import {SR_CARD} from '../../home.data';
-import {ShowcaseDemo, Timeline} from '../showcase-demo';
+import {PlayOnView, Timeline} from '../play-on-view';
 
 /**
- * Scenario "Catalog content": a raw product card (article and two specs) turns into a finished
+ * Example for "Catalog content": a raw product card (article and two specs) turns into a finished
  * card. The product image draws itself (outline, then colour layers), then descriptions in the
  * card's languages appear. Texts are the real Secret Room card; the picture is a stand-in drawing.
  */
@@ -57,12 +57,12 @@ import {ShowcaseDemo, Timeline} from '../showcase-demo';
   styleUrl: './catalog-demo.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CatalogDemoComponent extends ShowcaseDemo {
+export class CatalogDemoComponent extends PlayOnView {
   readonly card = SR_CARD;
   private readonly fig = viewChild.required<ElementRef<HTMLElement>>('fig');
   private readonly img = viewChild.required<ElementRef<HTMLElement>>('img');
 
-  protected play(tl: Timeline): void {
+  protected play(tl: Timeline): number {
     const fig = this.fig().nativeElement;
     const img = this.img().nativeElement;
     const layers = Array.from(img.querySelectorAll('.fl'));
@@ -73,6 +73,7 @@ export class CatalogDemoComponent extends ShowcaseDemo {
     tl.at(300, () => img.classList.add('on'));
     layers.forEach((l, i) => tl.at(1500 + i * 350, () => l.classList.add('on')));
     steps.forEach((s, i) => tl.at(2700 + i * 800, () => s.classList.add('on')));
+    return 2700 + steps.length * 800;
   }
 
   protected rest(): void {

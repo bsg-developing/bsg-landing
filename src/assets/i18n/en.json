@@ -2,11 +2,10 @@
   "contact": {
     "kicker": "Contact",
     "title": "Which process eats your team's time?",
-    "intro": "Describe it in a few lines. We reply within 24 hours with questions or a time for a call.",
+    "intro": "Describe it in a few lines and we'll tell you where AI can take over the manual work. We reply within 24 hours with questions or a time for a call.",
     "hours": "Chisinau · Mon–Fri"
   },
   "contactForm": {
-    "subtitle": "Start taking advantage of all the benefits that Consolidator offers for your agency.",
     "name": "Name",
     "namePlaceholder": "Your name",
     "email": "Work e-mail",
@@ -15,9 +14,9 @@
     "messagePlaceholder": "The system you use, the manual work around it, what you would like to change",
     "send": "Send message",
     "sending": "Sending…",
-    "noPhone": "No phone number needed.",
+    "noPhone": "No phone number needed. We start with a fixed-price pilot.",
     "sentTitle": "Message sent. Thank you!",
-    "sentText": "We reply within 24 hours with questions or a time for a call.",
+    "sentText": "We reply within 24 hours with questions or a time for a call.",
     "sendAnother": "Send another message",
     "errors": {
       "nameRequired": "Enter your name.",
@@ -40,7 +39,7 @@
     "services": "Services",
     "process": "Process",
     "contact": "Contact",
-    "cta": "Discuss your project",
+    "cta": "Show us your process",
     "ctaShort": "Let's talk",
     "menu": "Menu",
     "theme": "Theme",
@@ -60,13 +59,40 @@
   "home": {
     "hero": {
       "kicker": "AI development studio / remote delivery from the EU time zone",
-      "titleA": "AI engineering for business.",
-      "titleB": "We take the routine off your team.",
-      "sub": "Your team retypes invoices, hunts for numbers across systems, fills product cards one by one and answers the same order emails all day. We put AI into that routine and into the systems you already use, starting with a fixed-price pilot.",
-      "cta": "Discuss your project",
-      "ctaSecondary": "How we work",
-      "dirsLabel": "What we do",
-      "clients": "Companies that trust us"
+      "titleA": "AI development for business.",
+      "titleB": "Build a system that runs without you",
+      "sub": "For accounting, documents, product catalogs and back office: where invoices are retyped by hand, numbers are scattered across systems, and orders wait for the one person who knows the process.",
+      "cta": "Show us your process",
+      "ctaSecondary": "See examples",
+      "dirsLabel": "What we automate",
+      "clients": "Our clients",
+      "note": "We reply within 24 hours. No phone number needed.",
+      "dirs": {
+        "docs": {
+          "t": "Documents and accounting",
+          "d": "Invoice → draft receipt in your ERP"
+        },
+        "data": {
+          "t": "Data and reports",
+          "d": "Question → answer with a chart"
+        },
+        "catalog": {
+          "t": "Catalog content",
+          "d": "Raw data → finished product card"
+        },
+        "agents": {
+          "t": "Back-office agents",
+          "d": "Order email → checked draft order"
+        },
+        "analysis": {
+          "t": "Business process analysis",
+          "d": "Process → map of bottlenecks"
+        },
+        "mvp": {
+          "t": "MVP and custom software",
+          "d": "Idea → pilot in 2–⁠4 weeks"
+        }
+      }
     },
     "demo": {
       "label": "Example: a question to business data answered in plain language",
@@ -91,8 +117,6 @@
       "caption": "Illustrative screen with sample data."
     },
     "services": {
-      "kicker": "Services",
-      "title": "Four ways we put AI to work.",
       "learnMore": "Learn more",
       "also": "Also:",
       "alsoLinks": {
@@ -100,67 +124,101 @@
         "integrations": "system integrations",
         "devops": "DevOps and infrastructure"
       },
-      "erp": {
-        "kicker": "Documents · data & reports",
-        "title": "AI inside ERP, 1C and accounting systems",
-        "p1": "Document entry: invoices and photos become draft records",
-        "p2": "Ask your data: plain-language questions, real numbers",
-        "p3": "Live sync between warehouse, website, accounting and CRM",
-        "pain": "Invoices are retyped by hand, and every question about the numbers waits for a report.",
-        "do": "AI reads documents into draft records and answers questions from your data, inside the system you already use.",
-        "get": "Review instead of data entry, and answers from your data in 5 seconds."
-      },
       "agents": {
         "kicker": "Back-office agents",
-        "title": "AI agents and back-office automation",
+        "title": "Orders wait for one person",
+        "pain": "Orders arrive by email and chat, and one person copies each into three systems. When that person is away, orders wait.",
+        "do": "An agent checks stock, creates a draft order and drafts the reply; a person approves what matters.",
+        "get": "Your team handles the exceptions, not the copy-paste. After automation, businesses typically save 20–⁠40% on operational costs.",
         "p1": "Order processing and document workflows",
         "p2": "Reconciliation between systems that live apart",
-        "p3": "Dashboards: P&L, KPIs, cost analysis, workload",
-        "pain": "Orders arrive by email and chat, and someone copies each one into three systems.",
-        "do": "An agent checks stock, creates the order and drafts the reply; a person approves what matters.",
-        "get": "Your team handles the exceptions, not the copy-paste. After automation, businesses typically save 20–40% on operational costs."
+        "p3": "Replies to customers drafted for approval",
+        "next": "Describe how an order travels through your company, and we'll show where the agent fits.",
+        "cta": "Discuss your project"
       },
       "catalog": {
         "kicker": "Catalog content",
-        "title": "AI content for online store catalogs",
+        "title": "In the warehouse, but not on the site",
+        "pain": "Nobody has time to write the cards, find photos and translate them. Each day a product stays unpublished is a day it can't be bought.",
+        "do": "A pipeline writes descriptions and specs from your data, finds photos and translates, with a separate quality check. A person approves.",
+        "get": "Complete cards in every language you sell in, ready to publish after review.",
         "p1": "Photos found and matched to each product",
         "p2": "Descriptions and specs written from your data",
         "p3": "Translations into every language you sell in",
-        "pain": "New products sit unpublished because nobody has time to write the cards.",
-        "do": "A pipeline writes descriptions and specs from your data, finds photos and translates, with a separate quality check.",
-        "get": "Complete cards in every language you sell in, ready to publish after review."
+        "next": "Show us how a card is filled today, and we'll tell you which steps the pipeline takes over.",
+        "cta": "Describe your task"
       },
       "mvp": {
-        "kicker": "MVP · custom software",
-        "title": "Fast MVP and custom development with AI agents",
-        "p1": "Fixed-price pilot in 2–4 weeks",
+        "kicker": "MVP and custom software",
+        "title": "Try the idea in 2–⁠4 weeks",
+        "p1": "Fixed-price pilot with the scope agreed up front",
         "p2": "Web, mobile, internal systems, integrations",
         "p3": "A working build on staging at every step",
         "pain": "The idea is clear, but a classic build takes months before anyone can try it.",
         "do": "AI agents write the code; senior engineers review it and answer for every release.",
-        "get": "A product you can try early and judge in real use."
+        "get": "A product you can try early and judge in real use.",
+        "next": "Describe the idea. The first step is a fixed-price pilot.",
+        "cta": "Describe your task",
+        "steps": {
+          "label": "How the work goes",
+          "s1": {
+            "t": "Analysis",
+            "d": "We map the process and agree on the scope."
+          },
+          "s2": {
+            "t": "Pilot",
+            "d": "Small deliverables you can try as they are built."
+          },
+          "s3": {
+            "t": "Release",
+            "d": "Goes live with your approval, then we extend it."
+          }
+        }
       },
-      "pain": "The problem",
       "do": "What we do",
-      "get": "What you get"
+      "get": "What you get",
+      "docs": {
+        "kicker": "Documents and accounting",
+        "title": "Invoices are still retyped by hand",
+        "pain": "One wrong digit, and stock no longer matches the money; finding it takes an evening. When the one person who knows the process is away, documents pile up.",
+        "do": "AI reads the invoice and prepares a draft receipt in your ERP or 1C. Your accountant only reviews it.",
+        "get": "Review instead of data entry. Your accounting system stays in place: we connect to it.",
+        "p1": "Document entry: invoices and photos become draft records",
+        "p2": "Suppliers and items matched to your reference data",
+        "p3": "Anything unclear is flagged for a person to check",
+        "next": "Show us how an invoice gets into your system, and we'll tell you what a pilot would cover.",
+        "cta": "Describe your task"
+      },
+      "data": {
+        "kicker": "Data and reports",
+        "title": "Questions about the numbers wait for a report",
+        "pain": "To see last month's margin, someone exports the data, builds a spreadsheet and sends it a day later. Decisions wait for that person and that file.",
+        "do": "AI answers plain-language questions from your accounting and sales data and draws the chart, inside the system you already use.",
+        "get": "Answers from your data in 5 seconds, without waiting for a report.",
+        "p1": "Ask your data: plain-language questions, real numbers",
+        "p2": "Dashboards: P&L, KPIs, cost analysis, workload",
+        "p3": "Live sync between warehouse, website, accounting and CRM",
+        "next": "Send us the questions you ask about your numbers most often, and we'll show how the system would answer them.",
+        "cta": "Discuss your project"
+      }
     },
     "process": {
       "kicker": "Process",
       "title": "From analysis to a working pilot.",
       "s1": {
-        "title": "Analyse",
+        "title": "Analyze",
         "text": "The business analysis described above: map the process, find the bottlenecks, pick what to automate first.",
-        "when": "week 1"
+        "when": "week 1"
       },
       "s2": {
         "title": "Design",
         "text": "With your team we fix the scope, the architecture and the number that will prove the pilot worked.",
-        "when": "week 1–2"
+        "when": "week 1–⁠2"
       },
       "s3": {
         "title": "Build the pilot",
         "text": "Large tasks are split into small deliverables. You see a working build on staging at every step.",
-        "when": "week 2–4"
+        "when": "week 2–⁠4"
       },
       "s4": {
         "title": "Run and extend",
@@ -170,7 +228,7 @@
       "build": {
         "kicker": "How we build",
         "title": "Agents write the code. Engineers answer for it.",
-        "text": "Every change passes the same gates before it reaches your system.",
+        "text": "Worried a change will break your accounting? Every change passes the same gates before it reaches your system.",
         "r1": {
           "a": "agent writes",
           "b": "code + tests"
@@ -191,7 +249,9 @@
           "a": "release",
           "b": "with your approval"
         }
-      }
+      },
+      "next": "Nothing is released without your approval.",
+      "nextCta": "Show us your process"
     },
     "stack": {
       "title": "Technologies we work with",
@@ -204,22 +264,12 @@
         "erp": "Accounting systems"
       }
     },
-    "showcase": {
-      "label": "AI at work: four examples",
-      "tabs": {
-        "data": "Data & reports",
-        "docs": "Documents",
-        "content": "Catalog content",
-        "agent": "Back-office agents"
-      },
-      "more": "How we do it"
-    },
     "docDemo": {
       "label": "Example: a supplier invoice turned into a draft goods receipt",
       "file": "invoice_4471.pdf",
       "target": "→ goods receipt · draft",
       "srcHead": "INVOICE No. 4471 · 02.12.2026",
-      "l1": "Ceramic tile 60×60, grey · 48 m² × 14.20",
+      "l1": "Ceramic tile 60×60, gray · 48 m² × 14.20",
       "l2": "Tile adhesive C2, 25 kg · 30 pcs × 6.90",
       "l3": "Grout 2 kg, anthracite · 12 pcs × 4.10",
       "r1": {
@@ -234,7 +284,7 @@
       },
       "r3": {
         "dt": "Line 3",
-        "dd": "Grout 2 kg: new colour, no item card yet",
+        "dd": "Grout 2 kg: new color, no item card yet",
         "tag": "needs review"
       },
       "r4": {
@@ -284,8 +334,8 @@
     },
     "analysis": {
       "kicker": "Business analysis",
-      "title": "Not sure where AI will help? We start by taking your processes apart.",
-      "lead": "Before any code, we look at how the work actually gets done and show where AI and automation will make a difference, and where they won't.",
+      "title": "Order first. Automation second",
+      "lead": "Processes live in people's heads, orders get lost between departments, and nobody knows where the hours go. Automate the wrong step, and you pay for nothing. So before any code, we look at how the work actually gets done and show where AI and automation will pay off, and where they won't.",
       "doTitle": "What we do",
       "d1": "Interviews and a walk-through of each process as it runs today",
       "d2": "A process map with every hand-off between people and systems",
@@ -296,7 +346,7 @@
       "g1": "A map of your processes",
       "g2": "Automation points ranked by priority",
       "g3": "A pilot plan for the first one",
-      "cta": "Discuss your processes",
+      "cta": "Show us your process",
       "map": {
         "label": "Example process map: from order to invoice",
         "n1": "Order arrives by email",
@@ -310,23 +360,24 @@
         "hot": "manual step",
         "caption": "Example map with sample steps."
       },
-      "term": "A standard audit takes 1–2 weeks, depending on complexity.",
-      "more": "About the analytics and audit service"
+      "term": "A standard audit takes 1–⁠2 weeks, depending on complexity.",
+      "more": "About the analytics and audit service",
+      "next": "Start with the one process that hurts most."
     },
     "stats": {
       "label": "Solterprise in numbers",
-      "years": "Years in IT industry",
-      "projects": "Successfully completed projects",
-      "industries": "Industries we’ve worked with",
-      "clients": "Happy clients"
+      "years": "Years in IT",
+      "projects": "Projects delivered",
+      "industries": "Industries",
+      "clients": "Clients"
     },
     "pricing": {
       "kicker": "Pricing",
       "title": "How much does it cost?",
-      "lead": "Starting prices for typical projects. We calculate the exact cost after discussing your task.",
+      "lead": "Starting prices for typical projects. Tell us the task and we'll calculate the exact cost. You can start with a fixed-price pilot.",
       "from": "from",
       "more": "Service details",
-      "note": "* Prices are approximate and depend on project complexity. We'll calculate the exact cost after discussing your requirements.",
+      "note": "* Prices are approximate and depend on project complexity.",
       "items": {
         "ai": {
           "dir": "AI agents · documents · data · catalog content",
@@ -342,26 +393,53 @@
           "dir": "MVP · custom software",
           "name": "Landing Page",
           "desc": "One-page website with custom design and responsive layout",
-          "term": "2–3 weeks"
+          "term": "2–⁠3 weeks"
         },
         "corporate": {
           "dir": "MVP · custom software",
           "name": "Corporate Website",
           "desc": "Multi-page site with catalog, blog, and CRM integration",
-          "term": "4–6 weeks"
+          "term": "4–⁠6 weeks"
         },
         "ecommerce": {
           "dir": "MVP · custom software",
           "name": "E-commerce Store",
           "desc": "Online store with cart, payments, inventory, and user accounts",
-          "term": "6–10 weeks"
+          "term": "6–⁠10 weeks"
         },
         "mobile": {
           "dir": "MVP · custom software",
           "name": "Mobile App",
           "desc": "Cross-platform application for Android and iOS"
         }
-      }
+      },
+      "cta": "Ask about pricing"
+    },
+    "objections": {
+      "kicker": "Before you start",
+      "title": "What usually holds owners back",
+      "price": {
+        "q": "Isn't this expensive?",
+        "a": "You start with a pilot at a fixed price agreed in advance. Starting prices are listed above, and we calculate the exact cost once we know the task."
+      },
+      "time": {
+        "q": "How long before we see a result?",
+        "a": "A pilot takes 2–⁠4 weeks; an audit, if you start with one, takes 1–⁠2 weeks. You see a working build on staging at every step."
+      },
+      "specific": {
+        "q": "Our processes are specific. Will this fit?",
+        "a": "That's why we start by taking your process apart. The pilot is built around how your team works today, and we say openly where AI won't help."
+      },
+      "tried": {
+        "q": "We tried automation before, and it didn't work.",
+        "a": "Before the pilot, we agree on the number that will show it worked. After release, we measure against that number, so you judge by the result."
+      },
+      "accounting": {
+        "q": "Will you break our accounting?",
+        "a": "Your 1C or ERP stays in place: we connect to it. Every change passes QA, a tech lead review and a staging run, and goes live only with your approval."
+      },
+      "next": "Another question? We reply within 24 hours.",
+      "cta": "Ask your question"
     }
   }
 }

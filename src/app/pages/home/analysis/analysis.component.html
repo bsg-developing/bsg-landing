@@ -1,7 +1,7 @@
-<section class="vb-sec vb-an" id="analysis" aria-labelledby="analysis-title">
+<section class="vb-sec vb-an" id="dir-analysis" aria-labelledby="analysis-title">
   <div class="wrap">
     <div class="vb-sec__head">
-      <p class="kicker">{{ 'home.analysis.kicker' | transloco }}</p>
+      <p class="kicker">0{{ num }} · {{ 'home.analysis.kicker' | transloco }}</p>
       <h2 id="analysis-title">{{ 'home.analysis.title' | transloco }}</h2>
       <p>{{ 'home.analysis.lead' | transloco }}</p>
     </div>
@@ -26,6 +26,7 @@
           {{ 'home.analysis.term' | transloco }}
           <a class="ulink" [routerLink]="lr.home() + '/services/analytics-and-audit'">{{ 'home.analysis.more' | transloco }}</a>
         </p>
+        <p class="next">{{ 'home.analysis.next' | transloco }}</p>
         <a class="btn btn--primary" [routerLink]="lr.home()" [fragment]="contactFragment">
           {{ 'home.analysis.cta' | transloco }} <span class="arr" aria-hidden="true">→</span>
         </a>

@@ -3,7 +3,7 @@ import {TranslocoPipe} from '@jsverse/transloco';
 import {CLIENT_LOGOS, STATS} from '../home.data';
 
 /**
- * "Companies that trust us" band right under the first screen, with the studio's counters.
+ * "Our clients" band right under the first screen, with the studio's counters.
  * Logos are painted in the theme colour (vector ones through a mask, raster ones through
  * a filter), so they read in both themes.
  */

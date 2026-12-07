@@ -3,14 +3,14 @@ import {TranslocoPipe} from '@jsverse/transloco';
 import {LangRouteService} from '../../../../core/services/lang-route.service';
 import {plainText, splitInto} from '../../../../core/utils/split-text';
 import {DEMO_CHART} from '../../home.data';
-import {ShowcaseDemo, Timeline} from '../showcase-demo';
+import {PlayOnView, Timeline} from '../play-on-view';
 
 const START_MS = 500;
 const CHAR_MS = 42;
 
 /**
- * Scenario "Data & reports": illustrative "Ask your data" screen with sample numbers.
- * When its tab opens, the question types itself, then the answer appears and the chart draws.
+ * Example for "Data and reports": a question to business data and its answer, with sample numbers.
+ * In view, the question types itself, then the answer appears and the chart draws.
  */
 @Component({
   selector: 'app-ask-demo',
@@ -19,7 +19,7 @@ const CHAR_MS = 42;
   styleUrl: './ask-demo.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AskDemoComponent extends ShowcaseDemo {
+export class AskDemoComponent extends PlayOnView {
   readonly chart = DEMO_CHART;
   private readonly lr = inject(LangRouteService);
   private readonly demo = viewChild.required<ElementRef<HTMLElement>>('demo');
@@ -50,7 +50,7 @@ export class AskDemoComponent extends ShowcaseDemo {
     this.mo?.disconnect();
   }
 
-  protected play(tl: Timeline): void {
+  protected play(tl: Timeline): number {
     const fig = this.demo().nativeElement;
     const ans = this.answer().nativeElement;
     const chars = Array.from(this.fx?.querySelectorAll('.ch') ?? []);
@@ -58,7 +58,9 @@ export class AskDemoComponent extends ShowcaseDemo {
     ans.classList.remove('on');
     chars.forEach(c => c.classList.remove('on'));
     chars.forEach((c, i) => tl.at(START_MS + i * CHAR_MS, () => c.classList.add('on')));
-    tl.at(START_MS + chars.length * CHAR_MS + 400, () => ans.classList.add('on'));
+    const end = START_MS + chars.length * CHAR_MS + 400;
+    tl.at(end, () => ans.classList.add('on'));
+    return end;
   }
 
   protected rest(): void {

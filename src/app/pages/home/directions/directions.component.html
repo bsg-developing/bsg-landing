@@ -1,0 +1,40 @@
+<div id="services">
+  @for (d of directions; track d.key; let i = $index, odd = $odd) {
+    @let k = 'home.services.' + d.key;
+    <section class="vb-sec dir" [class.dir--flip]="odd" [id]="'dir-' + d.key" [attr.aria-labelledby]="'dir-' + d.key + '-title'">
+      <div class="wrap dir__grid">
+        <div class="dir__txt">
+          <p class="kicker">0{{ i + 1 }} · {{ k + '.kicker' | transloco }}</p>
+          <h2 [id]="'dir-' + d.key + '-title'">{{ k + '.title' | transloco }}</h2>
+          <p class="pain">{{ k + '.pain' | transloco }}</p>
+          <dl class="vb-flow">
+            <div><dt>{{ 'home.services.do' | transloco }}</dt><dd>{{ k + '.do' | transloco }}</dd></div>
+            <div class="get"><dt>{{ 'home.services.get' | transloco }}</dt><dd>{{ k + '.get' | transloco }}</dd></div>
+          </dl>
+          <ul class="vb-pts">
+            @for (p of points; track p) {
+              <li>{{ k + '.' + p | transloco }}</li>
+            }
+          </ul>
+          <p class="next">{{ k + '.next' | transloco }}</p>
+          <div class="acts">
+            <a class="btn" [routerLink]="lr.home()" [fragment]="contactFragment">
+              {{ k + '.cta' | transloco }} <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="ulink" [routerLink]="lr.home() + '/services/' + d.slug">
+              {{ 'home.services.learnMore' | transloco }}<span class="sr-only">: {{ k + '.kicker' | transloco }}</span>
+            </a>
+          </div>
+        </div>
+        <div class="dir__demo">
+          @switch (d.demo) {
+            @case ('doc') { <app-doc-demo/> }
+            @case ('ask') { <app-ask-demo/> }
+            @case ('catalog') { <app-catalog-demo/> }
+            @case ('agent') { <app-agent-demo/> }
+          }
+        </div>
+      </div>
+    </section>
+  }
+</div>

@@ -6,19 +6,40 @@
     <div class="vb-hero__row">
       <div>
         <p class="sub hs" style="--i:1">{{ 'home.hero.sub' | transloco }}</p>
-        <div class="cta hs" style="--i:2">
+        <div class="cta hs" style="--i:3">
           <a class="btn btn--primary" [routerLink]="lr.home()" [fragment]="contactFragment">
             {{ 'home.hero.cta' | transloco }} <span class="arr" aria-hidden="true">→</span>
           </a>
-          <a class="btn" [routerLink]="lr.home()" fragment="process">{{ 'home.hero.ctaSecondary' | transloco }}</a>
+          <a class="btn" [routerLink]="lr.home()" fragment="services">{{ 'home.hero.ctaSecondary' | transloco }}</a>
         </div>
-        <ul class="assure hs" style="--i:3" [attr.aria-label]="'home.hero.dirsLabel' | transloco">
-          @for (d of directions; track d.key) {
-            <li><a [routerLink]="lr.home()" [fragment]="'dir-' + d.key">{{ 'home.services.' + d.key + '.title' | transloco }}</a></li>
-          }
-        </ul>
+        <p class="note hs" style="--i:3">{{ 'home.hero.note' | transloco }}</p>
       </div>
-      <app-showcase class="hs" style="--i:4"/>
+      <nav class="ov hs" style="--i:4" aria-labelledby="ov-title">
+        <p class="ov__title" id="ov-title">{{ 'home.hero.dirsLabel' | transloco }}</p>
+        <ol>
+          @for (d of directions; track d.key) {
+            <li>
+              <a [routerLink]="lr.home()" [fragment]="'dir-' + d.key">
+                <span class="ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    @switch (d.key) {
+                      @case ('docs') { <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/> }
+                      @case ('data') { <path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-6"/> }
+                      @case ('catalog') { <rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 13l4-3 4 3 3-2 5 3"/><path d="M8 17h6"/> }
+                      @case ('agents') { <path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12z"/><circle cx="12" cy="12" r="2.2"/><path d="M12 7.8v2M12 14.2v2M7.8 12h2M14.2 12h2"/> }
+                      @case ('analysis') { <rect x="3" y="4" width="6" height="5" rx="1.2"/><rect x="15" y="4" width="6" height="5" rx="1.2"/><rect x="9" y="15" width="6" height="5" rx="1.2"/><path d="M9 6.5h6M6 9v3.5h6V15M18 9v3.5h-6"/> }
+                      @default { <path d="M9 8l-4 4 4 4M15 8l4 4-4 4M13 6l-2 12"/> }
+                    }
+                  </svg>
+                </span>
+                <span class="t">{{ 'home.hero.dirs.' + d.key + '.t' | transloco }}</span>
+                <span class="d">{{ 'home.hero.dirs.' + d.key + '.d' | transloco }}</span>
+                <span class="go" aria-hidden="true">→</span>
+              </a>
+            </li>
+          }
+        </ol>
+      </nav>
     </div>
   </div>
 </section>

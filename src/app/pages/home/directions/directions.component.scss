@@ -1,0 +1,32 @@
+:host { display: block; }
+
+.dir { padding-block: 56px; }
+.dir + .dir { border-top: 1px solid var(--line); }
+
+.dir__grid { display: grid; gap: 36px; }
+.dir__grid > * { min-width: 0; }
+
+.dir__txt {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+    line-height: 1.04;
+    letter-spacing: -.04em;
+    max-width: 14em;
+    overflow-wrap: break-word;
+  }
+}
+.pain { font-size: 1.125rem; color: var(--muted); max-width: 34em; }
+.next { font-weight: 600; max-width: 34em; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 4px; }
+
+@media (min-width: 1000px) {
+  .dir { padding-block: 96px; }
+  .dir__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 72px; align-items: center; }
+  .dir--flip .dir__demo { order: -1; }
+}

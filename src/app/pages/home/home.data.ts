@@ -1,18 +1,29 @@
 /** Static data of the home page blocks. Texts live in i18n under `home.*`. */
 
+/**
+ * Directions of work, in page order. Each one is its own section `#dir-<key>` with its texts under
+ * home.services.<key>; `demo` names the illustration next to the text, `slug` the service page
+ * behind "Learn more". Business analysis is its own section (AnalysisComponent) but is listed in
+ * the first-screen overview, so it is here too.
+ */
 export interface Direction {
-  /** i18n key under home.services and suffix of the card id (`dir-<key>`) */
-  key: 'erp' | 'agents' | 'catalog' | 'mvp';
-  /** slug of the service page behind "Learn more" */
+  key: 'docs' | 'data' | 'catalog' | 'agents' | 'analysis' | 'mvp';
   slug: string;
+  demo?: 'doc' | 'ask' | 'catalog' | 'agent';
 }
 
 export const DIRECTIONS: Direction[] = [
-  {key: 'erp', slug: '1c-automation'},
-  {key: 'agents', slug: 'ai-solutions'},
-  {key: 'catalog', slug: 'ai-solutions'},
+  {key: 'docs', slug: '1c-automation', demo: 'doc'},
+  {key: 'data', slug: '1c-automation', demo: 'ask'},
+  {key: 'catalog', slug: 'ai-solutions', demo: 'catalog'},
+  {key: 'agents', slug: 'ai-solutions', demo: 'agent'},
+  {key: 'analysis', slug: 'analytics-and-audit'},
   {key: 'mvp', slug: 'website-development'},
 ];
+
+/** Directions shown as text + illustration sections (analysis and MVP have their own blocks). */
+export const DEMO_DIRECTIONS = DIRECTIONS.filter(d => !!d.demo);
+export const MVP = DIRECTIONS.find(d => d.key === 'mvp')!;
 
 /** "Also:" line under the directions */
 export const ALSO_LINKS: {key: string; slug: string}[] = [
@@ -22,6 +33,12 @@ export const ALSO_LINKS: {key: string; slug: string}[] = [
 ];
 
 export const DIRECTION_POINTS = ['p1', 'p2', 'p3'];
+
+/** Three steps of the work shown in the MVP block: home.services.mvp.steps.<key>.t / .d */
+export const MVP_STEPS = ['s1', 's2', 's3'];
+
+/** Typical objections, answered on the page: home.objections.<key>.q / .a */
+export const OBJECTIONS = ['price', 'time', 'specific', 'tried', 'accounting'];
 
 export const PROCESS_STEPS = ['s1', 's2', 's3', 's4'];
 export const BUILD_GATES = ['r1', 'r2', 'r3', 'r4', 'r5'];
@@ -33,23 +50,6 @@ export const STACK_GROUPS: {key: string; items: string[]}[] = [
   {key: 'infra', items: ['Docker', 'Kubernetes']},
   {key: 'ai', items: ['OpenAI', 'Gemini']},
   {key: 'erp', items: ['1C']},
-];
-
-/**
- * Scenarios of the first-screen showcase. `tab` is the i18n key under home.showcase.tabs,
- * `dir` the direction card the scenario belongs to, `dwell` how long autoplay stays on it.
- */
-export interface Scenario {
-  tab: 'data' | 'docs' | 'content' | 'agent';
-  dir: Direction['key'];
-  dwell: number;
-}
-
-export const SCENARIOS: Scenario[] = [
-  {tab: 'data', dir: 'erp', dwell: 9000},
-  {tab: 'docs', dir: 'erp', dwell: 9500},
-  {tab: 'content', dir: 'catalog', dwell: 10000},
-  {tab: 'agent', dir: 'agents', dwell: 9500},
 ];
 
 /**
@@ -85,7 +85,7 @@ export const ANALYSIS_MAP: {node: string; tag?: string}[] = [
   {node: 'n5', tag: 't5'},
 ];
 
-/** Sample data of the illustrative "Ask your data" screen: gross margin by month, % */
+/** Sample data of the illustrative "question to your data" screen: gross margin by month, % */
 export const DEMO_CHART: {month: string; value: number}[] = [
   {month: 'm1', value: 27.8},
   {month: 'm2', value: 28.4},

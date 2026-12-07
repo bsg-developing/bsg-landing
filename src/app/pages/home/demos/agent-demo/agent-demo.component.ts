@@ -1,11 +1,11 @@
 import {ChangeDetectionStrategy, Component, ElementRef, viewChild} from '@angular/core';
 import {TranslocoPipe} from '@jsverse/transloco';
-import {ShowcaseDemo, Timeline} from '../showcase-demo';
+import {PlayOnView, Timeline} from '../play-on-view';
 
 const STEPS = ['s1', 's2', 's3', 's4'];
 
 /**
- * Scenario "Back-office agents": an order arrives by e-mail, the agent's steps light up one by one
+ * Example for "Back-office agents": an order arrives by e-mail, the agent's steps light up one by one
  * and the result waits for a person's approval. Sample data, signed as an illustration.
  */
 @Component({
@@ -34,16 +34,17 @@ const STEPS = ['s1', 's2', 's3', 's4'];
   styleUrl: './agent-demo.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AgentDemoComponent extends ShowcaseDemo {
+export class AgentDemoComponent extends PlayOnView {
   readonly steps = STEPS;
   private readonly fig = viewChild.required<ElementRef<HTMLElement>>('fig');
 
-  protected play(tl: Timeline): void {
+  protected play(tl: Timeline): number {
     const fig = this.fig().nativeElement;
     const steps = Array.from(fig.querySelectorAll('.sc-step'));
     fig.classList.add('run');
     steps.forEach(s => s.classList.remove('on'));
     steps.forEach((s, i) => tl.at(900 + i * 900, () => s.classList.add('on')));
+    return 900 + steps.length * 900;
   }
 
   protected rest(): void {
