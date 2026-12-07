@@ -1,5 +1,6 @@
 import {ChangeDetectionStrategy, Component, ElementRef, viewChild} from '@angular/core';
 import {TranslocoPipe} from '@jsverse/transloco';
+import {LoopToggleComponent} from '../loop-toggle.component';
 import {PlayOnView, Timeline} from '../play-on-view';
 
 const ROWS = ['r1', 'r2', 'r3', 'r4'];
@@ -10,10 +11,10 @@ const ROWS = ['r1', 'r2', 'r3', 'r4'];
  */
 @Component({
   selector: 'app-doc-demo',
-  imports: [TranslocoPipe],
+  imports: [TranslocoPipe, LoopToggleComponent],
   template: `
     <figure class="sc-fig" #fig [attr.aria-label]="'home.docDemo.label' | transloco">
-      <div class="sc-head"><span>{{ 'home.docDemo.file' | transloco }}</span><span>{{ 'home.docDemo.target' | transloco }}</span></div>
+      <div class="sc-head"><span>{{ 'home.docDemo.file' | transloco }}</span><span>{{ 'home.docDemo.target' | transloco }}</span><app-loop-toggle [paused]="paused()" (toggle)="toggle()"/></div>
       <div class="src" #src>
         <b>{{ 'home.docDemo.srcHead' | transloco }}</b>
         <span>{{ 'home.docDemo.l1' | transloco }}</span>
@@ -44,20 +45,27 @@ export class DocDemoComponent extends PlayOnView {
   private readonly fig = viewChild.required<ElementRef<HTMLElement>>('fig');
   private readonly src = viewChild.required<ElementRef<HTMLElement>>('src');
 
-  protected play(tl: Timeline): number {
-    const fig = this.fig().nativeElement;
-    const src = this.src().nativeElement;
-    const steps = Array.from(fig.querySelectorAll('.sc-step'));
-    fig.classList.add('run');
-    src.classList.remove('scan');
-    steps.forEach(s => s.classList.remove('on'));
-    tl.at(400, () => src.classList.add('scan'));
-    steps.forEach((s, i) => tl.at(1500 + i * 650, () => s.classList.add('on')));
-    return 1500 + steps.length * 650;
+  protected frame(): HTMLElement {
+    return this.fig().nativeElement;
   }
 
-  protected rest(): void {
-    this.fig().nativeElement.classList.remove('run');
+  protected arm(): void {
+    const fig = this.fig().nativeElement;
+    fig.classList.add('run');
+    this.src().nativeElement.classList.remove('scan');
+    fig.querySelectorAll('.sc-step').forEach(s => s.classList.remove('on'));
+  }
+
+  /** Scan runs down the invoice, then the fields fill in one by one and the draft ends "ready for review". */
+  protected play(tl: Timeline): number {
+    const steps = Array.from(this.fig().nativeElement.querySelectorAll('.sc-step'));
+    tl.at(500, () => this.src().nativeElement.classList.add('scan'));
+    steps.forEach((s, i) => tl.at(2000 + i * 950, () => s.classList.add('on')));
+    return 2000 + (steps.length - 1) * 950 + 900;
+  }
+
+  protected override rest(): void {
+    super.rest();
     this.src().nativeElement.classList.remove('scan');
   }
 }

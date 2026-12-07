@@ -439,6 +439,10 @@
       },
       "next": "Another question? We reply within 24 hours.",
       "cta": "Ask your question"
+    },
+    "demos": {
+      "pause": "Pause the example",
+      "play": "Play the example"
     }
   }
 }

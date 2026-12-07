@@ -1,5 +1,6 @@
 import {ChangeDetectionStrategy, Component, ElementRef, viewChild} from '@angular/core';
 import {TranslocoPipe} from '@jsverse/transloco';
+import {LoopToggleComponent} from '../loop-toggle.component';
 import {PlayOnView, Timeline} from '../play-on-view';
 
 const STEPS = ['s1', 's2', 's3', 's4'];
@@ -10,10 +11,10 @@ const STEPS = ['s1', 's2', 's3', 's4'];
  */
 @Component({
   selector: 'app-agent-demo',
-  imports: [TranslocoPipe],
+  imports: [TranslocoPipe, LoopToggleComponent],
   template: `
     <figure class="sc-fig" #fig [attr.aria-label]="'home.agentDemo.label' | transloco">
-      <div class="sc-head"><span>{{ 'home.agentDemo.head' | transloco }}</span><span>{{ 'home.agentDemo.target' | transloco }}</span></div>
+      <div class="sc-head"><span>{{ 'home.agentDemo.head' | transloco }}</span><span>{{ 'home.agentDemo.target' | transloco }}</span><app-loop-toggle [paused]="paused()" (toggle)="toggle()"/></div>
       <div class="mail">
         <p class="meta"><span>{{ 'home.agentDemo.from' | transloco }}</span><b>{{ 'home.agentDemo.subject' | transloco }}</b></p>
         <p>{{ 'home.agentDemo.body' | transloco }}</p>
@@ -38,16 +39,20 @@ export class AgentDemoComponent extends PlayOnView {
   readonly steps = STEPS;
   private readonly fig = viewChild.required<ElementRef<HTMLElement>>('fig');
 
-  protected play(tl: Timeline): number {
-    const fig = this.fig().nativeElement;
-    const steps = Array.from(fig.querySelectorAll('.sc-step'));
-    fig.classList.add('run');
-    steps.forEach(s => s.classList.remove('on'));
-    steps.forEach((s, i) => tl.at(900 + i * 900, () => s.classList.add('on')));
-    return 900 + steps.length * 900;
+  protected frame(): HTMLElement {
+    return this.fig().nativeElement;
   }
 
-  protected rest(): void {
-    this.fig().nativeElement.classList.remove('run');
+  protected arm(): void {
+    const fig = this.fig().nativeElement;
+    fig.classList.add('run');
+    fig.querySelectorAll('.sc-step').forEach(s => s.classList.remove('on'));
+  }
+
+  /** The e-mail is there from the start; the agent's steps light up one by one, then the status. */
+  protected play(tl: Timeline): number {
+    const steps = Array.from(this.fig().nativeElement.querySelectorAll('.sc-step'));
+    steps.forEach((s, i) => tl.at(1000 + i * 1150, () => s.classList.add('on')));
+    return 1000 + (steps.length - 1) * 1150 + 900;
   }
 }

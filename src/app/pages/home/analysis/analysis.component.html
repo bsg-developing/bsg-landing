@@ -33,7 +33,10 @@
       </div>
 
       <figure class="map" #map [attr.aria-label]="'home.analysis.map.label' | transloco">
-        <p class="map__title" aria-hidden="true">{{ 'home.analysis.map.label' | transloco }}</p>
+        <div class="sc-head">
+          <p class="map__title" aria-hidden="true">{{ 'home.analysis.map.label' | transloco }}</p>
+          <app-loop-toggle [paused]="paused()" (toggle)="toggle()"/>
+        </div>
         <ol>
           @for (n of mapNodes; track n.node) {
             <li class="node" [class.hot]="!!n.tag">

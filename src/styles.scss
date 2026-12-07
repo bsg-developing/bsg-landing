@@ -193,6 +193,8 @@ button, input, textarea, select { font: inherit; }
 .sc-head {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px;
   font-family: var(--font-mono); font-size: 12.5px; color: var(--muted);
+  /* room for the pause button of a looping illustration (app-loop-toggle), reserved always: no shift */
+  position: relative; padding-right: 44px;
 }
 .sc-tag {
   display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: 12px; font-weight: 500;
@@ -208,6 +210,9 @@ button, input, textarea, select { font: inherit; }
 /* a step that appears: hidden only while its screen is playing (.run) and not reached yet (.on) */
 .run .sc-step { opacity: 0; transform: translateY(8px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
 .run .sc-step.on { opacity: 1; transform: none; }
+/* between two runs of a looping illustration its content (not the frame, header or caption) fades out and in */
+.sc-loop.sc-out > :not(.sc-head, .sc-cap) { opacity: 0 !important; transition: opacity .5s var(--ease) !important; }
+.sc-loop.sc-in > :not(.sc-head, .sc-cap) { transition: opacity .5s var(--ease) !important; }
 
 /* =====================================================================
    Motion. Hidden states exist only under html.js-anim, which the app sets

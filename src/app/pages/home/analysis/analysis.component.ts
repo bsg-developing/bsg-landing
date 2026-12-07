@@ -1,28 +1,27 @@
-import {afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, NgZone, viewChild} from '@angular/core';
-import {DOCUMENT} from '@angular/common';
+import {ChangeDetectionStrategy, Component, ElementRef, inject, viewChild} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {TranslocoPipe} from '@jsverse/transloco';
 import {NowrapRangesPipe} from '../../../core/pipes/nowrap-ranges.pipe';
 import {LangRouteService} from '../../../core/services/lang-route.service';
 import {CONTACT_FRAGMENT} from '../../../core/constants/menu-items';
-import {motionAllowed} from '../../../core/utils/motion';
-import {playOnView} from '../demos/play-on-view';
+import {LoopToggleComponent} from '../demos/loop-toggle.component';
+import {PlayOnView, Timeline} from '../demos/play-on-view';
 import {ANALYSIS_DO, ANALYSIS_GET, ANALYSIS_MAP, DIRECTIONS} from '../home.data';
 
 /**
  * Business analysis of processes: order first, automation second. What we do before writing code
- * and what the client gets, next to a sample process map. The map plays once when it comes into
- * view: steps appear one by one, manual bottlenecks light up and the fix appears next to each.
+ * and what the client gets, next to a sample process map. While on screen the map plays in a loop:
+ * steps appear one by one, manual bottlenecks light up and the fix appears next to each.
  * Server HTML, the no-JS page and reduced motion show the final state.
  */
 @Component({
   selector: 'app-home-analysis',
-  imports: [RouterLink, TranslocoPipe, NowrapRangesPipe],
+  imports: [RouterLink, TranslocoPipe, NowrapRangesPipe, LoopToggleComponent],
   templateUrl: './analysis.component.html',
   styleUrl: './analysis.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AnalysisComponent {
+export class AnalysisComponent extends PlayOnView {
   readonly lr = inject(LangRouteService);
   readonly contactFragment = CONTACT_FRAGMENT;
   readonly doItems = ANALYSIS_DO;
@@ -30,29 +29,30 @@ export class AnalysisComponent {
   readonly mapNodes = ANALYSIS_MAP;
   readonly num = DIRECTIONS.findIndex(d => d.key === 'analysis') + 1;
 
-  private readonly document = inject(DOCUMENT);
   private readonly map = viewChild.required<ElementRef<HTMLElement>>('map');
 
-  constructor() {
-    const zone = inject(NgZone);
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      const win = this.document.defaultView;
-      if (!win || !motionAllowed(win)) return;
-      zone.runOutsideAngular(() => {
-        const map = this.map().nativeElement;
-        const nodes = Array.from(map.querySelectorAll('.node'));
-        const stop = playOnView(win, this.document, map, tl => {
-          map.classList.remove('fixes');
-          nodes.forEach(n => n.classList.remove('on'));
-          map.classList.add('run');
-          nodes.forEach((n, i) => tl.at(200 + i * 450, () => n.classList.add('on')));
-          const end = 200 + nodes.length * 450 + 300;
-          tl.at(end, () => map.classList.add('fixes'));
-          return end;
-        }, () => map.classList.remove('run', 'fixes'));
-        destroyRef.onDestroy(stop);
-      });
-    });
+  protected frame(): HTMLElement {
+    return this.map().nativeElement;
+  }
+
+  protected arm(): void {
+    const map = this.map().nativeElement;
+    map.classList.remove('fixes');
+    map.querySelectorAll('.node').forEach(n => n.classList.remove('on'));
+    map.classList.add('run');
+  }
+
+  protected play(tl: Timeline): number {
+    const map = this.map().nativeElement;
+    const nodes = Array.from(map.querySelectorAll('.node'));
+    nodes.forEach((n, i) => tl.at(400 + i * 800, () => n.classList.add('on')));
+    const end = 400 + nodes.length * 800 + 300;
+    tl.at(end, () => map.classList.add('fixes'));
+    // the last fix appears .5 s later and takes .5 s
+    return end + 1100;
+  }
+
+  protected override rest(): void {
+    this.map().nativeElement.classList.remove('run', 'fixes');
   }
 }

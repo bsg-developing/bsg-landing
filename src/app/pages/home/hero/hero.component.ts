@@ -7,6 +7,7 @@ import {LangRouteService} from '../../../core/services/lang-route.service';
 import {CONTACT_FRAGMENT} from '../../../core/constants/menu-items';
 import {finePointer, motionAllowed, onScrollFrame} from '../../../core/utils/motion';
 import {plainText, splitInto} from '../../../core/utils/split-text';
+import {cycleOnView} from '../demos/play-on-view';
 import {DIRECTIONS} from '../home.data';
 
 /**
@@ -33,6 +34,7 @@ export class HeroComponent {
   private readonly hero = viewChild.required<ElementRef<HTMLElement>>('hero');
   private readonly h1 = viewChild.required<ElementRef<HTMLElement>>('h1');
   private readonly h1src = viewChild.required<ElementRef<HTMLElement>>('h1src');
+  private readonly ov = viewChild.required<ElementRef<HTMLElement>>('ov');
 
   constructor() {
     afterNextRender(() => {
@@ -82,9 +84,14 @@ export class HeroComponent {
       if (fine && win.innerWidth >= 900 && y < 1600) hero.style.setProperty('--py', (y * .12).toFixed(1) + 'px');
     });
 
+    // The overview of the directions lights its rows in turn, like a hover, while nobody points at it.
+    const ov = this.ov().nativeElement;
+    const stopCycle = cycleOnView(win, this.document, ov, () => Array.from(ov.querySelectorAll('a')), 'is-hl', 2500, 2600);
+
     this.destroyRef.onDestroy(() => {
       mo.disconnect();
       stop();
+      stopCycle();
       win.clearTimeout(fallback);
     });
   }

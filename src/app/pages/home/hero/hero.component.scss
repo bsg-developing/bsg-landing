@@ -120,10 +120,11 @@
   color: var(--text);
   text-decoration: none;
   transition: background-color .2s;
-  &:hover, &:focus-visible { background: var(--surface-2); }
-  &:hover .t, &:focus-visible .t { color: var(--link); }
-  &:hover .go, &:focus-visible .go { opacity: 1; transform: translateX(3px); color: var(--link); }
-  &:hover .ico, &:focus-visible .ico { background: rgba(var(--accent-rgb), .16); }
+  /* .is-hl: the same light, set in turn on each row while nobody points at the list (hero.component.ts) */
+  &:is(:hover, :focus-visible, .is-hl) { background: var(--surface-2); }
+  &:is(:hover, :focus-visible, .is-hl) .t { color: var(--link); }
+  &:is(:hover, :focus-visible, .is-hl) .go { opacity: 1; transform: translateX(3px); color: var(--link); }
+  &:is(:hover, :focus-visible, .is-hl) .ico { background: rgba(var(--accent-rgb), .16); }
 }
 .ico {
   grid-row: span 2;

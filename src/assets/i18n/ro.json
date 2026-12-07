@@ -439,6 +439,10 @@
       },
       "next": "Aveți altă întrebare? Răspundem în 24 de ore.",
       "cta": "Puneți o întrebare"
+    },
+    "demos": {
+      "pause": "Opriți exemplul",
+      "play": "Porniți exemplul"
     }
   }
 }

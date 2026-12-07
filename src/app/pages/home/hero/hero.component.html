@@ -14,7 +14,7 @@
         </div>
         <p class="note hs" style="--i:3">{{ 'home.hero.note' | transloco }}</p>
       </div>
-      <nav class="ov hs" style="--i:4" aria-labelledby="ov-title">
+      <nav class="ov hs" #ov style="--i:4" aria-labelledby="ov-title">
         <p class="ov__title" id="ov-title">{{ 'home.hero.dirsLabel' | transloco }}</p>
         <ol>
           @for (d of directions; track d.key) {

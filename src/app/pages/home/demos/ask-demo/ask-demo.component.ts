@@ -3,18 +3,21 @@ import {TranslocoPipe} from '@jsverse/transloco';
 import {LangRouteService} from '../../../../core/services/lang-route.service';
 import {plainText, splitInto} from '../../../../core/utils/split-text';
 import {DEMO_CHART} from '../../home.data';
+import {LoopToggleComponent} from '../loop-toggle.component';
 import {PlayOnView, Timeline} from '../play-on-view';
 
-const START_MS = 500;
-const CHAR_MS = 42;
+const START_MS = 900;
+const CHAR_MS = 60;
+/** Answer card in, bars grow, values and source fade in (see the styles). */
+const ANSWER_MS = 1700;
 
 /**
  * Example for "Data and reports": a question to business data and its answer, with sample numbers.
- * In view, the question types itself, then the answer appears and the chart draws.
+ * In view, in a loop, the question types itself, then the answer appears and the chart draws.
  */
 @Component({
   selector: 'app-ask-demo',
-  imports: [TranslocoPipe],
+  imports: [TranslocoPipe, LoopToggleComponent],
   templateUrl: './ask-demo.component.html',
   styleUrl: './ask-demo.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,21 +53,26 @@ export class AskDemoComponent extends PlayOnView {
     this.mo?.disconnect();
   }
 
-  protected play(tl: Timeline): number {
-    const fig = this.demo().nativeElement;
-    const ans = this.answer().nativeElement;
-    const chars = Array.from(this.fx?.querySelectorAll('.ch') ?? []);
-    fig.classList.add('run');
-    ans.classList.remove('on');
-    chars.forEach(c => c.classList.remove('on'));
-    chars.forEach((c, i) => tl.at(START_MS + i * CHAR_MS, () => c.classList.add('on')));
-    const end = START_MS + chars.length * CHAR_MS + 400;
-    tl.at(end, () => ans.classList.add('on'));
-    return end;
+  protected frame(): HTMLElement {
+    return this.demo().nativeElement;
   }
 
-  protected rest(): void {
-    this.demo().nativeElement.classList.remove('run');
+  /** The typed copy is reused on every run: only its classes change. */
+  protected arm(): void {
+    this.demo().nativeElement.classList.add('run');
+    this.answer().nativeElement.classList.remove('on');
+    this.fx?.querySelectorAll('.ch').forEach(c => c.classList.remove('on'));
+  }
+
+  protected play(tl: Timeline): number {
+    const ans = this.answer().nativeElement;
+    // queried now: after a language change the copy is rebuilt with new spans
+    const chars = Array.from(this.fx?.querySelectorAll('.ch') ?? []);
+    chars.forEach(c => c.classList.remove('on'));
+    chars.forEach((c, i) => tl.at(START_MS + i * CHAR_MS, () => c.classList.add('on')));
+    const end = START_MS + chars.length * CHAR_MS + 600;
+    tl.at(end, () => ans.classList.add('on'));
+    return end + ANSWER_MS;
   }
 
   private build(): void {

@@ -1,19 +1,20 @@
 import {ChangeDetectionStrategy, Component, ElementRef, viewChild} from '@angular/core';
 import {TranslocoPipe} from '@jsverse/transloco';
 import {SR_CARD} from '../../home.data';
+import {LoopToggleComponent} from '../loop-toggle.component';
 import {PlayOnView, Timeline} from '../play-on-view';
 
 /**
  * Example for "Catalog content": a raw product card (article and two specs) turns into a finished
- * card. The product image draws itself (outline, then colour layers), then descriptions in the
- * card's languages appear. Texts are the real Secret Room card; the picture is a stand-in drawing.
+ * card. The product image draws itself (outline, then colour layers), then the descriptions appear one
+ * language after another, then the check mark and the status. Texts are the real Secret Room card; the picture is a stand-in drawing.
  */
 @Component({
   selector: 'app-catalog-demo',
-  imports: [TranslocoPipe],
+  imports: [TranslocoPipe, LoopToggleComponent],
   template: `
     <figure class="sc-fig" #fig [attr.aria-label]="'home.catDemo.label' | transloco">
-      <div class="sc-head"><span>{{ 'home.catDemo.head' | transloco }}</span><span>{{ 'home.catDemo.target' | transloco }}</span></div>
+      <div class="sc-head"><span>{{ 'home.catDemo.head' | transloco }}</span><span>{{ 'home.catDemo.target' | transloco }}</span><app-loop-toggle [paused]="paused()" (toggle)="toggle()"/></div>
       <div class="top">
         <div class="img" #img aria-hidden="true">
           <svg viewBox="0 0 120 120">
@@ -47,9 +48,9 @@ import {PlayOnView, Timeline} from '../play-on-view';
           <p><b>{{ t.title }}</b> {{ t.text }}</p>
         </div>
       }
-      <div class="foot sc-step">
-        <span class="sc-tag">{{ 'home.catDemo.check' | transloco }}</span>
-        <span class="sc-status">{{ 'home.catDemo.status' | transloco }}</span>
+      <div class="foot">
+        <span class="sc-tag sc-step">{{ 'home.catDemo.check' | transloco }}</span>
+        <span class="sc-status sc-step">{{ 'home.catDemo.status' | transloco }}</span>
       </div>
       <figcaption class="sc-cap">{{ 'home.catDemo.caption' | transloco }}</figcaption>
     </figure>
@@ -62,21 +63,26 @@ export class CatalogDemoComponent extends PlayOnView {
   private readonly fig = viewChild.required<ElementRef<HTMLElement>>('fig');
   private readonly img = viewChild.required<ElementRef<HTMLElement>>('img');
 
-  protected play(tl: Timeline): number {
-    const fig = this.fig().nativeElement;
-    const img = this.img().nativeElement;
-    const layers = Array.from(img.querySelectorAll('.fl'));
-    const steps = Array.from(fig.querySelectorAll('.sc-step'));
-    fig.classList.add('run');
-    img.classList.remove('on');
-    [...layers, ...steps].forEach(el => el.classList.remove('on'));
-    tl.at(300, () => img.classList.add('on'));
-    layers.forEach((l, i) => tl.at(1500 + i * 350, () => l.classList.add('on')));
-    steps.forEach((s, i) => tl.at(2700 + i * 800, () => s.classList.add('on')));
-    return 2700 + steps.length * 800;
+  protected frame(): HTMLElement {
+    return this.fig().nativeElement;
   }
 
-  protected rest(): void {
-    this.fig().nativeElement.classList.remove('run');
+  protected arm(): void {
+    const fig = this.fig().nativeElement;
+    const img = this.img().nativeElement;
+    fig.classList.add('run');
+    img.classList.remove('on');
+    [...Array.from(img.querySelectorAll('.fl')), ...Array.from(fig.querySelectorAll('.sc-step'))].forEach(el => el.classList.remove('on'));
+  }
+
+  /** Raw data → outline → colour layers → RU → RO → "specs match" → status. */
+  protected play(tl: Timeline): number {
+    const img = this.img().nativeElement;
+    const layers = Array.from(img.querySelectorAll('.fl'));
+    const steps = Array.from(this.fig().nativeElement.querySelectorAll('.sc-step'));
+    tl.at(600, () => img.classList.add('on'));
+    layers.forEach((l, i) => tl.at(2000 + i * 450, () => l.classList.add('on')));
+    steps.forEach((s, i) => tl.at(3700 + i * 1100, () => s.classList.add('on')));
+    return 3700 + (steps.length - 1) * 1100 + 900;
   }
 }
