@@ -33,7 +33,7 @@
                   </svg>
                 </span>
                 <span class="t">{{ 'home.hero.dirs.' + d.key + '.t' | transloco }}</span>
-                <span class="d">{{ 'home.hero.dirs.' + d.key + '.d' | transloco }}</span>
+                <span class="d" [innerHTML]="'home.hero.dirs.' + d.key + '.d' | transloco | nowrapRanges"></span>
                 <span class="go" aria-hidden="true">→</span>
               </a>
             </li>

@@ -7,11 +7,13 @@
 
     <div class="b-proc">
       <ol class="b-steps" #stepList>
-        @for (s of steps; track s) {
+        @for (s of steps; track s.key) {
           <li>
-            <h3>{{ 'home.process.' + s + '.title' | transloco }}</h3>
-            <p>{{ 'home.process.' + s + '.text' | transloco }}</p>
-            <span class="when">{{ 'home.process.' + s + '.when' | transloco }}</span>
+            <h3>{{ 'home.process.' + s.key + '.title' | transloco }}</h3>
+            <p>{{ 'home.process.' + s.key + '.text' | transloco }}</p>
+            @if (s.when) {
+              <span class="when" [innerHTML]="'home.process.' + s.key + '.when' | transloco | nowrapRanges"></span>
+            }
           </li>
         }
       </ol>

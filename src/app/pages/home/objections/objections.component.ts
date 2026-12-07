@@ -1,6 +1,7 @@
 import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {TranslocoPipe} from '@jsverse/transloco';
+import {NowrapRangesPipe} from '../../../core/pipes/nowrap-ranges.pipe';
 import {LangRouteService} from '../../../core/services/lang-route.service';
 import {CONTACT_FRAGMENT} from '../../../core/constants/menu-items';
 import {OBJECTIONS} from '../home.data';
@@ -11,7 +12,7 @@ import {OBJECTIONS} from '../home.data';
  */
 @Component({
   selector: 'app-home-objections',
-  imports: [RouterLink, TranslocoPipe],
+  imports: [RouterLink, TranslocoPipe, NowrapRangesPipe],
   template: `
     <section class="vb-sec" id="objections" aria-labelledby="objections-title">
       <div class="wrap">
@@ -24,7 +25,7 @@ import {OBJECTIONS} from '../home.data';
             <li>
               <details>
                 <summary>{{ 'home.objections.' + o + '.q' | transloco }}</summary>
-                <p>{{ 'home.objections.' + o + '.a' | transloco }}</p>
+                <p [innerHTML]="'home.objections.' + o + '.a' | transloco | nowrapRanges"></p>
               </details>
             </li>
           }

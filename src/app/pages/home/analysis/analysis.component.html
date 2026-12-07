@@ -23,7 +23,7 @@
         </ul>
 
         <p class="term">
-          {{ 'home.analysis.term' | transloco }}
+          <span [innerHTML]="'home.analysis.term' | transloco | nowrapRanges"></span>
           <a class="ulink" [routerLink]="lr.home() + '/services/analytics-and-audit'">{{ 'home.analysis.more' | transloco }}</a>
         </p>
         <p class="next">{{ 'home.analysis.next' | transloco }}</p>

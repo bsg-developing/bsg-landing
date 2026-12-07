@@ -2,6 +2,7 @@ import {afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, Element
 import {DOCUMENT} from '@angular/common';
 import {RouterLink} from '@angular/router';
 import {TranslocoPipe} from '@jsverse/transloco';
+import {NowrapRangesPipe} from '../../../core/pipes/nowrap-ranges.pipe';
 import {LangRouteService} from '../../../core/services/lang-route.service';
 import {CONTACT_FRAGMENT} from '../../../core/constants/menu-items';
 import {finePointer, motionAllowed, onScrollFrame} from '../../../core/utils/motion';
@@ -16,7 +17,7 @@ import {DIRECTIONS} from '../home.data';
  */
 @Component({
   selector: 'app-hero',
-  imports: [RouterLink, TranslocoPipe],
+  imports: [RouterLink, TranslocoPipe, NowrapRangesPipe],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -9,7 +9,7 @@
           <p class="pain">{{ k + '.pain' | transloco }}</p>
           <dl class="vb-flow">
             <div><dt>{{ 'home.services.do' | transloco }}</dt><dd>{{ k + '.do' | transloco }}</dd></div>
-            <div class="get"><dt>{{ 'home.services.get' | transloco }}</dt><dd>{{ k + '.get' | transloco }}</dd></div>
+            <div class="get"><dt>{{ 'home.services.get' | transloco }}</dt><dd [innerHTML]="k + '.get' | transloco | nowrapRanges"></dd></div>
           </dl>
           <ul class="vb-pts">
             @for (p of points; track p) {

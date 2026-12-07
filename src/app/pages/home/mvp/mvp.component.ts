@@ -1,6 +1,7 @@
 import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {TranslocoPipe} from '@jsverse/transloco';
+import {NowrapRangesPipe} from '../../../core/pipes/nowrap-ranges.pipe';
 import {LangRouteService} from '../../../core/services/lang-route.service';
 import {CONTACT_FRAGMENT} from '../../../core/constants/menu-items';
 import {ALSO_LINKS, DIRECTION_POINTS, DIRECTIONS, MVP, MVP_STEPS} from '../home.data';
@@ -11,14 +12,14 @@ import {ALSO_LINKS, DIRECTION_POINTS, DIRECTIONS, MVP, MVP_STEPS} from '../home.
  */
 @Component({
   selector: 'app-home-mvp',
-  imports: [RouterLink, TranslocoPipe],
+  imports: [RouterLink, TranslocoPipe, NowrapRangesPipe],
   template: `
     <section class="vb-sec" id="dir-mvp" aria-labelledby="dir-mvp-title">
       <div class="wrap">
         <div class="b-mvp">
           <div class="head">
             <p class="kicker">0{{ num }} · {{ 'home.services.mvp.kicker' | transloco }}</p>
-            <h2 id="dir-mvp-title">{{ 'home.services.mvp.title' | transloco }}</h2>
+            <h2 id="dir-mvp-title" [innerHTML]="'home.services.mvp.title' | transloco | nowrapRanges"></h2>
             <p class="pain">{{ 'home.services.mvp.pain' | transloco }}</p>
             <div class="steps">
               <p class="steps__label" id="mvp-steps">{{ 'home.services.mvp.steps.label' | transloco }}</p>

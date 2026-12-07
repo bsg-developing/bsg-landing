@@ -90,7 +90,7 @@
         },
         "mvp": {
           "t": "MVP and custom software",
-          "d": "Idea → pilot in 2–⁠4 weeks"
+          "d": "Idea → pilot in 2–4 weeks"
         }
       }
     },
@@ -129,7 +129,7 @@
         "title": "Orders wait for one person",
         "pain": "Orders arrive by email and chat, and one person copies each into three systems. When that person is away, orders wait.",
         "do": "An agent checks stock, creates a draft order and drafts the reply; a person approves what matters.",
-        "get": "Your team handles the exceptions, not the copy-paste. After automation, businesses typically save 20–⁠40% on operational costs.",
+        "get": "Your team handles the exceptions, not the copy-paste. After automation, businesses typically save 20–40% on operational costs.",
         "p1": "Order processing and document workflows",
         "p2": "Reconciliation between systems that live apart",
         "p3": "Replies to customers drafted for approval",
@@ -150,7 +150,7 @@
       },
       "mvp": {
         "kicker": "MVP and custom software",
-        "title": "Try the idea in 2–⁠4 weeks",
+        "title": "Try the idea in 2–4 weeks",
         "p1": "Fixed-price pilot with the scope agreed up front",
         "p2": "Web, mobile, internal systems, integrations",
         "p3": "A working build on staging at every step",
@@ -208,17 +208,16 @@
       "s1": {
         "title": "Analyze",
         "text": "The business analysis described above: map the process, find the bottlenecks, pick what to automate first.",
-        "when": "week 1"
+        "when": "1–2 weeks"
       },
       "s2": {
         "title": "Design",
-        "text": "With your team we fix the scope, the architecture and the number that will prove the pilot worked.",
-        "when": "week 1–⁠2"
+        "text": "With your team we fix the scope, the architecture and the number that will prove the pilot worked."
       },
       "s3": {
         "title": "Build the pilot",
         "text": "Large tasks are split into small deliverables. You see a working build on staging at every step.",
-        "when": "week 2–⁠4"
+        "when": "2–4 weeks"
       },
       "s4": {
         "title": "Run and extend",
@@ -360,7 +359,7 @@
         "hot": "manual step",
         "caption": "Example map with sample steps."
       },
-      "term": "A standard audit takes 1–⁠2 weeks, depending on complexity.",
+      "term": "A standard audit takes 1–2 weeks, depending on complexity.",
       "more": "About the analytics and audit service",
       "next": "Start with the one process that hurts most."
     },
@@ -393,19 +392,19 @@
           "dir": "MVP · custom software",
           "name": "Landing Page",
           "desc": "One-page website with custom design and responsive layout",
-          "term": "2–⁠3 weeks"
+          "term": "2–3 weeks"
         },
         "corporate": {
           "dir": "MVP · custom software",
           "name": "Corporate Website",
           "desc": "Multi-page site with catalog, blog, and CRM integration",
-          "term": "4–⁠6 weeks"
+          "term": "4–6 weeks"
         },
         "ecommerce": {
           "dir": "MVP · custom software",
           "name": "E-commerce Store",
           "desc": "Online store with cart, payments, inventory, and user accounts",
-          "term": "6–⁠10 weeks"
+          "term": "6–10 weeks"
         },
         "mobile": {
           "dir": "MVP · custom software",
@@ -424,7 +423,7 @@
       },
       "time": {
         "q": "How long before we see a result?",
-        "a": "A pilot takes 2–⁠4 weeks; an audit, if you start with one, takes 1–⁠2 weeks. You see a working build on staging at every step."
+        "a": "An MVP pilot takes 2–4 weeks; an audit, if you start with one, takes 1–2 weeks. You see a working build on staging at every step."
       },
       "specific": {
         "q": "Our processes are specific. Will this fit?",

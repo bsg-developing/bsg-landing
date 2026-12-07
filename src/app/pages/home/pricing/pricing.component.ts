@@ -1,6 +1,7 @@
 import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {TranslocoPipe} from '@jsverse/transloco';
+import {NowrapRangesPipe} from '../../../core/pipes/nowrap-ranges.pipe';
 import {LangRouteService} from '../../../core/services/lang-route.service';
 import {CONTACT_FRAGMENT} from '../../../core/constants/menu-items';
 import {PRICES} from '../home.data';
@@ -8,7 +9,7 @@ import {PRICES} from '../home.data';
 /** Starting prices ("from"), each tied to its direction and linked to the service page, then the call to ask for a quote. */
 @Component({
   selector: 'app-home-pricing',
-  imports: [RouterLink, TranslocoPipe],
+  imports: [RouterLink, TranslocoPipe, NowrapRangesPipe],
   template: `
     <section class="vb-sec" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
@@ -26,7 +27,7 @@ import {PRICES} from '../home.data';
               <p class="price">
                 <span class="from">{{ 'home.pricing.from' | transloco }}</span> €{{ p.price }}
                 @if (p.term) {
-                  <span class="term">· {{ 'home.pricing.items.' + p.key + '.term' | transloco }}</span>
+                  <span class="term">· <span [innerHTML]="'home.pricing.items.' + p.key + '.term' | transloco | nowrapRanges"></span></span>
                 }
               </p>
               <a class="ulink" [routerLink]="lr.home() + '/services/' + p.slug">

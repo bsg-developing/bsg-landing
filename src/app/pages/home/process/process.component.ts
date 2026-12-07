@@ -2,6 +2,7 @@ import {afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, Element
 import {DOCUMENT} from '@angular/common';
 import {RouterLink} from '@angular/router';
 import {TranslocoPipe} from '@jsverse/transloco';
+import {NowrapRangesPipe} from '../../../core/pipes/nowrap-ranges.pipe';
 import {LangRouteService} from '../../../core/services/lang-route.service';
 import {CONTACT_FRAGMENT} from '../../../core/constants/menu-items';
 import {clamp01, motionAllowed, onScrollFrame} from '../../../core/utils/motion';
@@ -10,7 +11,7 @@ import {BUILD_GATES, PROCESS_STEPS} from '../home.data';
 /** Four steps on a timeline whose line fills as you scroll, "How we build" and the next step. */
 @Component({
   selector: 'app-home-process',
-  imports: [RouterLink, TranslocoPipe],
+  imports: [RouterLink, TranslocoPipe, NowrapRangesPipe],
   templateUrl: './process.component.html',
   styleUrl: './process.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

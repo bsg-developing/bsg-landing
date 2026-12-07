@@ -87,6 +87,9 @@ button, input, textarea, select { font: inherit; }
 
 [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 
+/* number ranges with their unit ("2–4 weeks") stay on one line; set by the nowrapRanges pipe */
+.nw { white-space: nowrap; }
+
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;

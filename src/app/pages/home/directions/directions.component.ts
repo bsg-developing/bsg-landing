@@ -1,6 +1,7 @@
 import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {TranslocoPipe} from '@jsverse/transloco';
+import {NowrapRangesPipe} from '../../../core/pipes/nowrap-ranges.pipe';
 import {LangRouteService} from '../../../core/services/lang-route.service';
 import {CONTACT_FRAGMENT} from '../../../core/constants/menu-items';
 import {DEMO_DIRECTIONS, DIRECTION_POINTS} from '../home.data';
@@ -16,7 +17,7 @@ import {AgentDemoComponent} from '../demos/agent-demo/agent-demo.component';
  */
 @Component({
   selector: 'app-home-directions',
-  imports: [RouterLink, TranslocoPipe, AskDemoComponent, DocDemoComponent, CatalogDemoComponent, AgentDemoComponent],
+  imports: [RouterLink, TranslocoPipe, NowrapRangesPipe, AskDemoComponent, DocDemoComponent, CatalogDemoComponent, AgentDemoComponent],
   templateUrl: './directions.component.html',
   styleUrl: './directions.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

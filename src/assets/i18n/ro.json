@@ -90,7 +90,7 @@
         },
         "mvp": {
           "t": "MVP și software la comandă",
-          "d": "Idee → pilot în 2–⁠4 săptămâni"
+          "d": "Idee → pilot în 2–4 săptămâni"
         }
       }
     },
@@ -129,7 +129,7 @@
         "title": "Comenzile așteaptă un singur om",
         "pain": "Comenzile vin pe e-mail și în chat, iar un singur om le copiază pe fiecare în trei sisteme. Când el e în concediu, comenzile așteaptă.",
         "do": "Agentul verifică stocul, creează o comandă în ciornă și pregătește răspunsul; ce contează aprobă un om.",
-        "get": "Echipa se ocupă de excepții, nu de copy-paste. După automatizare, afacerile economisesc de obicei 20–⁠40% din costurile operaționale.",
+        "get": "Echipa se ocupă de excepții, nu de copy-paste. După automatizare, afacerile economisesc de obicei 20–40% din costurile operaționale.",
         "p1": "Procesarea comenzilor și fluxul de documente",
         "p2": "Reconcilierea datelor între sisteme separate",
         "p3": "Răspunsuri către clienți pregătite pentru aprobare",
@@ -150,7 +150,7 @@
       },
       "mvp": {
         "kicker": "MVP și software la comandă",
-        "title": "Încercați ideea în 2–⁠4 săptămâni",
+        "title": "Încercați ideea în 2–4 săptămâni",
         "p1": "Pilot la preț fix, cu volumul de lucru stabilit dinainte",
         "p2": "Web, mobil, sisteme interne, integrări",
         "p3": "O versiune funcțională pe mediul de test la fiecare pas",
@@ -208,17 +208,16 @@
       "s1": {
         "title": "Analiză",
         "text": "Analiza de business de mai sus: harta procesului, blocajele și alegerea a ceea ce automatizăm primul.",
-        "when": "săptămâna 1"
+        "when": "1–2 săptămâni"
       },
       "s2": {
         "title": "Proiectare",
-        "text": "Împreună cu echipa dvs. stabilim ce intră în pilot, arhitectura și cifra care va arăta că pilotul a reușit.",
-        "when": "săptămânile 1–⁠2"
+        "text": "Împreună cu echipa dvs. stabilim ce intră în pilot, arhitectura și cifra care va arăta că pilotul a reușit."
       },
       "s3": {
         "title": "Construim pilotul",
         "text": "Sarcinile mari sunt împărțite în livrări mici. La fiecare pas vedeți o versiune funcțională pe mediul de test.",
-        "when": "săptămânile 2–⁠4"
+        "when": "2–4 săptămâni"
       },
       "s4": {
         "title": "Lansare și extindere",
@@ -238,15 +237,15 @@
           "b": "scenarii testate"
         },
         "r3": {
-          "a": "review tech lead",
-          "b": "diff, securitate"
+          "a": "revizuire lider tehnic",
+          "b": "modificări, securitate"
         },
         "r4": {
           "a": "mediul de test",
           "b": "puteți încerca"
         },
         "r5": {
-          "a": "release",
+          "a": "lansare",
           "b": "cu aprobarea dvs."
         }
       },
@@ -360,7 +359,7 @@
         "hot": "pas manual",
         "caption": "Hartă de exemplu, pași ilustrativi."
       },
-      "term": "Un audit standard durează 1–⁠2 săptămâni, în funcție de complexitate.",
+      "term": "Un audit standard durează 1–2 săptămâni, în funcție de complexitate.",
       "more": "Despre serviciul de analiză și audit",
       "next": "Începeți cu procesul care vă doare cel mai tare."
     },
@@ -393,19 +392,19 @@
           "dir": "MVP · software la comandă",
           "name": "Landing Page",
           "desc": "Site de o pagină cu design la comandă și layout responsiv",
-          "term": "2–⁠3 săptămâni"
+          "term": "2–3 săptămâni"
         },
         "corporate": {
           "dir": "MVP · software la comandă",
           "name": "Site corporativ",
           "desc": "Site multi-pagină cu catalog, blog și integrare CRM",
-          "term": "4–⁠6 săptămâni"
+          "term": "4–6 săptămâni"
         },
         "ecommerce": {
           "dir": "MVP · software la comandă",
           "name": "Magazin online",
           "desc": "Magazin cu coș, plăți, gestiunea stocurilor și cont de client",
-          "term": "6–⁠10 săptămâni"
+          "term": "6–10 săptămâni"
         },
         "mobile": {
           "dir": "MVP · software la comandă",
@@ -424,7 +423,7 @@
       },
       "time": {
         "q": "Când vedem un rezultat?",
-        "a": "Un pilot durează 2–⁠4 săptămâni, iar auditul, dacă începem cu el, 1–⁠2 săptămâni. La fiecare pas vedeți o versiune funcțională pe mediul de test."
+        "a": "Un pilot MVP durează 2–4 săptămâni, iar auditul, dacă începem cu el, 1–2 săptămâni. La fiecare pas vedeți o versiune funcțională pe mediul de test."
       },
       "specific": {
         "q": "Procesele noastre sunt specifice. Se potrivește?",

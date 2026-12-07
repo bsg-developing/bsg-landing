@@ -40,7 +40,13 @@ export const MVP_STEPS = ['s1', 's2', 's3'];
 /** Typical objections, answered on the page: home.objections.<key>.q / .a */
 export const OBJECTIONS = ['price', 'time', 'specific', 'tried', 'accounting'];
 
-export const PROCESS_STEPS = ['s1', 's2', 's3', 's4'];
+/** Timeline steps: home.process.<key>.title / .text, and .when only where the step has a stated duration. */
+export const PROCESS_STEPS: {key: string; when: boolean}[] = [
+  {key: 's1', when: true},
+  {key: 's2', when: false},
+  {key: 's3', when: true},
+  {key: 's4', when: true},
+];
 export const BUILD_GATES = ['r1', 'r2', 'r3', 'r4', 'r5'];
 
 /** Technologies grouped by purpose; the group key is the i18n key under home.stack.groups. */
