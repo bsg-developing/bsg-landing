@@ -1,132 +1,29 @@
 {
-  "aiNav": "AI Integration",
-  "careers": "Careers",
-  "aboutUs": "About Us",
-  "contactUs": "Contact Us",
-  "more": "Show more",
-  "contact": "Contacts",
-  "technologies": "Technologies",
-  "success": "Success stories",
-  "unique": " We Build",
-  "for": "For Your",
-  "business": "Business",
-  "ideas": "Solutions",
+  "contact": {
+    "kicker": "Contact",
+    "title": "What's still done by hand at your company?",
+    "intro": "Write a few lines as they come, no brief and no polish needed. We reply within 24 hours with questions or a time for a call, and tell you where AI can take over the manual work and where it's not worth starting.",
+    "hours": "Chisinau · Mon–Fri"
+  },
   "contactForm": {
-    "title": "We are here for you",
-    "firstname": "Name",
-    "placeholderName": "Enter your name",
-    "lastName": "Last name",
-    "placeholderLastName": "Enter your last name",
-    "email": "Email",
-    "placeholderEmail": "Enter your email address",
-    "phone": "Phone",
-    "placeholderPhone": "Enter your phone",
-    "company": "Company",
-    "placeholderCompany": "Enter your company Name",
-    "message": "Message",
-    "placeholderMessage": "The more describe you are in message, the better we can help you.",
-    "sendButton": "Send Message",
-    "response": "Response Time",
-    "contact-us": "Contact Us",
-    "period": "We typically respond within<br/>24 hour"
-  },
-  "activity": "Tools for Digital Growth",
-  "close-btn": "Close",
-  "company-block": "Companies That Trust Us",
-  "about-us":{
-    "title": "helps businesses move into the future through technology.",
-    "subtitle": "<strong>We are a group of experienced developers and business analysts</strong> who came together to create unique solutions for businesses.<br>\nOur goal is to make your business as digital and automated as possible.<br>\n\nWe’ve worked across many industries and understand not only the technologies needed to solve problems, but also the real challenges you face every day.<br>\n\nIn today’s world, one technology is no longer enough to solve all the challenges a successful business faces. Most IT companies think that if they have a hammer, everything looks like a nail. <strong>We believe that’s an outdated mindset.</strong><br>\n\nOur mission is to build infrastructure around your business, where<strong> every tool is carefully chosen to solve a specific problem</strong>. While others think you must adapt your business to existing solutions, we believe that <strong>solutions must adapt to your business.</strong><br>\n\nWe believe every business is unique — even if you feel like you have many competitors. In today’s world of endless options, only a unique and memorable website design will help you stand out. And a system tailored to your vision will help you cut costs and become a market leader.<br>\n\nWe don’t sell off-the-shelf solutions.<strong> We build exactly what you need.</strong>"
-  },
-  "errors": {
-    "required": "This field is required",
-    "invalidEmail": "Invalid email address",
-    "invalidPhone": "Invalid phone number",
-    "invalidMessage": "Message is required"
-  },
-  "projectTimeLine": {
-    "analytics": "Analytics",
-    "analytic-text": "The first stage is analyzing your business. We believe that an effective solution starts with a complete understanding of bottlenecks and problems — just like a doctor knows that no treatment can be prescribed without proper diagnostics.",
-    "Architecture": "Architecture",
-    "Architecture-text": "The second stage is designing the future system in collaboration with your business stakeholders. We build the architecture of the solution just like an architect plans the structure of a new home.",
-    "design": "Design",
-    "design-text": "The third stage is designing your app or website. With your input and our expertise, we create a responsive and intuitive design that provides the best user experience — because users should instinctively know what to do.",
-    "developing": "Development",
-    "developing-text": "The final stage is development. Our approach involves breaking large tasks into small deliverables and keeping you engaged at every step. This ensures the product we build is tailored to your business needs."
-  },
-  "Approach": "Our Approach",
-  "stages":"Development Stages",
-  "socials": "Socials",
-  "contacts": "Contacts",
-  "trust": "Trusted by us",
-  "ai": {
-    "headline": "Are you running your business — <strong>or is your business running you?</strong>",
-    "subtitle": "Every day you lose time, money, and control to routine that should have been automated a long time ago. Whether it's retail, manufacturing, or document workflow — the problems are the same.",
-    "points": {
-      "cards": {
-        "pain": "Employees are drowning in manual data entry",
-        "problem": "Filling out cards, documents, reports, translations into a second language — hours of repetitive work every day. Manual entry errors cost money: wrong prices, lost orders, confusion in records.",
-        "solution": "AI processes documents, photos, and data — and <strong>fills in cards, descriptions, and specs on its own</strong>. In multiple languages, in seconds. All that's left is to review."
-      },
-      "analytics": {
-        "pain": "\"How's the business doing?\" — and nobody knows for sure",
-        "problem": "To get an answer, you need to open 1C, export to Excel, build formulas, wait for the accountant. By the time the numbers are ready, the decision has already been made by guessing.",
-        "solution": "Ask the system in plain text: <strong>\"What's the margin for November?\"</strong>, \"Which facility costs the most?\", \"Compare performance of two departments.\" The answer comes in 5 seconds, with real numbers from your database."
-      },
-      "sync": {
-        "pain": "Your systems live separately from each other",
-        "problem": "The warehouse doesn't know about the website. Accounting doesn't see production. CRM isn't connected to 1C. Data is entered twice, gets out of sync, and becomes outdated. Manual synchronization always means delays.",
-        "solution": "We connect all your systems in real time. Warehouse, website, accounting, CRM — data syncs automatically. <strong>Changed in one place — updated everywhere.</strong>"
-      },
-      "decisions": {
-        "pain": "Decisions based on gut feeling, not data",
-        "problem": "Which employee is more efficient? Which direction is more profitable? Where's the bottleneck in production? Should you switch suppliers? Without analytics, it's just guessing.",
-        "solution": "Dashboards with P&L, KPIs, cost analysis, workload, and trends — <strong>across any metrics that matter to you</strong>. You finally see your business in numbers, not gut feelings."
-      },
-      "onec": {
-        "pain": "\"We have 1C, we don't need anything else\"",
-        "problem": "1C stores data. But it doesn't build dashboards, doesn't answer questions, doesn't connect departments, and doesn't provide AI analytics. 1C is accounting — not a growth tool.",
-        "solution": "We don't replace 1C — <strong>we plug into it</strong>. Data automatically flows into analytics, dashboards, and external systems. Your usual accounting stays right where it is, with AI and automation on top."
-      }
-    },
-    "cta": {
-      "text": "Legacy systems get more expensive every year — <strong>maintenance, patches, manual work keep eating your budget</strong>. The sooner you start, the cheaper the transition.",
-      "subtext": "The market doesn't wait. Companies that automate now are already moving faster and spending less.",
-      "button": "Discuss your project"
-    }
-  },
-  "pricesNav": "Prices",
-  "pricing": {
-    "title": "How much does it cost",
-    "subtitle": "With AI tools and optimized workflows, we make custom development more affordable than most studios.",
-    "market": "Market",
-    "ours": "Solterprise",
-    "cheaper": "cheaper",
-    "note": "* Prices are approximate and depend on project complexity. We'll calculate the exact cost after discussing your requirements.",
-    "items": {
-      "landing": {
-        "name": "Landing Page",
-        "desc": "One-page website with custom design and responsive layout"
-      },
-      "corporate": {
-        "name": "Corporate Website",
-        "desc": "Multi-page site with catalog, blog, and CRM integration"
-      },
-      "ecommerce": {
-        "name": "E-commerce Store",
-        "desc": "Online store with cart, payments, inventory, and user accounts"
-      },
-      "onec": {
-        "name": "1C Integration",
-        "desc": "Implementation, data exchange setup, CRM and website sync"
-      },
-      "ai": {
-        "name": "AI Solution",
-        "desc": "GPT integration, computer vision, AI analytics for business"
-      },
-      "mobile": {
-        "name": "Mobile App",
-        "desc": "Cross-platform application for Android and iOS"
-      }
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "email": "Work e-mail",
+    "emailPlaceholder": "you@company.com",
+    "message": "What do you want to build or automate?",
+    "messagePlaceholder": "E.g. we enter supplier invoices into 1C by hand and want the accountant to only review them",
+    "send": "Send message",
+    "sending": "Sending…",
+    "noPhone": "We don't ask for a phone number: we reply by email. You can start with a fixed-price pilot.",
+    "sentTitle": "Got it, thank you!",
+    "sentText": "We'll read it and reply within 24 hours with questions or a time for a call.",
+    "sendAnother": "Send another message",
+    "errors": {
+      "nameRequired": "What should we call you?",
+      "emailRequired": "Where should we reply? We need an e-mail.",
+      "emailInvalid": "This e-mail doesn't look right. Example: name@company.com.",
+      "messageRequired": "Tell us about the task, even in a few words.",
+      "server": "The message didn't go through, and that's on us. Please try again, or reach us on WhatsApp, Telegram or by phone: +373 79 294 106."
     }
   },
   "notFound": {
@@ -137,5 +34,413 @@
     "something": "Something",
     "isBroken": "is broken",
     "goHome": "Go to homepage"
+  },
+  "nav": {
+    "services": "Services",
+    "process": "Process",
+    "contact": "Contact",
+    "cta": "Show us your process",
+    "ctaShort": "Let's talk",
+    "menu": "Menu",
+    "theme": "Theme",
+    "language": "Language",
+    "main": "Main",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme",
+    "pricing": "Pricing"
+  },
+  "footer": {
+    "nav": "Footer",
+    "services": "Services",
+    "contacts": "Contacts",
+    "socials": "Social",
+    "location": "Chisinau, Moldova"
+  },
+  "home": {
+    "hero": {
+      "kicker": "AI development studio / remote delivery from the EU time zone",
+      "titleA": "AI development for business.",
+      "titleB": "Build a system that runs without you",
+      "sub": "Invoices are retyped by hand. Last month's margin arrives a day late, in someone else's spreadsheet. Orders sit until the one person who can enter them is back from holiday. Sound familiar? We fix that in accounting, documents, catalogs and back office.",
+      "cta": "Show us your process",
+      "ctaSecondary": "See how it looks",
+      "dirsLabel": "What we automate",
+      "clients": "Our clients",
+      "note": "We reply by email within 24 hours. We don't ask for your phone.",
+      "dirs": {
+        "docs": {
+          "t": "Documents and accounting",
+          "d": "Invoice → draft receipt in your ERP"
+        },
+        "data": {
+          "t": "Data and reports",
+          "d": "Question → answer with a chart"
+        },
+        "catalog": {
+          "t": "Catalog content",
+          "d": "Raw data → finished product card"
+        },
+        "agents": {
+          "t": "Back-office agents",
+          "d": "Order email → checked draft order"
+        },
+        "analysis": {
+          "t": "Business process analysis",
+          "d": "Process → map of bottlenecks"
+        },
+        "mvp": {
+          "t": "MVP and custom software",
+          "d": "Idea → pilot in 2–4 weeks"
+        }
+      }
+    },
+    "demo": {
+      "label": "Example: a question to business data answered in plain language",
+      "title": "Ask your data",
+      "connected": "connected: 1C · sales DB",
+      "question": "What was the margin for November?",
+      "answerA": "Gross margin for November was",
+      "answerValue": "31.4%",
+      "answerB": ", up 2.1 points from October.",
+      "chartLabel": "Gross margin by month, percent",
+      "months": {
+        "m1": "Jun",
+        "m2": "Jul",
+        "m3": "Aug",
+        "m4": "Sep",
+        "m5": "Oct",
+        "m6": "Nov"
+      },
+      "source": "source: sales ledger",
+      "period": "6 months",
+      "speed": "answered in seconds",
+      "caption": "Illustrative screen with sample data."
+    },
+    "services": {
+      "learnMore": "Learn more",
+      "also": "We also do:",
+      "alsoLinks": {
+        "oneC": "1C automation",
+        "integrations": "system integrations",
+        "devops": "DevOps and infrastructure"
+      },
+      "agents": {
+        "kicker": "Back-office agents",
+        "title": "An order lands in chat. The rest is by hand.",
+        "pain": "A manager reads the message, checks stock, creates the order and writes the reply, copying the same details into three systems. While they're at their desk, it works. When they're on holiday, orders sit.",
+        "do": "An agent does the same routine: reads the order, checks stock, creates a draft and prepares the reply to the customer. A person decides whether to send it or fix it.",
+        "get": "Your team keeps the cases that need thinking: an item is short, a customer asks for something unusual. After automation, businesses typically save 20–40% on operational costs.",
+        "p1": "Takes orders and their paperwork as far as a draft",
+        "p2": "Reconciles data between systems that don't know about each other",
+        "p3": "Drafts the reply to the customer, but never sends it without you",
+        "next": "Describe the route of one order: where it comes from, who copies it and where to. We'll show the step where an agent fits.",
+        "cta": "Describe an order"
+      },
+      "catalog": {
+        "kicker": "Catalog content",
+        "title": "It's in the warehouse. Not on the site.",
+        "pain": "Because someone has to write the card, find the photos and translate it all, and nobody has the time. The boxes sit on the shelf where no customer can see them. Every day like that, the product simply can't be bought.",
+        "do": "A pipeline takes your product data, writes the description and specs, finds photos, translates, and runs a separate quality check on its own work. Your person has the last word.",
+        "get": "Cards in every language you sell in, all at once. Your colleague reads through and clicks publish. The example here comes from the Secret Room catalog.",
+        "p1": "Finds photos and attaches them to the right product",
+        "p2": "Writes descriptions and specs from your data, not from thin air",
+        "p3": "Translates into every language you sell in",
+        "next": "Send a link to any product card you have and a line about who fills it in. We'll tell you which steps the pipeline can take over.",
+        "cta": "Send a product card"
+      },
+      "mvp": {
+        "kicker": "MVP and custom software",
+        "title": "Get your hands on the idea in 2–4 weeks",
+        "p1": "Fixed-price pilot: scope agreed before we start",
+        "p2": "Web, mobile, internal systems, integrations",
+        "p3": "A build on staging at every step, open for you to try",
+        "pain": "The usual story: months of specs and code, then the first demo, and it turns out you needed something else. We show you earlier.",
+        "do": "AI agents write the code, which is why it's fast. Senior engineers review it before every release, and they are the ones who answer for it.",
+        "get": "You get a working thing you can log into and tell whether it's right or not, while it's still cheap to change.",
+        "next": "Describe the idea the way you'd tell a friend. The first step is a pilot at a price you know up front.",
+        "cta": "Share your idea",
+        "steps": {
+          "label": "How the work goes",
+          "s1": {
+            "t": "Analysis",
+            "d": "We go through the process and agree what's in the pilot."
+          },
+          "s2": {
+            "t": "Pilot",
+            "d": "Delivered in parts. You can open and try each one."
+          },
+          "s3": {
+            "t": "Release",
+            "d": "Goes live when you say yes. Then we keep building."
+          }
+        }
+      },
+      "docs": {
+        "kicker": "Documents and accounting",
+        "title": "Monday morning. A stack of invoices.",
+        "pain": "Someone keys them into the accounting system line by line. One slipped digit and stock no longer matches the money, and finding it costs an evening. If the person who does the keying is off sick, the stack just grows.",
+        "do": "AI reads the invoice, whether it's a PDF, a scan or a phone photo, and builds a draft receipt in your ERP or 1C. Your accountant opens it, checks it and posts it.",
+        "get": "People stop typing numbers and start checking them. You keep your accounting system: we connect to the one you already run.",
+        "p1": "Drafts waiting for review instead of a stack of paper",
+        "p2": "Suppliers and items matched against your own records",
+        "p3": "When it isn't sure, it doesn't guess: it flags the line for a person",
+        "next": "Tell us which documents come in and which system they go into. We'll say where a pilot should start, and what it's too early for.",
+        "cta": "Describe your documents"
+      },
+      "data": {
+        "kicker": "Data and reports",
+        "title": "“What was November's margin?” “Tomorrow.”",
+        "pain": "To answer, someone exports the data, builds a spreadsheet and emails the file the next day. By then you have the next question. The decision waits until one person finds a free hour.",
+        "do": "You type the question in plain words, inside the system you already work in. AI pulls the numbers from accounting and sales and draws the chart.",
+        "get": "An answer from your own data in 5 seconds. Nobody to wait for, nobody to ask.",
+        "p1": "Ask it like a colleague, get a figure from your books and a chart",
+        "p2": "P&L, KPI, cost and workload dashboards nobody has to assemble",
+        "p3": "Warehouse, website, accounting and CRM in sync in real time",
+        "next": "Send us the three questions you ask your accountant or analyst most often. We'll show how the system would answer them.",
+        "cta": "Send your questions"
+      }
+    },
+    "process": {
+      "kicker": "Process",
+      "title": "How we get to a working pilot",
+      "s1": {
+        "title": "Analyze",
+        "text": "The review described above: a process map, the bottlenecks, and a decision on what to automate first.",
+        "when": "1–2 weeks"
+      },
+      "s2": {
+        "title": "Design",
+        "text": "We sit down with your team and write down three things: what's in the pilot, how it's built, and the number that will tell us it worked."
+      },
+      "s3": {
+        "title": "Build the pilot",
+        "text": "We cut the work into small pieces and hand them over one by one. You can open each on staging and try it.",
+        "when": "2–4 weeks"
+      },
+      "s4": {
+        "title": "Run and extend",
+        "text": "We release, compare the result with that number, and decide together which process comes next.",
+        "when": "ongoing"
+      },
+      "build": {
+        "kicker": "How we build",
+        "title": "Agents write the code. Engineers answer for it.",
+        "text": "You're right to worry that a change could break your accounting. It happens. So every change, even a one-liner, takes the same route before it reaches you.",
+        "r1": {
+          "a": "agent writes",
+          "b": "code + tests"
+        },
+        "r2": {
+          "a": "QA review",
+          "b": "scenarios checked"
+        },
+        "r3": {
+          "a": "tech lead review",
+          "b": "diff, security"
+        },
+        "r4": {
+          "a": "staging run",
+          "b": "you can try it"
+        },
+        "r5": {
+          "a": "release",
+          "b": "with your approval"
+        }
+      },
+      "next": "Until you say yes, nothing goes live.",
+      "nextCta": "Show us your process"
+    },
+    "stack": {
+      "title": "What we build with and connect to",
+      "kicker": "Stack",
+      "groups": {
+        "backend": "Backend and integrations",
+        "web": "Web and mobile",
+        "infra": "Infrastructure",
+        "ai": "AI models",
+        "erp": "Accounting systems"
+      }
+    },
+    "docDemo": {
+      "label": "Example: a supplier invoice turned into a draft goods receipt",
+      "file": "invoice_4471.pdf",
+      "target": "→ goods receipt · draft",
+      "srcHead": "INVOICE No. 4471 · 02.12.2026",
+      "l1": "Ceramic tile 60×60, gray · 48 m² × 14.20",
+      "l2": "Tile adhesive C2, 25 kg · 30 pcs × 6.90",
+      "l3": "Grout 2 kg, anthracite · 12 pcs × 4.10",
+      "r1": {
+        "dt": "Supplier",
+        "dd": "Matched to the vendor card",
+        "tag": "✓ matched"
+      },
+      "r2": {
+        "dt": "Lines",
+        "dd": "2 of 3 linked to existing items",
+        "tag": "✓ filled"
+      },
+      "r3": {
+        "dt": "Line 3",
+        "dd": "Grout 2 kg: new color, no item card yet",
+        "tag": "needs review"
+      },
+      "r4": {
+        "dt": "VAT 20%",
+        "dd": "187.56, matches the document",
+        "tag": "✓ checked"
+      },
+      "total": "Total 1,125.36 EUR",
+      "status": "Ready for review"
+    },
+    "catDemo": {
+      "label": "Example: a raw product card from the Secret Room catalog becomes a finished card",
+      "head": "item 27017454 · raw data",
+      "target": "→ card · RU · RO",
+      "article": "Article",
+      "type": "Type",
+      "typeVal": "Scrub",
+      "scent": "Scent",
+      "check": "✓ specs match the source data",
+      "status": "Ready for review",
+      "caption": "Product card from our project for Secret Room; the product photo is replaced with a drawing."
+    },
+    "agentDemo": {
+      "label": "Example: an AI agent handles an order that came in by email",
+      "head": "inbox · orders",
+      "target": "→ agent · draft order",
+      "from": "From: retail customer",
+      "subject": "Order for Friday",
+      "body": "Hi! Please send 40 boxes of A4 paper and 10 toner cartridges by Friday.",
+      "s1": {
+        "t": "Read the email: 2 items, delivery by Friday",
+        "tag": "✓"
+      },
+      "s2": {
+        "t": "Checked stock: paper available, toner 6 of 10",
+        "tag": "short by 4"
+      },
+      "s3": {
+        "t": "Created order SO-1182 as a draft",
+        "tag": "✓"
+      },
+      "s4": {
+        "t": "Drafted a reply: paper on Friday, 4 toners next week",
+        "tag": "✓"
+      },
+      "status": "Waiting for your approval"
+    },
+    "analysis": {
+      "kicker": "Business analysis",
+      "title": "Order first. Automation second",
+      "lead": "Ask three people here how an order gets processed and you'll hear three answers. The process lives in people's heads, orders get lost between departments, and nobody can say where the hours go. Automate that as it is and you get the same mess, only faster. So first we work out how the job really gets done, and say where AI will help and where it won't.",
+      "doTitle": "How the review goes",
+      "d1": "We ask your people how the work runs today, not what the manual says",
+      "d2": "We draw the map: who hands what to whom, people and systems",
+      "d3": "We mark where work stalls and where it's done by hand",
+      "d4": "We note what AI can take on: documents, data, content, agents",
+      "d5": "For each point we say how much work it is and what goes first",
+      "getTitle": "What you keep",
+      "g1": "A map of your processes as they really run",
+      "g2": "A list of what to automate, in order of priority",
+      "g3": "A pilot plan for the first item on the list",
+      "cta": "Show us your process",
+      "map": {
+        "label": "Example process map: from order to invoice",
+        "n1": "Order arrives by email",
+        "n2": "Retyped into the ERP by hand",
+        "n3": "Stock checked by phone",
+        "n4": "Supplier invoice keyed in",
+        "n5": "Monthly sales report built in a spreadsheet",
+        "t2": "AI agent",
+        "t4": "document recognition",
+        "t5": "ask your data",
+        "hot": "manual step",
+        "caption": "Example map with sample steps."
+      },
+      "term": "This usually takes 1–2 weeks, depending on complexity.",
+      "more": "About the analytics and audit service",
+      "next": "You don't have to bring everything. Pick the one process you're most tired of."
+    },
+    "stats": {
+      "label": "Solterprise in numbers",
+      "years": "Years in IT",
+      "projects": "Projects delivered",
+      "industries": "Industries",
+      "clients": "Clients"
+    },
+    "pricing": {
+      "kicker": "Pricing",
+      "title": "How much does it cost?",
+      "lead": "These are the prices typical projects start at, so you know the range. We'll give you an exact figure once we know the task. If you'd rather not commit the full amount, start with a fixed-price pilot.",
+      "from": "from",
+      "more": "Service details",
+      "note": "* Prices are approximate and depend on project complexity.",
+      "items": {
+        "ai": {
+          "dir": "AI agents · documents · data · catalog content",
+          "name": "AI Solution",
+          "desc": "GPT integration, computer vision, AI analytics for business"
+        },
+        "onec": {
+          "dir": "ERP · 1C · accounting",
+          "name": "1C Integration",
+          "desc": "Implementation, data exchange setup, CRM and website sync"
+        },
+        "landing": {
+          "dir": "MVP · custom software",
+          "name": "Landing Page",
+          "desc": "One-page website: design made for you, responsive layout",
+          "term": "2–3 weeks"
+        },
+        "corporate": {
+          "dir": "MVP · custom software",
+          "name": "Corporate Website",
+          "desc": "Multi-page site with catalog, blog, and CRM integration",
+          "term": "4–6 weeks"
+        },
+        "ecommerce": {
+          "dir": "MVP · custom software",
+          "name": "E-commerce Store",
+          "desc": "Online store with cart, payments, inventory, and user accounts",
+          "term": "6–10 weeks"
+        },
+        "mobile": {
+          "dir": "MVP · custom software",
+          "name": "Mobile App",
+          "desc": "Cross-platform application for Android and iOS"
+        }
+      },
+      "cta": "Price my project"
+    },
+    "objections": {
+      "kicker": "Before you start",
+      "title": "What people ask before they start",
+      "price": {
+        "q": "Isn't this expensive?",
+        "a": "Depends what you compare it with, which is why we don't ask you to pay for everything at once. You start with a pilot at a fixed price agreed before we begin. The range is above; the exact figure comes once we understand the task."
+      },
+      "time": {
+        "q": "When will I see something?",
+        "a": "A pilot takes 2–4 weeks. If we start with an audit, add 1–2 more. You don't have to wait for the end: there's a working build on staging at every step, so log in and look."
+      },
+      "specific": {
+        "q": "We do everything our own way. Can you cope?",
+        "a": "So does everyone, and that's fine. It's why the first thing we do is work out how things really run at your company, and build the pilot around that. If AI won't help somewhere, we'll say so before you pay."
+      },
+      "tried": {
+        "q": "We tried automation before. It went nowhere.",
+        "a": "We don't know what went wrong that time, so tell us. Our rule: before the pilot we pick one number with you that will show whether it worked. After release we compare, and you judge for yourself."
+      },
+      "accounting": {
+        "q": "Will you break our accounting?",
+        "a": "It shouldn't, and here's why. We don't replace or rewrite your 1C or ERP; we connect to it. Every change goes through QA, a tech lead review and a staging run, and goes live only after you say yes."
+      },
+      "next": "Don't see your question? Ask it, we reply within 24 hours.",
+      "cta": "Ask your question"
+    },
+    "demos": {
+      "pause": "Pause the example",
+      "play": "Play the example"
+    }
   }
 }

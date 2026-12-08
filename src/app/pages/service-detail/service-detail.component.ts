@@ -6,7 +6,6 @@ import {toSignal} from '@angular/core/rxjs-interop';
 import {SeoService} from '../../core/services/seo.service';
 import {isPlatformServer, DOCUMENT} from '@angular/common';
 import {ContactFormComponent} from '../../layouts/contact-form/contact-form.component';
-import {MenuComponent} from '../../layouts/menu/menu.component';
 
 const RELATED_SERVICES: Record<string, string[]> = {
   'analytics-and-audit': ['seo-optimization', 'website-development', 'ai-solutions'],
@@ -32,7 +31,7 @@ const PRICING_MAP: Record<string, { price: string; currency: string }> = {
 @Component({
   standalone: true,
   selector: 'app-service-detail',
-  imports: [RouterLink, ContactFormComponent, MenuComponent],
+  imports: [RouterLink, ContactFormComponent],
   templateUrl: './service-detail.component.html',
   styleUrl: './service-detail.component.scss'
 })

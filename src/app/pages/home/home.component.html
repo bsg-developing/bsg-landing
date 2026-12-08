@@ -1,41 +1,10 @@
-<div class="services-wrapper" id="main">
-  <background-wrapper class="services-bg" [@fadeIn]/>
-  <div class="services">
-    <div class="titleContainer">
-      <div class="title">
-        <h1>
-          <b class="hover">{{ 'unique' | transloco }}</b>
-          {{ 'ideas' | transloco }}
-        </h1>
-      </div>
-      <div class="title">
-        <span class="hero-line">
-          <b class="hover">{{ 'for' | transloco }}</b>
-          {{ 'business' | transloco }}
-        </span>
-      </div>
-    </div>
-    <ide/>
-    <section class="stats">
-      @for (stat of stats; let i = $index; track stat) {
-        <div class="stat">
-          <h2
-            [@countUp]="{ value: stat.end, params: { duration: duration, easing: 'ease-out' } }"
-            (@countUp.start)="onCountStart($any($event), stat.end, i)">
-            {{ values[i] }}+
-          </h2>
-          <span>{{ getLabel(stat) }}</span>
-        </div>
-      }
-    </section>
-    <about-us id="activity"/>
-    <app-ai-block id="ai"/>
-    <activity id="Approach" />
-    <slider id="technologies"/>
-    <app-project-timeline id="features"/>
-    <app-pricing-block id="pricing"/>
-    <trusted-companies id ="trust"/>
-    <app-contact-form id ="contact-us"/>
-  </div>
-</div>
-<app-menu/>
+<app-hero/>
+<app-client-logos/>
+<app-home-directions/>
+<app-home-analysis/>
+<app-home-mvp/>
+<app-home-process/>
+<app-home-stack/>
+<app-home-pricing/>
+<app-home-objections/>
+<app-contact-form/>
