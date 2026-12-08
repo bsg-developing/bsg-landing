@@ -10,6 +10,7 @@ const browserDistFolder = resolve(serverDistFolder, '../browser');
 const indexHtml = join(serverDistFolder, 'index.server.html');
 
 const app = express();
+app.disable('x-powered-by');
 const commonEngine = new CommonEngine();
 
 /**
@@ -25,10 +26,10 @@ const commonEngine = new CommonEngine();
  */
 
 /**
- * Server-side 301 redirect: root → /ru (prevents duplicate content with /ru)
+ * Server-side 301 redirect: root → /en (prevents duplicate content with /en)
  */
 app.get('/', (req, res) => {
-  res.redirect(301, '/ro');
+  res.redirect(301, '/en');
 });
 
 /**
@@ -62,12 +63,18 @@ app.get(
 app.get('**', (req, res, next) => {
   const { protocol, originalUrl, baseUrl, headers } = req;
 
+  // All routes are lowercase. On a case-insensitive filesystem the engine would find the
+  // prerendered page for `/RU` or `/en/services/AI-Solutions` and answer 200, so such paths
+  // skip the prerendered lookup and go through the router (→ 404).
+  const hasUppercase = /[A-Z]/.test(req.path);
+
   commonEngine
     .render({
       bootstrap,
       documentFilePath: indexHtml,
       url: `${protocol}://${headers.host}${originalUrl}`,
-      publicPath: browserDistFolder,
+      publicPath: hasUppercase ? undefined : browserDistFolder,
+      inlineCriticalCss: !hasUppercase,
       providers: [
         { provide: APP_BASE_HREF, useValue: baseUrl },
         { provide: 'REQUEST', useValue: req },
