@@ -1,10 +1,10 @@
-import {Component, inject, OnInit, OnDestroy, PLATFORM_ID, Inject} from '@angular/core';
-import {ActivatedRoute, Router, RouterLink} from '@angular/router';
+import {Component, inject, OnInit, OnDestroy, PLATFORM_ID, Inject, Optional} from '@angular/core';
+import {ActivatedRoute, RouterLink} from '@angular/router';
 import {SERVICES} from '../../core/constants/services';
 import {TranslocoService} from '@jsverse/transloco';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {SeoService} from '../../core/services/seo.service';
-import {isPlatformBrowser, DOCUMENT} from '@angular/common';
+import {isPlatformServer, DOCUMENT} from '@angular/common';
 import {ContactFormComponent} from '../../layouts/contact-form/contact-form.component';
 
 const RELATED_SERVICES: Record<string, string[]> = {
@@ -37,7 +37,6 @@ const PRICING_MAP: Record<string, { price: string; currency: string }> = {
 })
 export class ServiceDetailComponent implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
-  private router = inject(Router);
   private transloco = inject(TranslocoService);
   private seoService = inject(SeoService);
   private document = inject(DOCUMENT);
@@ -49,7 +48,10 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
   service: any = null;
   private jsonLdElement: HTMLScriptElement | null = null;
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
+    @Optional() @Inject('RESPONSE') private response: any
+  ) {}
 
   ngOnInit(): void {
     const slug = this.route.snapshot.paramMap.get('slug');
@@ -62,7 +64,12 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
     this.service = SERVICES.find(s => s.slug === slug);
 
     if (!this.service) {
-      this.router.navigate([lang || 'ro'], {replaceUrl: true});
+      // Unknown slugs are already rejected by the canMatch guard in app.routes.ts (→ NotfoundComponent).
+      // Safety net: answer 404 + noindex instead of redirecting to the home page (soft-404).
+      this.seoService.setNoIndexNoFollow();
+      if (isPlatformServer(this.platformId) && this.response) {
+        this.response.status(404);
+      }
       return;
     }
 

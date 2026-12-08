@@ -257,6 +257,7 @@ export function cycleOnView(win: Window, doc: Document, list: Element, items: ()
   let running = false;
   const light = (k: number) => items().forEach((el, j) => el.classList.toggle(cls, j === k));
   const next = () => {
+    tl.clear(); // drop the id of the timer that has just fired
     const all = items();
     i = all.length ? (i + 1) % all.length : -1;
     light(i);
