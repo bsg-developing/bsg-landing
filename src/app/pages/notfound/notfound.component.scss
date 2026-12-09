@@ -119,6 +119,9 @@
 
 
 .back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   padding: 12px 24px;
   font-size: 16px;
   min-height: 44px;

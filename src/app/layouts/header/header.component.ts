@@ -44,7 +44,7 @@ export class HeaderComponent {
     });
   }
 
-  /** The contact form is on the home page and on service pages; elsewhere go home. */
+  /** The contact form is on the home page and on service pages; elsewhere (404 too) go home. */
   ctaPath(): string {
     return this.lr.isServicePage() ? this.lr.home() + this.lr.rest() : this.lr.home();
   }

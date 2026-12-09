@@ -8,32 +8,6 @@
   .b-an { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 72px; align-items: start; }
 }
 
-.txt {
-  display: grid;
-  gap: 14px;
-  justify-items: start;
-  h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.375rem; letter-spacing: -.02em; }
-  h3 + .list { margin-bottom: 14px; }
-}
-.list {
-  display: grid;
-  gap: 8px;
-  li { position: relative; padding-left: 22px; }
-  li::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    top: .75em;
-    width: 10px;
-    height: 1px;
-    background: var(--link);
-  }
-}
-.list--get li { font-weight: 600; }
-.list--get li::before { content: "✓"; width: auto; height: auto; top: 0; background: none; color: var(--link); }
-.term { color: var(--muted); font-size: 1rem; .ulink { margin-left: 4px; } }
-.next { font-weight: 600; margin-top: 8px; }
-
 /* sample process map */
 .map {
   display: grid;

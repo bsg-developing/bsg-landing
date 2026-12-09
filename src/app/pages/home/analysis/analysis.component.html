@@ -7,30 +7,7 @@
     </div>
 
     <div class="b-an">
-      <div class="txt">
-        <h3>{{ 'home.analysis.doTitle' | transloco }}</h3>
-        <ul class="list">
-          @for (k of doItems; track k) {
-            <li>{{ 'home.analysis.' + k | transloco }}</li>
-          }
-        </ul>
-
-        <h3>{{ 'home.analysis.getTitle' | transloco }}</h3>
-        <ul class="list list--get">
-          @for (k of getItems; track k) {
-            <li>{{ 'home.analysis.' + k | transloco }}</li>
-          }
-        </ul>
-
-        <p class="term">
-          <span [innerHTML]="'home.analysis.term' | transloco | nowrapRanges"></span>
-          <a class="ulink" [routerLink]="lr.home() + '/services/analytics-and-audit'">{{ 'home.analysis.more' | transloco }}</a>
-        </p>
-        <p class="next">{{ 'home.analysis.next' | transloco }}</p>
-        <a class="btn btn--primary" [routerLink]="lr.home()" [fragment]="contactFragment">
-          {{ 'home.analysis.cta' | transloco }} <span class="arr" aria-hidden="true">→</span>
-        </a>
-      </div>
+      <app-section-blocks [direction]="analysis"/>
 
       <figure class="map" #map [attr.aria-label]="'home.analysis.map.label' | transloco">
         <div class="sc-head">

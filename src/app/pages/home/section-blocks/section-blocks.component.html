@@ -1,0 +1,36 @@
+@let k = prefix();
+@for (b of direction().blocks; track $index) {
+  @switch (b.kind) {
+    @case ('lead') { <p class="sb-lead" [innerHTML]="k + '.' + b.key | transloco | nowrapRanges"></p> }
+    @case ('text') { <p class="sb-text" [innerHTML]="k + '.' + b.key | transloco | nowrapRanges"></p> }
+    @case ('subhead') { <h3 class="sb-sub">{{ k + '.' + b.key | transloco }}</h3> }
+    @case ('list') {
+      <ul class="sb-list" [class.sb-list--boxed]="b.boxed">
+        @for (p of b.keys; track p) {
+          <li [innerHTML]="k + '.' + p | transloco | nowrapRanges"></li>
+        }
+      </ul>
+    }
+    @case ('takeaway') { <p class="sb-take" [innerHTML]="k + '.' + b.key | transloco | nowrapRanges"></p> }
+    @case ('note') { <p class="sb-note" [innerHTML]="k + '.' + b.key | transloco | nowrapRanges"></p> }
+    @case ('next') { <p class="sb-next" [innerHTML]="k + '.' + b.key | transloco | nowrapRanges"></p> }
+    @case ('term') {
+      <p class="sb-term">
+        <span [innerHTML]="k + '.' + b.key | transloco | nowrapRanges"></span>
+        <a class="ulink" [routerLink]="lr.home() + '/services/' + direction().slug">{{ k + '.' + b.link | transloco }}</a>
+      </p>
+    }
+    @case ('actions') {
+      <div class="sb-acts">
+        <a class="btn" [class.btn--primary]="b.primary" [routerLink]="lr.home()" [fragment]="contactFragment">
+          {{ k + '.' + b.cta | transloco }} <span class="arr" aria-hidden="true">→</span>
+        </a>
+        @if (b.more) {
+          <a class="ulink" [routerLink]="lr.home() + '/services/' + direction().slug">
+            {{ 'home.services.learnMore' | transloco }}<span class="sr-only">: {{ k + '.kicker' | transloco }}</span>
+          </a>
+        }
+      </div>
+    }
+  }
+}

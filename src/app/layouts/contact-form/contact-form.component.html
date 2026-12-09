@@ -36,6 +36,20 @@
           </div>
 
           <div class="field">
+            <label for="cf-phone">{{ 'contactForm.phone' | transloco }}</label>
+            <input id="cf-phone" type="tel" formControlName="phone" autocomplete="tel" inputmode="tel" maxlength="20"
+                   [placeholder]="'contactForm.phonePlaceholder' | transloco"
+                   [attr.aria-invalid]="showError('phone') ? 'true' : null"
+                   [attr.aria-describedby]="showError('phone') ? 'cf-phone-err cf-phone-hint' : 'cf-phone-hint'">
+            <p class="field__hint" id="cf-phone-hint">{{ 'contactForm.phoneHint' | transloco }}</p>
+            @if (showError('phone')) {
+              <p class="field__err" id="cf-phone-err">
+                {{ (form.controls.phone.hasError('required') ? 'contactForm.errors.phoneRequired' : 'contactForm.errors.phoneInvalid') | transloco }}
+              </p>
+            }
+          </div>
+
+          <div class="field">
             <label for="cf-email">{{ 'contactForm.email' | transloco }}</label>
             <input id="cf-email" type="email" formControlName="email" autocomplete="email" inputmode="email" maxlength="254"
                    [placeholder]="'contactForm.emailPlaceholder' | transloco"
@@ -67,7 +81,7 @@
             <button class="btn btn--primary" type="submit" [disabled]="status() === 'sending'">
               {{ (status() === 'sending' ? 'contactForm.sending' : 'contactForm.send') | transloco }}
             </button>
-            <span>{{ 'contactForm.noPhone' | transloco }}</span>
+            <span>{{ 'contactForm.phoneNote' | transloco }}</span>
           </div>
         </form>
       }
