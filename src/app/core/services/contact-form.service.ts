@@ -6,8 +6,20 @@ import {CustomerRequest} from '../interfaces/customer';
 
 export type ContactFormStatus = 'idle' | 'sending' | 'sent' | 'error';
 
+/** Digits with an optional leading +, spaces, dashes, dots and brackets; 7–20 characters. */
+export const PHONE_PATTERN = /^\+?[0-9\s\-().]{7,20}$/;
+
 /**
- * Short contact form: name, work e-mail, message. No phone.
+ * The API needs a first and a last name; the form has one field. The first word goes to firstName,
+ * the rest to lastName, and a single word gets "-" (the API rejects an empty lastName).
+ */
+export function splitName(name: string): {firstName: string; lastName: string} {
+  const [firstName, ...rest] = name.trim().split(/\s+/);
+  return {firstName, lastName: rest.length ? rest.join(' ') : '-'};
+}
+
+/**
+ * Short contact form: name, phone, work e-mail, message.
  * Not a root service: ContactFormComponent provides its own instance, so the form state
  * (values, "sent", errors) belongs to one form on one page.
  */
@@ -22,7 +34,8 @@ export class ContactFormService {
   readonly submitted = signal(false);
 
   readonly contactForm = this.fb.nonNullable.group({
-    name: ['', [Validators.required, Validators.maxLength(100)]],
+    name: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(100)]],
+    phone: ['', [Validators.required, Validators.pattern(PHONE_PATTERN)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
     message: ['', [Validators.required, Validators.maxLength(5000)]]
   });
@@ -33,14 +46,13 @@ export class ContactFormService {
     this.contactForm.markAllAsTouched();
     if (this.contactForm.invalid) return;
 
-    const {name, email, message} = this.contactForm.getRawValue();
-    // The API keeps its current contract: lastName, phone and companyName are sent empty.
+    const {name, phone, email, message} = this.contactForm.getRawValue();
     const request: CustomerRequest = {
       customer: {
-        firstName: name.trim(),
-        lastName: '',
+        ...splitName(name),
         email: email.trim(),
-        phone: '',
+        // only digits and the leading + go to the API
+        phone: phone.replace(/[^\d+]/g, ''),
         companyName: ''
       },
       message: message.trim()

@@ -115,6 +115,11 @@ form { display: grid; gap: 18px; }
   textarea { min-height: 140px; resize: vertical; }
 }
 
+.field__hint {
+  font-size: 14px;
+  color: var(--muted);
+}
+
 .field__err {
   font-size: 14px;
   color: var(--danger);

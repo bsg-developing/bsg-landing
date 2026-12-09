@@ -7,7 +7,7 @@ import {TranslocoPipe} from '@jsverse/transloco';
 import {ContactFormService} from '../../core/services/contact-form.service';
 import {CONTACT_FRAGMENT} from '../../core/constants/menu-items';
 
-type Field = 'name' | 'email' | 'message';
+type Field = 'name' | 'phone' | 'email' | 'message';
 
 /** Contact section: intro, direct contacts and the short form. Used on home and service pages. */
 @Component({

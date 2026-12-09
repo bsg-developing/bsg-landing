@@ -1,0 +1,86 @@
+:host { display: grid; gap: 16px; justify-items: start; justify-self: stretch; min-width: 0; }
+
+.sb-lead, .sb-text, .sb-take, .sb-next, .sb-list { max-width: 34em; }
+.sb-lead { font-size: 1.125rem; }
+.sb-text { color: var(--muted); }
+.sb-next { font-weight: 500; }
+
+/* heading of the list that follows it */
+.sb-sub {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.3125rem;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.sb-sub:first-child { margin-top: 0; }
+.sb-sub + .sb-list { margin-top: -4px; }
+
+.sb-list {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  li { position: relative; padding-left: 24px; }
+  li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: .75em;
+    width: 12px;
+    height: 1px;
+    background: var(--link);
+  }
+}
+
+/* a set of rules: framed, one per row, each marked with a struck circle */
+.sb-list--boxed {
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  li { padding: 12px 16px 12px 46px; font-weight: 500; }
+  li + li { border-top: 1px solid var(--line); }
+  li::before {
+    left: 16px;
+    top: calc(12px + .75em - 7px);
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--link);
+    border-radius: 50%;
+    background: none;
+  }
+  li::after {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: calc(12px + .75em);
+    width: 13px;
+    height: 1.5px;
+    background: var(--link);
+    transform: rotate(-45deg);
+  }
+}
+
+/* what the section leads to */
+.sb-take {
+  padding-left: 18px;
+  border-left: 2px solid var(--accent);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.sb-list + .sb-take { margin-top: 6px; }
+
+/* small aside that belongs to the paragraph above it */
+.sb-note {
+  margin-top: -6px;
+  padding-left: 20px;
+  max-width: 40em;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.sb-term { color: var(--muted); .ulink { margin-left: 4px; } }
+.sb-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 4px; }

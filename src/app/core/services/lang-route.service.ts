@@ -1,5 +1,5 @@
 import {computed, inject, Injectable, signal} from '@angular/core';
-import {NavigationEnd, Router} from '@angular/router';
+import {ActivatedRouteSnapshot, NavigationEnd, Router} from '@angular/router';
 import {filter} from 'rxjs';
 import {LANGUAGES} from '../configs/languages.config';
 
@@ -16,6 +16,9 @@ export class LangRouteService {
   private readonly router = inject(Router);
   private readonly path = signal(this.clean(this.router.url));
 
+  /** true while the active route is the 404 page (route data `notFound`), same on server and client */
+  readonly notFound = signal(false);
+
   /** current language code, falls back to 'en' */
   readonly lang = computed(() => {
     const first = this.path().split('/')[1];
@@ -29,17 +32,26 @@ export class LangRouteService {
   });
 
   readonly home = computed(() => '/' + this.lang());
-  readonly isServicePage = computed(() => this.rest().startsWith('/services/'));
+  readonly isServicePage = computed(() => !this.notFound() && this.rest().startsWith('/services/'));
 
   constructor() {
     this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
-      .subscribe(e => this.path.set(this.clean(e.urlAfterRedirects)));
+      .subscribe(e => {
+        this.path.set(this.clean(e.urlAfterRedirects));
+        this.notFound.set(this.isNotFoundRoute());
+      });
   }
 
-  /** the same page in another language */
+  /** the same page in another language; from the 404 page, the home page of that language */
   pathFor(lang: string): string {
-    return '/' + lang + this.rest();
+    return '/' + lang + (this.notFound() ? '' : this.rest());
+  }
+
+  private isNotFoundRoute(): boolean {
+    let snapshot: ActivatedRouteSnapshot | null = this.router.routerState.snapshot.root;
+    while (snapshot?.firstChild) snapshot = snapshot.firstChild;
+    return !!snapshot?.data?.['notFound'];
   }
 
   private clean(url: string): string {

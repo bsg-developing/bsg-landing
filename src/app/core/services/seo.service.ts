@@ -2,7 +2,7 @@ import {inject, Injectable } from '@angular/core';
 import {ActivatedRoute, ActivatedRouteSnapshot, NavigationEnd, Router} from '@angular/router';
 import {TranslocoService} from '@jsverse/transloco';
 import {Meta, Title} from '@angular/platform-browser';
-import {distinctUntilChanged, filter, map} from 'rxjs';
+import {filter, take} from 'rxjs';
 import {DOCUMENT} from '@angular/common';
 import {META_INFO} from '../constants/meta.constant';
 
@@ -37,6 +37,7 @@ export class SeoService {
           if (this.document?.documentElement) {
             this.document.documentElement.lang = notFoundLang;
           }
+          this.setNotFoundMeta(notFoundLang);
           return;
         }
 
@@ -59,6 +60,19 @@ export class SeoService {
       snapshot = snapshot.firstChild;
     }
     return !!snapshot?.data?.['notFound'];
+  }
+
+  /** Title and description of the 404 page in its language (robots is set by NotfoundComponent). */
+  private setNotFoundMeta(lang: string): void {
+    this.translateService.selectTranslateObject('notFound', {}, lang).pipe(take(1)).subscribe(t => {
+      if (!t?.metaTitle) return;
+      this.titleService.setTitle(t.metaTitle);
+      this.metaService.updateTag({ name: 'description', content: t.metaDescription });
+      this.metaService.updateTag({ property: 'og:title', content: t.metaTitle });
+      this.metaService.updateTag({ property: 'og:description', content: t.metaDescription });
+      this.metaService.updateTag({ name: 'twitter:title', content: t.metaTitle });
+      this.metaService.updateTag({ name: 'twitter:description', content: t.metaDescription });
+    });
   }
 
   private removeIndexingLinks(): void {

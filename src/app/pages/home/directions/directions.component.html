@@ -6,25 +6,7 @@
         <div class="dir__txt">
           <p class="kicker">0{{ i + 1 }} · {{ k + '.kicker' | transloco }}</p>
           <h2 [id]="'dir-' + d.key + '-title'">{{ k + '.title' | transloco }}</h2>
-          <p class="pain">{{ k + '.pain' | transloco }}</p>
-          <div class="vb-flow">
-            <p>{{ k + '.do' | transloco }}</p>
-            <p class="get" [innerHTML]="k + '.get' | transloco | nowrapRanges"></p>
-          </div>
-          <ul class="vb-pts">
-            @for (p of points; track p) {
-              <li>{{ k + '.' + p | transloco }}</li>
-            }
-          </ul>
-          <p class="next">{{ k + '.next' | transloco }}</p>
-          <div class="acts">
-            <a class="btn" [routerLink]="lr.home()" [fragment]="contactFragment">
-              {{ k + '.cta' | transloco }} <span class="arr" aria-hidden="true">→</span>
-            </a>
-            <a class="ulink" [routerLink]="lr.home() + '/services/' + d.slug">
-              {{ 'home.services.learnMore' | transloco }}<span class="sr-only">: {{ k + '.kicker' | transloco }}</span>
-            </a>
-          </div>
+          <app-section-blocks [direction]="d"/>
         </div>
         <div class="dir__demo">
           @switch (d.demo) {

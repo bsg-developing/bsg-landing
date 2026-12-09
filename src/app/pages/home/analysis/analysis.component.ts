@@ -1,31 +1,25 @@
-import {ChangeDetectionStrategy, Component, ElementRef, inject, viewChild} from '@angular/core';
-import {RouterLink} from '@angular/router';
+import {ChangeDetectionStrategy, Component, ElementRef, viewChild} from '@angular/core';
 import {TranslocoPipe} from '@jsverse/transloco';
-import {NowrapRangesPipe} from '../../../core/pipes/nowrap-ranges.pipe';
-import {LangRouteService} from '../../../core/services/lang-route.service';
-import {CONTACT_FRAGMENT} from '../../../core/constants/menu-items';
 import {LoopToggleComponent} from '../demos/loop-toggle.component';
 import {PlayOnView, Timeline} from '../demos/play-on-view';
-import {ANALYSIS_DO, ANALYSIS_GET, ANALYSIS_MAP, DIRECTIONS} from '../home.data';
+import {ANALYSIS, ANALYSIS_MAP, DIRECTIONS} from '../home.data';
+import {SectionBlocksComponent} from '../section-blocks/section-blocks.component';
 
 /**
- * Business analysis of processes: order first, automation second. What we do before writing code
- * and what the client gets, next to a sample process map. While on screen the map plays in a loop:
+ * Business analysis of processes: order first, automation second. How the review goes and what
+ * the client keeps (blocks from home.data.ts), next to a sample process map. While on screen the map plays in a loop:
  * steps appear one by one, manual bottlenecks light up and the fix appears next to each.
  * Server HTML, the no-JS page and reduced motion show the final state.
  */
 @Component({
   selector: 'app-home-analysis',
-  imports: [RouterLink, TranslocoPipe, NowrapRangesPipe, LoopToggleComponent],
+  imports: [TranslocoPipe, LoopToggleComponent, SectionBlocksComponent],
   templateUrl: './analysis.component.html',
   styleUrl: './analysis.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AnalysisComponent extends PlayOnView {
-  readonly lr = inject(LangRouteService);
-  readonly contactFragment = CONTACT_FRAGMENT;
-  readonly doItems = ANALYSIS_DO;
-  readonly getItems = ANALYSIS_GET;
+  readonly analysis = ANALYSIS;
   readonly mapNodes = ANALYSIS_MAP;
   readonly num = DIRECTIONS.findIndex(d => d.key === 'analysis') + 1;
 
